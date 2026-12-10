@@ -84,6 +84,7 @@ def pipeline_alias_map() -> dict[str, str]:
     return aliases
 
 
+@lru_cache(maxsize=1)
 def available_pipelines() -> dict[str, ContentPipeline]:
     from content_builder.zh.integrated_chinese.pipeline import PIPELINE as integrated_chinese
     from content_builder.en.new_concept_english.pipeline import PIPELINE as new_concept_english

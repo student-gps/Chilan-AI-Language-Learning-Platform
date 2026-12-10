@@ -12,10 +12,10 @@ BACKEND_DIR = CURRENT_DIR.parent
 if str(BACKEND_DIR) not in sys.path:
     sys.path.append(str(BACKEND_DIR))
 
-try:
-    import google.generativeai as _unused_google_genai  # noqa: F401
-except Exception:
-    google_pkg = types.ModuleType("google")
+if "google.generativeai" not in sys.modules:
+    google_pkg = sys.modules.get("google") or types.ModuleType("google")
+    if not hasattr(google_pkg, "__path__"):
+        google_pkg.__path__ = []
     google_genai_mod = types.ModuleType("google.generativeai")
 
     def _embed_content(*args, **kwargs):  # noqa: ARG001, ARG002

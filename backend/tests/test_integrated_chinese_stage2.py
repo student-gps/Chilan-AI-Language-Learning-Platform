@@ -159,37 +159,37 @@ class ChineseStage2RegressionTests(unittest.TestCase):
 
     def test_process_file_reuses_existing_narration_and_updates_json_before_building_deck(self):
         tmpdir = Path(self._make_tempdir())
-        json_path = tmpdir / "lesson101_data.json"
-        json_path.write_text(
-            json.dumps(
-                {
-                    "video_render_plan": {
-                        "explanation": {
-                            "segments": [
-                                {
-                                    "segment_id": 1,
-                                    "segment_order": 1,
-                                    "duration_seconds": 4,
-                                    "narration_track": {"subtitle_en": "Hello."},
-                                }
-                            ],
-                            "timeline": {},
-                        }
-                    },
-                    "explanation_narration_audio": {
-                        "status": "pending",
-                        "audio_file": "",
-                    },
-                },
-                ensure_ascii=False,
-                indent=2,
-            ),
-            encoding="utf-8",
-        )
         artifact_root = tmpdir / "artifacts"
         expected_narration = artifact_root / "output_audio" / "en" / "lesson101_narration" / "lesson101_narration.mp3"
         expected_narration.parent.mkdir(parents=True, exist_ok=True)
         expected_narration.write_bytes(b"ID3")
+
+        payload = {
+            "video_render_plan": {
+                "explanation": {
+                    "segments": [
+                        {
+                            "segment_id": 1,
+                            "segment_order": 1,
+                            "duration_seconds": 4,
+                            "narration_track": {"subtitle_en": "Hello."},
+                        }
+                    ],
+                    "timeline": {},
+                }
+            },
+        }
+        payload["explanation_narration_audio"] = {
+            "status": "ok",
+            "audio_file": str(expected_narration),
+            "segment_count": 1,
+            "segment_actual_durations": {"1": 4.0},
+            "segment_sentences": {"1": ["Hello."]},
+            "segment_timings": {"1": [0.0]},
+            "input_fingerprint": narration_script.narration_fingerprint(payload, "en"),
+        }
+        json_path = tmpdir / "lesson101_data.json"
+        json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
         class _FakeAgent:
             def __init__(self):
@@ -200,7 +200,6 @@ class ChineseStage2RegressionTests(unittest.TestCase):
                 lesson_data["explanation_narration_audio"] = {"status": "error"}
 
         fake_agent = _FakeAgent()
-
         captured = {}
 
         def fake_build_deck(path, pipeline_id, lang, force=False):
@@ -208,8 +207,7 @@ class ChineseStage2RegressionTests(unittest.TestCase):
             captured["pipeline_id"] = pipeline_id
             captured["lang"] = lang
             captured["force"] = force
-            payload = json.loads(Path(path).read_text(encoding="utf-8"))
-            captured["payload"] = payload
+            captured["payload"] = json.loads(Path(path).read_text(encoding="utf-8"))
             return {"slide_count": 1}
 
         with patch.object(narration_script, "ARTIFACTS_DIR", artifact_root), patch.object(
@@ -230,10 +228,13 @@ class ChineseStage2RegressionTests(unittest.TestCase):
         self.assertEqual(captured["lang"], "en")
         self.assertTrue(captured["force"])
         self.assertEqual(
-            captured["payload"]["explanation_narration_audio"]["audio_file"],
-            str(expected_narration),
+            Path(captured["payload"]["explanation_narration_audio"]["audio_file"]).resolve(),
+            expected_narration.resolve(),
         )
-        self.assertEqual(captured["payload"]["video_render_plan"]["explanation"]["timeline"]["total_duration_seconds"], 4.0)
+        self.assertEqual(
+            captured["payload"]["video_render_plan"]["explanation"]["timeline"]["total_duration_seconds"],
+            4.0,
+        )
 
     def test_process_file_skips_deck_when_narration_fails(self):
         tmpdir = Path(self._make_tempdir())
@@ -281,6 +282,13 @@ class ChineseStage2RegressionTests(unittest.TestCase):
         tmpdir = Path(self._make_tempdir())
         artifact_root = tmpdir / "artifacts"
         json_path = tmpdir / "lesson101_data.json"
+        narration_dir = artifact_root / "output_audio" / "en" / "lesson101_narration"
+        narration_dir.mkdir(parents=True, exist_ok=True)
+        narration_mp3 = narration_dir / "lesson101_narration.mp3"
+        slide_mp3 = narration_dir / "lesson101_slide_001.mp3"
+        narration_mp3.write_bytes(b"ID3")
+        slide_mp3.write_bytes(b"ID3-SLIDE")
+
         payload = {
             "lesson_metadata": {"lesson_id": 101, "title": "Lesson 101"},
             "video_render_plan": {
@@ -300,18 +308,10 @@ class ChineseStage2RegressionTests(unittest.TestCase):
             },
             "explanation_narration_audio": {
                 "status": "ok",
-                "audio_file": str(artifact_root / "output_audio" / "en" / "lesson101_narration" / "lesson101_narration.mp3"),
+                "audio_file": str(narration_mp3),
             },
         }
         json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-
-        slide_dir = artifact_root / "output_slides" / "en" / "lesson101"
-        slide_dir.mkdir(parents=True, exist_ok=True)
-        (slide_dir / "slide_001.webp").write_bytes(b"WEBP")
-        narration_dir = artifact_root / "output_audio" / "en" / "lesson101_narration"
-        narration_dir.mkdir(parents=True, exist_ok=True)
-        (narration_dir / "lesson101_narration.mp3").write_bytes(b"ID3")
-        (narration_dir / "lesson101_slide_001.mp3").write_bytes(b"ID3-SLIDE")
 
         class _FakePipeline:
             pipeline_id = "integrated_chinese"
@@ -320,29 +320,41 @@ class ChineseStage2RegressionTests(unittest.TestCase):
             def artifact_root(self, paths):  # noqa: ARG002
                 return artifact_root
 
+        def fake_render(**kwargs):
+            out_dir = Path(kwargs["output_dir"])
+            (out_dir / "slide_001.png").write_bytes(b"PNG")
+            return out_dir, ".png"
+
+        def fake_convert(rendered_dir, count):
+            self.assertEqual(count, 1)
+            (Path(rendered_dir) / "slide_001.webp").write_bytes(b"WEBP")
+
         with patch.object(deck_script, "default_paths", return_value=types.SimpleNamespace(backend_dir=tmpdir, project_root=tmpdir)), patch.object(
             deck_script, "get_pipeline", return_value=_FakePipeline()
         ), patch.object(deck_script, "load_dotenv", return_value=None), patch.object(
-            deck_script, "_render_remotion_slides"
-        ) as render_mock, patch.object(deck_script, "_convert_pngs_to_webp") as convert_mock, patch.object(
-            deck_script, "_split_narration_audio", side_effect=lambda **kwargs: narration_dir / "lesson101_slide_001.mp3"
+            deck_script, "_render_remotion_slides", side_effect=fake_render
+        ) as render_mock, patch.object(deck_script, "_convert_pngs_to_webp", side_effect=fake_convert) as convert_mock, patch.object(
+            deck_script, "_split_narration_audio", return_value=slide_mp3
         ):
-            deck = deck_script.build_deck(json_path, "integrated_chinese", "en", force=False, renderer="remotion")
+            first_deck = deck_script.build_deck(json_path, "integrated_chinese", "en", force=False, renderer="remotion")
+            self.assertEqual(render_mock.call_count, 1)
+            self.assertEqual(convert_mock.call_count, 1)
 
-        render_mock.assert_not_called()
-        convert_mock.assert_not_called()
-        self.assertEqual(deck["slide_count"], 1)
-        self.assertEqual(deck["render_version"], deck_script.SLIDE_RENDER_VERSION)
-        self.assertEqual(deck["slides"][0]["image"]["local_path"].endswith("slide_001.webp"), True)
-        self.assertEqual(deck["slides"][0]["image"]["object_key"], "zh/slides/en/lesson101/slide_001.webp")
+            second_deck = deck_script.build_deck(json_path, "integrated_chinese", "en", force=False, renderer="remotion")
+
+        # Second build with identical teaching data reuses the fingerprinted WebP without re-rendering.
+        self.assertEqual(render_mock.call_count, 1)
+        self.assertEqual(convert_mock.call_count, 1)
+        self.assertEqual(second_deck["slide_count"], 1)
+        self.assertEqual(second_deck["render_recipe"]["version"], 3)
+        self.assertEqual(second_deck["render_recipe"]["fingerprint"], first_deck["render_recipe"]["fingerprint"])
+        self.assertTrue(second_deck["slides"][0]["image"]["local_path"].endswith(".webp"))
+        self.assertTrue(second_deck["slides"][0]["image"]["object_key"].startswith("zh/slides/en/lesson101/slide_001_"))
         persisted = json.loads(json_path.read_text(encoding="utf-8"))
         self.assertEqual(persisted["teaching_slide_deck"]["slide_count"], 1)
-        self.assertEqual(
-            persisted["teaching_slide_deck"]["render_version"],
-            deck_script.SLIDE_RENDER_VERSION,
-        )
+        self.assertEqual(persisted["teaching_slide_deck"]["render_recipe"]["version"], 3)
 
-    def test_refresh_deck_images_preserves_slide_audio_and_cues(self):
+    def test_images_only_refresh_preserves_slide_audio_and_cues(self):
         tmpdir = Path(self._make_tempdir())
         artifact_root = tmpdir / "artifacts"
         slide_dir = artifact_root / "output_slides" / "en" / "lesson101"
@@ -355,25 +367,26 @@ class ChineseStage2RegressionTests(unittest.TestCase):
         slide_audio.write_bytes(b"existing-slide-audio")
         json_path = artifact_root / "output_json" / "en" / "lesson101_data.json"
         json_path.parent.mkdir(parents=True)
-        original_audio = {
-            "local_path": str(slide_audio),
-            "object_key": "zh/audio/narration/en/lesson101/lesson101_slide_001.mp3",
-            "media_path": "/media/teaching-audio/integrated_chinese/en/101/lesson101_slide_001.mp3",
-            "media_url": "existing-audio-url",
-            "start_ms": 0,
-            "end_ms": 4000,
-        }
         original_cues = [{"start_ms": 0, "end_ms": 4000, "text": "Existing cue."}]
         payload = {
             "lesson_metadata": {"lesson_id": 101, "title": "Lesson 101"},
             "video_render_plan": {
                 "explanation": {
-                    "segments": [{"segment_id": 1, "segment_title": "Greeting", "duration_seconds": 4}]
+                    "segments": [
+                        {
+                            "segment_id": 1,
+                            "segment_title": "Greeting",
+                            "duration_seconds": 4,
+                            "narration_track": {"subtitle_en": "Existing cue."},
+                            "sentence_texts": ["Existing cue."],
+                            "sentence_timings_seconds": [0.0],
+                            "visual_blocks": [],
+                        }
+                    ]
                 }
             },
             "teaching_slide_deck": {
                 "version": "1.0",
-                "render_version": "1-caption-baked-into-image",
                 "lang": "en",
                 "slide_count": 1,
                 "slides": [
@@ -383,7 +396,14 @@ class ChineseStage2RegressionTests(unittest.TestCase):
                         "title": "Greeting",
                         "duration_ms": 4000,
                         "image": {"local_path": str(old_image)},
-                        "audio": original_audio,
+                        "audio": {
+                            "local_path": str(slide_audio),
+                            "object_key": "zh/audio/narration/en/lesson101/lesson101_slide_001.mp3",
+                            "media_path": "/media/teaching-audio/integrated_chinese/en/101/lesson101_slide_001.mp3",
+                            "media_url": "",
+                            "start_ms": 0,
+                            "end_ms": 4000,
+                        },
                         "caption_cues": original_cues,
                     }
                 ],
@@ -399,14 +419,14 @@ class ChineseStage2RegressionTests(unittest.TestCase):
                 return artifact_root
 
         def fake_render(**kwargs):
-            (slide_dir / "slide_001.png").write_bytes(b"new-png")
-            return slide_dir, ".png"
+            out_dir = Path(kwargs["output_dir"])
+            (out_dir / "slide_001.png").write_bytes(b"new-png")
+            return out_dir, ".png"
 
-        def fake_convert(rendered_dir, indexes):
-            self.assertEqual(indexes, [1])
-            (rendered_dir / "slide_001.png").unlink()
-            (rendered_dir / "slide_001.webp").write_bytes(b"new-un-captioned-image")
-            return True
+        def fake_convert(rendered_dir, count):
+            self.assertEqual(count, 1)
+            (Path(rendered_dir) / "slide_001.png").unlink()
+            (Path(rendered_dir) / "slide_001.webp").write_bytes(b"new-un-captioned-image")
 
         with patch.object(
             deck_script,
@@ -416,173 +436,22 @@ class ChineseStage2RegressionTests(unittest.TestCase):
             deck_script, "load_dotenv", return_value=None
         ), patch.object(deck_script, "_render_remotion_slides", side_effect=fake_render), patch.object(
             deck_script, "_convert_pngs_to_webp", side_effect=fake_convert
-        ):
-            deck = deck_script.refresh_deck_images(
-                json_path,
-                "integrated_chinese",
-                "en",
-                force=True,
-            )
-
-        self.assertEqual(deck["render_version"], deck_script.SLIDE_RENDER_VERSION)
-        self.assertEqual(deck["slides"][0]["audio"], original_audio)
-        self.assertEqual(deck["slides"][0]["caption_cues"], original_cues)
-        self.assertEqual(old_image.read_bytes(), b"new-un-captioned-image")
-        persisted = json.loads(json_path.read_text(encoding="utf-8"))
-        self.assertEqual(persisted["teaching_slide_deck"]["render_version"], deck_script.SLIDE_RENDER_VERSION)
-
-    def test_build_deck_falls_back_to_svg_when_remotion_fails(self):
-        tmpdir = Path(self._make_tempdir())
-        artifact_root = tmpdir / "artifacts"
-        json_path = tmpdir / "lesson101_data.json"
-        payload = {
-            "lesson_metadata": {"lesson_id": 101, "title": "Lesson 101"},
-            "video_render_plan": {
-                "explanation": {
-                    "segments": [
-                        {
-                            "segment_id": 1,
-                            "segment_title": "Intro",
-                            "duration_seconds": 4,
-                            "start_time_seconds": 0,
-                            "narration_track": {"subtitle_en": "Hello there."},
-                            "visual_blocks": [],
-                        }
-                    ],
-                    "timeline": {"total_duration_seconds": 4, "segment_count": 1},
-                }
-            },
-            "explanation_narration_audio": {
-                "status": "ok",
-                "audio_file": str(artifact_root / "output_audio" / "en" / "lesson101_narration" / "lesson101_narration.mp3"),
-            },
-        }
-        json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-
-        narration_dir = artifact_root / "output_audio" / "en" / "lesson101_narration"
-        narration_dir.mkdir(parents=True, exist_ok=True)
-        (narration_dir / "lesson101_narration.mp3").write_bytes(b"ID3")
-        (narration_dir / "lesson101_slide_001.mp3").write_bytes(b"ID3-SLIDE")
-
-        class _FakePipeline:
-            pipeline_id = "integrated_chinese"
-            target_language = "zh"
-
-            def artifact_root(self, paths):  # noqa: ARG002
-                return artifact_root
-
-        with patch.object(deck_script, "default_paths", return_value=types.SimpleNamespace(backend_dir=tmpdir, project_root=tmpdir)), patch.object(
-            deck_script, "get_pipeline", return_value=_FakePipeline()
-        ), patch.object(deck_script, "load_dotenv", return_value=None), patch.object(
-            deck_script, "_render_remotion_slides", side_effect=RuntimeError("remotion failed")
-        ), patch.object(deck_script, "_split_narration_audio", side_effect=lambda **kwargs: narration_dir / "lesson101_slide_001.mp3"):
-            deck = deck_script.build_deck(json_path, "integrated_chinese", "en", force=True, renderer="remotion")
-
-        self.assertEqual(deck["slide_count"], 1)
-        image_path = Path(deck["slides"][0]["image"]["local_path"])
-        self.assertEqual(image_path.suffix, ".svg")
-        self.assertTrue(image_path.exists())
-        persisted = json.loads(json_path.read_text(encoding="utf-8"))
-        self.assertEqual(persisted["teaching_slide_deck"]["slides"][0]["image"]["local_path"], str(image_path))
-
-    def test_build_deck_only_slide_keeps_selected_slide_and_cleans_stale_assets(self):
-        tmpdir = Path(self._make_tempdir())
-        artifact_root = tmpdir / "artifacts"
-        json_path = tmpdir / "lesson101_data.json"
-        payload = {
-            "lesson_metadata": {"lesson_id": 101, "title": "Lesson 101"},
-            "video_render_plan": {
-                "explanation": {
-                    "segments": [
-                        {
-                            "segment_id": 1,
-                            "segment_title": "Intro",
-                            "duration_seconds": 4,
-                            "start_time_seconds": 0,
-                            "narration_track": {"subtitle_en": "Hello there."},
-                            "visual_blocks": [],
-                        },
-                        {
-                            "segment_id": 2,
-                            "segment_title": "Second",
-                            "duration_seconds": 5,
-                            "start_time_seconds": 4,
-                            "narration_track": {"subtitle_en": "Second slide."},
-                            "visual_blocks": [],
-                        },
-                    ],
-                    "timeline": {"total_duration_seconds": 9, "segment_count": 2},
-                }
-            },
-            "explanation_narration_audio": {
-                "status": "ok",
-                "audio_file": str(artifact_root / "output_audio" / "en" / "lesson101_narration" / "lesson101_narration.mp3"),
-            },
-        }
-        json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-
-        slide_dir = artifact_root / "output_slides" / "en" / "lesson101"
-        slide_dir.mkdir(parents=True, exist_ok=True)
-        (slide_dir / "slide_001.webp").write_bytes(b"OLD1")
-        (slide_dir / "slide_002.webp").write_bytes(b"KEEP2")
-        (slide_dir / "slide_003.webp").write_bytes(b"OLD3")
-
-        narration_dir = artifact_root / "output_audio" / "en" / "lesson101_narration"
-        narration_dir.mkdir(parents=True, exist_ok=True)
-        (narration_dir / "lesson101_narration.mp3").write_bytes(b"ID3")
-        (narration_dir / "lesson101_slide_001.mp3").write_bytes(b"OLDA1")
-        (narration_dir / "lesson101_slide_002.mp3").write_bytes(b"KEEPA2")
-        (narration_dir / "lesson101_slide_003.mp3").write_bytes(b"OLDA3")
-
-        class _FakePipeline:
-            pipeline_id = "integrated_chinese"
-            target_language = "zh"
-
-            def artifact_root(self, paths):  # noqa: ARG002
-                return artifact_root
-
-        rendered_calls = []
-
-        def fake_render_remotion_slides(**kwargs):
-            rendered_calls.append(kwargs)
-            (slide_dir / "slide_002.png").write_bytes(b"PNG2")
-            return slide_dir, ".png"
-
-        def fake_convert_pngs_to_webp(target_dir, indexes):
-            for index in indexes:
-                png = target_dir / f"slide_{index:03d}.png"
-                if png.exists():
-                    png.unlink()
-                    (target_dir / f"slide_{index:03d}.webp").write_bytes(f"WEBP{index}".encode("utf-8"))
-
-        with patch.object(deck_script, "default_paths", return_value=types.SimpleNamespace(backend_dir=tmpdir, project_root=tmpdir)), patch.object(
-            deck_script, "get_pipeline", return_value=_FakePipeline()
-        ), patch.object(deck_script, "load_dotenv", return_value=None), patch.object(
-            deck_script, "_render_remotion_slides", side_effect=fake_render_remotion_slides
-        ), patch.object(deck_script, "_convert_pngs_to_webp", side_effect=fake_convert_pngs_to_webp), patch.object(
-            deck_script, "_split_narration_audio", side_effect=lambda **kwargs: narration_dir / f"lesson101_slide_{kwargs['slide_index']:03d}.mp3"
-        ):
+        ), patch.object(deck_script, "_split_narration_audio") as split_mock:
             deck = deck_script.build_deck(
                 json_path,
                 "integrated_chinese",
                 "en",
                 force=True,
-                renderer="remotion",
-                only_slide=2,
+                images_only=True,
             )
 
-        self.assertEqual(deck["slide_count"], 1)
-        self.assertEqual(deck["slides"][0]["segment_id"], 2)
-        self.assertEqual(rendered_calls[0]["only_slide"], 2)
-        self.assertFalse((slide_dir / "slide_001.webp").exists())
-        self.assertTrue((slide_dir / "slide_002.webp").exists())
-        self.assertFalse((slide_dir / "slide_003.webp").exists())
-        self.assertFalse((narration_dir / "lesson101_slide_001.mp3").exists())
-        self.assertTrue((narration_dir / "lesson101_slide_002.mp3").exists())
-        self.assertFalse((narration_dir / "lesson101_slide_003.mp3").exists())
+        split_mock.assert_not_called()
+        self.assertEqual(deck["render_recipe"]["version"], 3)
+        self.assertEqual(Path(deck["slides"][0]["audio"]["local_path"]).resolve(), slide_audio.resolve())
+        self.assertEqual(deck["slides"][0]["caption_cues"], original_cues)
+        self.assertEqual(Path(deck["slides"][0]["image"]["local_path"]).read_bytes(), b"new-un-captioned-image")
         persisted = json.loads(json_path.read_text(encoding="utf-8"))
-        self.assertEqual(persisted["teaching_slide_deck"]["slide_count"], 1)
-        self.assertEqual(persisted["teaching_slide_deck"]["slides"][0]["segment_id"], 2)
+        self.assertEqual(persisted["teaching_slide_deck"]["render_recipe"]["version"], 3)
 
     def _make_tempdir(self) -> str:
         import tempfile

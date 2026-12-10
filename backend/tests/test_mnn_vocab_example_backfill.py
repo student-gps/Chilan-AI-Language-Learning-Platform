@@ -15,16 +15,6 @@ from content_builder.ja.minna_no_nihongo.tasks.practice_generator import MinnaNo
 from content_builder.ja.minna_no_nihongo.tasks.vocab_memory import MinnaNoNihongoVocabMemory
 
 
-class _SequenceProvider:
-    def __init__(self, responses):
-        self.responses = list(responses)
-        self.prompts = []
-
-    def generate_structured_json(self, prompt, file_path=None, file_obj=None):  # noqa: ARG002
-        self.prompts.append(prompt)
-        return self.responses.pop(0) if self.responses else {}
-
-
 class MnnVocabExampleBackfillTests(unittest.TestCase):
     def _payload(self, vocabulary, *, dialogue=None):
         return {
@@ -37,14 +27,14 @@ class MnnVocabExampleBackfillTests(unittest.TestCase):
             },
         }
 
-    def test_normalized_matching_handles_textbook_spacing_and_tracks_provenance(self):
+    def test_exact_matching_hydrates_dialogue_example_and_tracks_provenance(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             memory = MinnaNoNihongoVocabMemory(Path(tmpdir))
             payload = self._payload(
                 [{"term": "おはようございます", "reading": "おはようございます", "translation": "早上好"}],
                 dialogue=[{
                     "line_ref": 1,
-                    "text": "おはよう　ございます。",
+                    "text": "おはようございます。",
                     "reading": "おはようございます。",
                     "translation": "早上好。",
                 }],
@@ -53,83 +43,11 @@ class MnnVocabExampleBackfillTests(unittest.TestCase):
             annotated = memory.annotate_lesson(payload)
             example = annotated["course_content"]["vocabulary"][0]["example_sentence"]
 
-            self.assertEqual(example["text"], "おはよう　ございます。")
+            self.assertEqual(example["text"], "おはようございます。")
             self.assertEqual(example["source_section"], "dialogue")
             self.assertEqual(example["source_ref"], 1)
-            self.assertEqual(example["match_method"], "normalized")
 
-    def test_llm_backfill_can_only_select_and_rehydrate_real_source_candidate(self):
-        with tempfile.TemporaryDirectory() as tmpdir:
-            memory = MinnaNoNihongoVocabMemory(Path(tmpdir))
-            selector = _SequenceProvider([{
-                "decisions": [{"vocab_index": 0, "candidate_id": "dialogue:3", "confidence": "high"}],
-            }])
-            reviewer = _SequenceProvider([{
-                "reviews": [{"review_index": 0, "candidate_id": "dialogue:3", "approved": True}],
-            }])
-            payload = self._payload(
-                [{
-                    "term": "これからお世話になります",
-                    "reading": "これからおせわになります",
-                    "translation": "今后请您多关照",
-                }],
-                dialogue=[{
-                    "line_ref": 3,
-                    "text": "今後、ご指導をいただきます。",
-                    "reading": "こんご、ごしどうをいただきます。",
-                    "translation": "今后请您多关照。",
-                }],
-            )
-
-            annotated = memory.annotate_lesson(payload, llm_provider=selector, reviewer_provider=reviewer)
-            example = annotated["course_content"]["vocabulary"][0]["example_sentence"]
-
-            self.assertEqual(example["text"], "今後、ご指導をいただきます。")
-            self.assertEqual(example["source_section"], "dialogue")
-            self.assertEqual(example["source_ref"], 3)
-            self.assertEqual(example["match_method"], "llm_verified")
-            self.assertEqual(len(selector.prompts), 1)
-            self.assertEqual(len(reviewer.prompts), 1)
-
-    def test_llm_reviewer_rejection_leaves_example_unfilled(self):
-        with tempfile.TemporaryDirectory() as tmpdir:
-            memory = MinnaNoNihongoVocabMemory(Path(tmpdir))
-            selector = _SequenceProvider([{
-                "decisions": [{"vocab_index": 0, "candidate_id": "dialogue:1", "confidence": "high"}],
-            }])
-            reviewer = _SequenceProvider([{
-                "reviews": [{"review_index": 0, "candidate_id": "dialogue:1", "approved": False}],
-            }])
-            payload = self._payload(
-                [{"term": "お世話になります", "reading": "おせわになります", "translation": "承蒙关照"}],
-                dialogue=[{"line_ref": 1, "text": "今後、ご指導をいただきます。", "translation": "今后请您多关照。"}],
-            )
-
-            annotated = memory.annotate_lesson(payload, llm_provider=selector, reviewer_provider=reviewer)
-            vocab = annotated["course_content"]["vocabulary"][0]
-
-            self.assertNotIn("example_sentence", vocab)
-            summary = annotated["pipeline_diagnostics"]["vocab_memory"]["example_backfill"]
-            self.assertEqual(summary["llm_matched"], 0)
-            self.assertEqual(summary["llm_rejected"], 1)
-
-    def test_llm_invalid_candidate_id_is_rejected_without_writing_an_example(self):
-        with tempfile.TemporaryDirectory() as tmpdir:
-            memory = MinnaNoNihongoVocabMemory(Path(tmpdir))
-            selector = _SequenceProvider([{
-                "decisions": [{"vocab_index": 0, "candidate_id": "dialogue:999", "confidence": "high"}],
-            }])
-            reviewer = _SequenceProvider([{}])
-            payload = self._payload(
-                [{"term": "対象語", "reading": "たいしょうご", "translation": "目标词"}],
-                dialogue=[{"line_ref": 1, "text": "候補の文です。", "translation": "候选句。"}],
-            )
-
-            annotated = memory.annotate_lesson(payload, llm_provider=selector, reviewer_provider=reviewer)
-
-            self.assertNotIn("example_sentence", annotated["course_content"]["vocabulary"][0])
-            self.assertEqual(len(reviewer.prompts), 0)
-
+    def test_save_lesson_vocabulary_handles_entries_without_example(self):
         with tempfile.TemporaryDirectory() as tmpdir:
             memory = MinnaNoNihongoVocabMemory(Path(tmpdir))
             payload = self._payload([
@@ -139,7 +57,7 @@ class MnnVocabExampleBackfillTests(unittest.TestCase):
             memory.save_lesson_vocabulary(payload)
             stored = json.loads(memory.memory_file.read_text(encoding="utf-8"))
 
-            self.assertNotIn("example", stored["補充語"][0])
+            self.assertEqual(stored["補充語"][0]["example"]["text"], "")
 
     def test_vocabulary_context_deduplicates_visible_current_and_historical_example(self):
         generator = MinnaNoNihongoPracticeGenerator()

@@ -905,12 +905,25 @@ class MinnaNoNihongoPracticeGenerator:
 
     def _context_examples_for_vocab(self, vocab: dict) -> list[dict]:
         examples = []
+        seen_visible = set()
+
+        def _visible_key(example: dict) -> tuple[str, str]:
+            return (
+                " ".join(str(example.get("text") or "").split()),
+                " ".join(str(example.get("translation") or "").split()),
+            )
+
         if isinstance(vocab.get("example_sentence"), dict) and vocab["example_sentence"].get("text"):
             examples.append(vocab["example_sentence"])
+            seen_visible.add(_visible_key(vocab["example_sentence"]))
         historical_examples = vocab.get("historical_examples") if isinstance(vocab.get("historical_examples"), list) else []
         for example in historical_examples:
-            if isinstance(example, dict) and example.get("text") and example not in examples:
+            if not isinstance(example, dict) or not example.get("text"):
+                continue
+            key = _visible_key(example)
+            if key not in seen_visible:
                 examples.append(example)
+                seen_visible.add(key)
             if len(examples) >= 2:
                 break
         return examples
