@@ -33,15 +33,25 @@ apiClient.interceptors.request.use((config) => {
   return config;
 });
 
+const PUBLIC_AUTH_PATHS = [
+  '/auth/login',
+  '/auth/signup',
+  '/auth/verify',
+  '/auth/forgot-password',
+  '/auth/reset-password',
+  '/auth/google',
+  '/auth/apple',
+];
+
 // 全局 401 拦截：token 失效时自动清除本地状态并跳转登录
-// 排除 /auth 路径的请求，避免登录接口本身的 401 触发循环跳转
+// 仅排除公开的登录/注册接口，避免认证流程本身的 401 触发循环跳转，
+// 而受保护的 /auth/profile/* 等接口返回 401 时仍能正确跳转登录页
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (
-      error.response?.status === 401 &&
-      !error.config?.url?.includes('/auth')
-    ) {
+    const url = String(error.config?.url || '');
+    const isPublicAuthCall = PUBLIC_AUTH_PATHS.some((path) => url.includes(path));
+    if (error.response?.status === 401 && !isPublicAuthCall) {
       clearAuthStorage();
       window.location.href = '/auth';
     }

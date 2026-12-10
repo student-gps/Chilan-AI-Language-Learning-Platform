@@ -11,7 +11,11 @@ from typing import List
 # 🌟 1. 挂载路由（所有的 /study/... 和 /auth/... 逻辑都已移入这两个文件）
 from routers import auth, study
 from database.connection import get_connection
-from dependencies.auth import require_current_user_id, require_matching_user_id
+from dependencies.auth import (
+    require_current_user_id,
+    require_dev_endpoints_enabled,
+    require_matching_user_id,
+)
 from config.env import get_env
 from services.course_enrollment_service import (
     ACTIVE_COURSE_STATUS,
@@ -167,7 +171,7 @@ async def get_pinyin_audio(filename: str):
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-@app.get("/dev/lesson-artifact-options")
+@app.get("/dev/lesson-artifact-options", dependencies=[Depends(require_dev_endpoints_enabled)])
 async def get_lesson_artifact_options():
     """Dev-only: list generated lesson artifacts available for local preview."""
     pipeline_options = []
@@ -210,7 +214,7 @@ async def get_lesson_artifact_options():
     return {"pipelines": pipeline_options}
 
 
-@app.get("/dev/lesson-artifact-preview")
+@app.get("/dev/lesson-artifact-preview", dependencies=[Depends(require_dev_endpoints_enabled)])
 async def get_lesson_artifact_preview(
     pipeline_id: str = "minna_no_nihongo",
     lang: str = "zh",
@@ -550,7 +554,7 @@ def _dev_content_builder_request(payload: DevContentBuilderRequest):
         raise HTTPException(status_code=400, detail=str(e)) from e
 
 
-@app.post("/dev/content-builder/preview")
+@app.post("/dev/content-builder/preview", dependencies=[Depends(require_dev_endpoints_enabled)])
 async def dev_content_builder_preview(payload: DevContentBuilderRequest):
     """Dev-only: preview the content-builder commands that would run."""
     req = _dev_content_builder_request(payload)
@@ -561,7 +565,7 @@ async def dev_content_builder_preview(payload: DevContentBuilderRequest):
         raise HTTPException(status_code=500, detail=str(e)) from e
 
 
-@app.post("/dev/content-builder/run-stream")
+@app.post("/dev/content-builder/run-stream", dependencies=[Depends(require_dev_endpoints_enabled)])
 async def dev_content_builder_run_stream(payload: DevContentBuilderRequest):
     """Dev-only: run selected content-builder stages and stream logs as NDJSON."""
     req = _dev_content_builder_request(payload)
@@ -600,7 +604,7 @@ async def dev_content_builder_run_stream(payload: DevContentBuilderRequest):
     return StreamingResponse(event_stream(), media_type="application/x-ndjson")
 
 
-@app.post("/dev/course-reset/preview")
+@app.post("/dev/course-reset/preview", dependencies=[Depends(require_dev_endpoints_enabled)])
 async def dev_course_reset_preview(payload: DevCourseResetRequest):
     """Dev-only: preview course-scoped reset impact without mutating DB/R2/local files."""
     req = _dev_reset_request(payload, dry_run=True)
@@ -626,7 +630,7 @@ async def dev_course_reset_preview(payload: DevCourseResetRequest):
         raise HTTPException(status_code=500, detail=str(e)) from e
 
 
-@app.post("/dev/course-sync/preview")
+@app.post("/dev/course-sync/preview", dependencies=[Depends(require_dev_endpoints_enabled)])
 async def dev_course_sync_preview(payload: DevCourseSyncRequest):
     """Dev-only: preview generated lesson JSON sync impact without DB/R2 mutation."""
     req = _dev_sync_request(payload, dry_run=True)
@@ -637,7 +641,7 @@ async def dev_course_sync_preview(payload: DevCourseSyncRequest):
         raise HTTPException(status_code=500, detail=str(e)) from e
 
 
-@app.post("/dev/course-sync/execute")
+@app.post("/dev/course-sync/execute", dependencies=[Depends(require_dev_endpoints_enabled)])
 async def dev_course_sync_execute(payload: DevCourseSyncRequest):
     """Dev-only: execute a confirmed course sync."""
     req = _dev_sync_request(payload, dry_run=False)
@@ -650,7 +654,7 @@ async def dev_course_sync_execute(payload: DevCourseSyncRequest):
         raise HTTPException(status_code=500, detail=str(e)) from e
 
 
-@app.post("/dev/course-sync/execute-stream")
+@app.post("/dev/course-sync/execute-stream", dependencies=[Depends(require_dev_endpoints_enabled)])
 async def dev_course_sync_execute_stream(payload: DevCourseSyncRequest):
     """Dev-only: execute a confirmed course sync and stream progress events as NDJSON."""
     req = _dev_sync_request(payload, dry_run=False)
@@ -690,7 +694,7 @@ async def dev_course_sync_execute_stream(payload: DevCourseSyncRequest):
     return StreamingResponse(event_stream(), media_type="application/x-ndjson")
 
 
-@app.post("/dev/course-reset/execute")
+@app.post("/dev/course-reset/execute", dependencies=[Depends(require_dev_endpoints_enabled)])
 async def dev_course_reset_execute(payload: DevCourseResetRequest):
     """Dev-only: execute a confirmed course-scoped reset action."""
     req = _dev_reset_request(payload, dry_run=False)
@@ -1194,7 +1198,12 @@ async def get_classroom_stats(
         cur.close()
 
 @app.get("/daily_tasks/{user_id}")
-async def get_daily_tasks(user_id: str, db=Depends(get_db)):
+async def get_daily_tasks(
+    user_id: str,
+    current_user_id: str = Depends(require_current_user_id),
+    db=Depends(get_db),
+):
+    require_matching_user_id(user_id, current_user_id)
     cur = db.cursor()
     try:
         query = """
@@ -1213,7 +1222,11 @@ async def get_daily_tasks(user_id: str, db=Depends(get_db)):
         cur.close()
 
 @app.get("/overview/stats/{user_id}")
-async def get_overview_stats(user_id: str, db=Depends(get_db)):
+async def get_overview_stats(
+    user_id: str,
+    current_user_id: str = Depends(require_current_user_id),
+    db=Depends(get_db),
+):
     """
     学习概览统计：
     - due_count:        当前待复习题目数
@@ -1221,6 +1234,7 @@ async def get_overview_stats(user_id: str, db=Depends(get_db)):
     - mastered_count:   已掌握词汇总数
     - level:            学习阶段（按掌握数分档：L1-L5）
     """
+    require_matching_user_id(user_id, current_user_id)
     cur = db.cursor()
     try:
         # 1. 待复习数（仅活跃课程）

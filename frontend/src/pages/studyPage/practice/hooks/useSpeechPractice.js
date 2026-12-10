@@ -3,12 +3,9 @@ import { transcribeSpeech } from '../../../../api/apiClient';
 import { getQuestionTypeConfig, isSpeechQuestion } from '../questionTypeConfig';
 
 const DEFAULT_SPEECH_CONFIG = {
-    pass_threshold: 0.88,
-    review_threshold: 0.78,
     min_asr_confidence: 0.6,
     max_attempts: 3,
-    max_duration_sec: 15,
-    allow_paraphrase: true
+    max_duration_sec: 15
 };
 
 const RECORDER_MIME_TYPES = [
@@ -25,20 +22,26 @@ const FRONTEND_NOISE_TRANSCRIPT_PATTERNS = [
     /^caption(?:s)?\s*by\s*.+$/i
 ];
 
+const toOptionalFiniteNumber = (value) => {
+    if (value === null || value === undefined || value === '') return null;
+    const numeric = Number(value);
+    return Number.isFinite(numeric) ? numeric : null;
+};
+
 const normalizeSpeechConfig = (question) => {
     const raw = question?.metadata?.speech_eval_config || {};
-    const maxAttempts = Number(raw.max_attempts);
-    const maxDurationSec = Number(raw.max_duration_sec);
-    const minConfidence = Number(raw.min_asr_confidence);
+    const maxAttempts = toOptionalFiniteNumber(raw.max_attempts);
+    const maxDurationSec = toOptionalFiniteNumber(raw.max_duration_sec);
+    const minConfidence = toOptionalFiniteNumber(raw.min_asr_confidence);
 
     return {
         ...DEFAULT_SPEECH_CONFIG,
         ...raw,
-        max_attempts: Number.isFinite(maxAttempts) && maxAttempts > 0 ? Math.floor(maxAttempts) : DEFAULT_SPEECH_CONFIG.max_attempts,
+        max_attempts: maxAttempts !== null && maxAttempts > 0 ? Math.floor(maxAttempts) : DEFAULT_SPEECH_CONFIG.max_attempts,
         max_duration_sec:
-            Number.isFinite(maxDurationSec) && maxDurationSec > 0 ? Math.floor(maxDurationSec) : DEFAULT_SPEECH_CONFIG.max_duration_sec,
+            maxDurationSec !== null && maxDurationSec > 0 ? Math.floor(maxDurationSec) : DEFAULT_SPEECH_CONFIG.max_duration_sec,
         min_asr_confidence:
-            Number.isFinite(minConfidence) && minConfidence >= 0 ? minConfidence : DEFAULT_SPEECH_CONFIG.min_asr_confidence
+            minConfidence !== null && minConfidence >= 0 ? minConfidence : DEFAULT_SPEECH_CONFIG.min_asr_confidence
     };
 };
 
@@ -78,9 +81,10 @@ export default function useSpeechPractice({ currentQuestion, onTranscriptReady, 
     const speechMode = isSpeechQuestion(currentQuestion);
     const questionConfig = useMemo(() => getQuestionTypeConfig(currentQuestion), [currentQuestion]);
     const speechConfig = useMemo(() => normalizeSpeechConfig(currentQuestion), [currentQuestion]);
+    const speechConfidence = toOptionalFiniteNumber(speechMeta?.confidence);
     const lowConfidence =
-        Number.isFinite(Number(speechMeta?.confidence)) &&
-        Number(speechMeta?.confidence) < speechConfig.min_asr_confidence;
+        speechConfidence !== null &&
+        speechConfidence < speechConfig.min_asr_confidence;
 
     const clearRecordingTimer = useCallback(() => {
         if (stopTimerRef.current) {
@@ -203,8 +207,8 @@ export default function useSpeechPractice({ currentQuestion, onTranscriptReady, 
                 return;
             }
 
-            const conf = Number(result?.confidence);
-            if (Number.isFinite(conf) && conf < speechConfig.min_asr_confidence) {
+            const conf = toOptionalFiniteNumber(result?.confidence);
+            if (conf !== null && conf < speechConfig.min_asr_confidence) {
                 setSpeechError(t('speech_error_low_confidence', { confidence: conf.toFixed(2) }));
             }
         } catch (error) {

@@ -1,9 +1,14 @@
 ﻿import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-from backend.content_builder.zh.integrated_chinese.scripts.backfill_vocab_example_pinyin import backfill_file
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
+
+from content_builder.zh.integrated_chinese.scripts.backfill_vocab_example_pinyin import backfill_file
 
 
 class BackfillVocabularyExamplePinyinTests(unittest.TestCase):

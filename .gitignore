@@ -36,6 +36,7 @@ project report/
 
 # 教材源码入库，原始教材、媒体、缓存和生成数据留在本地。
 backend/content_builder/**/artifacts/
+.remotion/
 frontend/.remotion/
 tmp/
 *.local.json

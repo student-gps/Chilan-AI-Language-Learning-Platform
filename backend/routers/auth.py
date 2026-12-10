@@ -1,4 +1,4 @@
-import re, random, httpx, jwt, smtplib, traceback
+import re, secrets, httpx, jwt, smtplib, traceback
 from datetime import datetime, timezone, timedelta
 from email.mime.text import MIMEText
 from fastapi import APIRouter, HTTPException, Depends, Request
@@ -7,9 +7,21 @@ from jwt import PyJWKClient
 from psycopg2.extras import RealDictCursor
 from database.connection import get_connection
 from database.utils import get_password_hash, verify_password, create_access_token
+from dependencies.auth import require_current_user_id, require_matching_user_id
 from config.env import get_env, get_env_bool, get_env_int
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
+
+PASSWORD_PATTERN = r"^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9])(?=\S+$).{8,32}$"
+
+
+def _generate_verification_code() -> str:
+    return f"{secrets.randbelow(900000) + 100000}"
+
+
+def _validate_password_strength(password: str) -> None:
+    if not re.match(PASSWORD_PATTERN, password or ""):
+        raise HTTPException(status_code=400, detail="Password too weak")
 
 
 class SignupReq(BaseModel):
@@ -232,7 +244,7 @@ def _verification_code_error_message(kind: str, lang: str) -> str:
 
 
 def _raise_if_verification_code_invalid(db, email: str, row, submitted_code: str, lang: str):
-    if not row or row[0] != submitted_code:
+    if not row or not secrets.compare_digest(str(row[0]), str(submitted_code or "")):
         raise HTTPException(status_code=400, detail=_verification_code_error_message("invalid", lang))
     created_at = row[1] if len(row) > 1 else None
     if _verification_code_expired(created_at):
@@ -276,7 +288,12 @@ def is_unusual_login(recent_logs, login_context: dict) -> bool:
 
 
 @router.get("/login-history/{user_id}")
-async def get_login_history(user_id: str, db=Depends(get_db)):
+async def get_login_history(
+    user_id: str,
+    current_user_id: str = Depends(require_current_user_id),
+    db=Depends(get_db),
+):
+    require_matching_user_id(user_id, current_user_id)
     cur = db.cursor(cursor_factory=RealDictCursor)
     cur.execute(
         """
@@ -292,7 +309,12 @@ async def get_login_history(user_id: str, db=Depends(get_db)):
 
 
 @router.get("/profile/{user_id}")
-async def get_profile(user_id: str, db=Depends(get_db)):
+async def get_profile(
+    user_id: str,
+    current_user_id: str = Depends(require_current_user_id),
+    db=Depends(get_db),
+):
+    require_matching_user_id(user_id, current_user_id)
     cur = db.cursor()
     cur.execute(
         "SELECT user_id, username, email, password_hash FROM users WHERE user_id::text = %s",
@@ -310,7 +332,13 @@ async def get_profile(user_id: str, db=Depends(get_db)):
 
 
 @router.put("/profile/{user_id}")
-async def update_profile(user_id: str, req: UpdateProfileReq, db=Depends(get_db)):
+async def update_profile(
+    user_id: str,
+    req: UpdateProfileReq,
+    current_user_id: str = Depends(require_current_user_id),
+    db=Depends(get_db),
+):
+    require_matching_user_id(user_id, current_user_id)
     username = (req.username or "").strip()
     if len(username) < 2 or len(username) > 24:
         raise HTTPException(status_code=400, detail="Username must be 2-24 characters")
@@ -341,10 +369,15 @@ async def update_profile(user_id: str, req: UpdateProfileReq, db=Depends(get_db)
 
 
 @router.put("/change-password/{user_id}")
-async def change_password(user_id: str, req: ChangePasswordReq, request: Request, db=Depends(get_db)):
-    password_pattern = r"^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9])(?=\S+$).{8,32}$"
-    if not re.match(password_pattern, req.new_password):
-        raise HTTPException(status_code=400, detail="Password too weak")
+async def change_password(
+    user_id: str,
+    req: ChangePasswordReq,
+    request: Request,
+    current_user_id: str = Depends(require_current_user_id),
+    db=Depends(get_db),
+):
+    require_matching_user_id(user_id, current_user_id)
+    _validate_password_strength(req.new_password)
 
     cur = db.cursor()
     cur.execute(
@@ -354,6 +387,8 @@ async def change_password(user_id: str, req: ChangePasswordReq, request: Request
     user = cur.fetchone()
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
+    if resolve_login_provider(user[0]) != "password":
+        raise HTTPException(status_code=400, detail="Password change is not available for social login accounts")
     if not verify_password(req.current_password, user[0]):
         raise HTTPException(status_code=400, detail="Current password is incorrect")
     if req.current_password == req.new_password:
@@ -374,7 +409,13 @@ async def change_password(user_id: str, req: ChangePasswordReq, request: Request
 
 
 @router.delete("/account/{user_id}")
-async def delete_account(user_id: str, req: DeleteAccountReq, db=Depends(get_db)):
+async def delete_account(
+    user_id: str,
+    req: DeleteAccountReq,
+    current_user_id: str = Depends(require_current_user_id),
+    db=Depends(get_db),
+):
+    require_matching_user_id(user_id, current_user_id)
     if (req.confirm_text or "").strip().upper() != "DELETE":
         raise HTTPException(status_code=400, detail="Please type DELETE to confirm")
 
@@ -899,15 +940,28 @@ def try_send_password_changed_email(
 
 @router.post("/signup")
 async def signup(req: SignupReq, request: Request, db=Depends(get_db)):
-    password_pattern = r"^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9])(?=\S+$).{8,32}$"
-    if not re.match(password_pattern, req.password):
-        raise HTTPException(status_code=400, detail="Password too weak")
+    _validate_password_strength(req.password)
     cur = db.cursor()
-    code = f"{random.randint(100000, 999999)}"
+    cur.execute("SELECT is_active FROM users WHERE email = %s", (req.email,))
+    existing = cur.fetchone()
+    if existing and existing[0]:
+        raise HTTPException(status_code=409, detail="Email already registered")
+
+    code = _generate_verification_code()
     cur.execute(
-        "INSERT INTO users (username, email, password_hash, is_active) VALUES (%s, %s, %s, FALSE) ON CONFLICT (email) DO UPDATE SET password_hash = EXCLUDED.password_hash;",
+        """
+        INSERT INTO users (username, email, password_hash, is_active)
+        VALUES (%s, %s, %s, FALSE)
+        ON CONFLICT (email)
+        DO UPDATE SET password_hash = EXCLUDED.password_hash
+        WHERE users.is_active = FALSE
+        RETURNING user_id;
+        """,
         (req.email.split('@')[0], req.email, get_password_hash(req.password))
     )
+    if not cur.fetchone():
+        db.rollback()
+        raise HTTPException(status_code=409, detail="Email already registered")
     cur.execute(
         "INSERT INTO verification_codes (email, code, created_at) VALUES (%s, %s, CURRENT_TIMESTAMP) ON CONFLICT (email) DO UPDATE SET code = EXCLUDED.code, created_at = CURRENT_TIMESTAMP;",
         (req.email, code)
@@ -972,7 +1026,7 @@ async def forgot_password(req: ForgotReq, request: Request, db=Depends(get_db)):
     cur.execute("SELECT user_id FROM users WHERE email = %s AND is_active = TRUE", (req.email,))
     if not cur.fetchone():
         raise HTTPException(status_code=404, detail="Email not found")
-    code = f"{random.randint(100000, 999999)}"
+    code = _generate_verification_code()
     cur.execute(
         "INSERT INTO verification_codes (email, code, created_at) VALUES (%s, %s, CURRENT_TIMESTAMP) ON CONFLICT (email) DO UPDATE SET code = EXCLUDED.code, created_at = CURRENT_TIMESTAMP;",
         (req.email, code)
@@ -984,11 +1038,18 @@ async def forgot_password(req: ForgotReq, request: Request, db=Depends(get_db)):
 
 @router.post("/reset-password")
 async def reset_password(req: ResetReq, request: Request, db=Depends(get_db)):
+    _validate_password_strength(req.new_password)
     cur = db.cursor()
     cur.execute("SELECT code, created_at FROM verification_codes WHERE email = %s", (req.email,))
     row = cur.fetchone()
     _raise_if_verification_code_invalid(db, req.email, row, req.code, resolve_auth_email_lang(request=request))
-    cur.execute("UPDATE users SET password_hash = %s WHERE email = %s", (get_password_hash(req.new_password), req.email))
+    cur.execute(
+        "UPDATE users SET password_hash = %s WHERE email = %s AND is_active = TRUE RETURNING user_id",
+        (get_password_hash(req.new_password), req.email),
+    )
+    if not cur.fetchone():
+        db.rollback()
+        raise HTTPException(status_code=404, detail="Active account not found")
     _delete_verification_code(db, req.email)
     db.commit()
     try_send_password_changed_email(

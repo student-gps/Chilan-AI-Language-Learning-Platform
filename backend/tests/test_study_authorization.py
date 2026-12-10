@@ -2,7 +2,7 @@ import unittest
 from datetime import timedelta
 from unittest.mock import patch
 
-from .test_helpers import FakeConnection, SmokeTestCaseMixin, study
+from .test_helpers import FakeConnection, SmokeTestCaseMixin, init_flow_service, study
 from database.utils import create_access_token
 
 
@@ -77,7 +77,7 @@ class StudyAuthorizationTests(SmokeTestCaseMixin, unittest.TestCase):
             return {}
 
         fake_db = FakeConnection(handler)
-        with patch.object(study, "get_connection", return_value=fake_db):
+        with patch.object(init_flow_service, "get_connection", return_value=fake_db):
             response = self.client.get(
                 "/study/init",
                 params={"course_id": 1, "lesson_id": 101, "browse": 1},
@@ -100,7 +100,7 @@ class StudyAuthorizationTests(SmokeTestCaseMixin, unittest.TestCase):
             return {}
 
         fake_db = FakeConnection(handler)
-        with patch.object(study, "get_connection", return_value=fake_db):
+        with patch.object(init_flow_service, "get_connection", return_value=fake_db):
             response = self.client.get(
                 "/study/practice_items",
                 params={"course_id": 1, "lesson_id": 101},

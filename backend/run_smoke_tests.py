@@ -5,6 +5,8 @@ import unittest
 TEST_MODULES = [
     "tests.test_auth_login",
     "tests.test_auth_google",
+    "tests.test_auth_password_notifications",
+    "tests.test_answer_storage",
     "tests.test_study_init",
     "tests.test_study_evaluate",
     "tests.test_evaluator_unit",

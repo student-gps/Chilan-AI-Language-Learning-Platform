@@ -112,20 +112,9 @@ def test_asr_service():
 async def test_evaluator_service():
     tools = FakeTools({"level": 4, "is_correct": True, "explanation": "unused"})
     evaluator = StudyEvaluator(tools=tools)
-    speech_cfg = {"pass_threshold": 0.88, "review_threshold": 0.78, "min_asr_confidence": 0.60}
+    speech_cfg = {"min_asr_confidence": 0.60}
 
-    high_res = await evaluator.process_judge(
-        q_type="SPEAK",
-        user_ans="我喜欢学习中文",
-        origin="I like learning Chinese",
-        std_answers=["我喜欢学习中文"],
-        vector_score=0.93,
-        input_mode="speech",
-        asr_confidence=0.95,
-        speech_eval_config=speech_cfg,
-    )
-    assert high_res["isCorrect"] is True
-    assert high_res["judgedBy"] == "Vector Engine"
+    assert evaluator.check_exact("我喜欢学习中文！", ["我喜欢学习中文"]) is True
     assert tools.calls == 0
 
     retry_res = evaluator.check_speech_readiness(
@@ -143,7 +132,6 @@ async def test_evaluator_service():
         user_ans="我平时会看书",
         origin="I usually read books.",
         std_answers=["我平时看书"],
-        vector_score=0.82,
         input_mode="speech",
         asr_confidence=0.90,
         speech_eval_config=speech_cfg,
@@ -152,21 +140,20 @@ async def test_evaluator_service():
     assert mid_res["judgedBy"] == "LLM Mentor"
     assert mid_res["isCorrect"] is True
 
-    strict_tools = FakeTools({"level": 4, "is_correct": True, "explanation": "unused"})
-    evaluator_strict = StudyEvaluator(tools=strict_tools)
-    strict_res = await evaluator_strict.process_judge(
+    wrong_tools = FakeTools({"level": 1, "is_correct": False, "explanation": "意思不符"})
+    evaluator_wrong = StudyEvaluator(tools=wrong_tools)
+    wrong_res = await evaluator_wrong.process_judge(
         q_type="SPEAK",
         user_ans="noise",
         origin="I usually read books.",
         std_answers=["correct answer"],
-        vector_score=0.50,
         input_mode="speech",
         asr_confidence=0.90,
-        speech_eval_config={**speech_cfg, "allow_paraphrase": False},
+        speech_eval_config=speech_cfg,
     )
-    assert strict_res["isCorrect"] is False
-    assert strict_res["judgedBy"] == "Vector Engine"
-    assert strict_tools.calls == 0
+    assert wrong_res["isCorrect"] is False
+    assert wrong_res["judgedBy"] == "LLM Mentor"
+    assert wrong_tools.calls == 1
 
 
 def main():

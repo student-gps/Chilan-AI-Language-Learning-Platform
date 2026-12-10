@@ -3,6 +3,17 @@ from datetime import datetime, timezone, timedelta
 from unittest.mock import patch
 
 from .test_helpers import FakeConnection, SmokeTestCaseMixin, auth, get_password_hash, main
+from database.utils import create_access_token
+
+
+USER_ID = "11111111-1111-1111-1111-111111111111"
+
+
+def auth_headers(extra=None):
+    headers = {"Authorization": f"Bearer {create_access_token({'sub': USER_ID})}"}
+    if extra:
+        headers.update(extra)
+    return headers
 
 
 class AuthPasswordNotificationSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
@@ -15,7 +26,7 @@ class AuthPasswordNotificationSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
                 return {"fetchone": ("123456", created_at)}
             if "UPDATE users SET password_hash = %s WHERE email = %s" in query:
                 updated_password_hashes.append(params[0])
-                return {}
+                return {"fetchone": (USER_ID,)}
             return {}
 
         fake_db = FakeConnection(handler)
@@ -29,12 +40,12 @@ class AuthPasswordNotificationSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
                     "code": "123456",
                     "new_password": "Passw0rd!",
                 },
-                headers={
+                headers=auth_headers({
                     "X-Chilan-Interface-Language": "ja",
                     "accept-language": "en-US,en;q=0.9",
                     "x-forwarded-for": "203.0.113.7",
                     "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/138.0 Safari/537.36",
-                },
+                }),
             )
 
         self.assertEqual(response.status_code, 200)
@@ -99,12 +110,12 @@ class AuthPasswordNotificationSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
                     "current_password": "OldPassw0rd!",
                     "new_password": "NewPassw0rd!",
                 },
-                headers={
+                headers=auth_headers({
                     "X-Chilan-Interface-Language": "ja",
                     "accept-language": "en-US,en;q=0.9",
                     "x-forwarded-for": "203.0.113.7",
                     "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/138.0 Safari/537.36",
-                },
+                }),
             )
 
         self.assertEqual(response.status_code, 200)
@@ -137,12 +148,12 @@ class AuthPasswordNotificationSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
                     "current_password": "OldPassw0rd!",
                     "new_password": "NewPassw0rd!",
                 },
-                headers={
+                headers=auth_headers({
                     "X-Chilan-Interface-Language": "ja",
                     "accept-language": "en-US,en;q=0.9",
                     "x-forwarded-for": "203.0.113.7",
                     "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/138.0 Safari/537.36",
-                },
+                }),
             )
 
         self.assertEqual(response.status_code, 200)

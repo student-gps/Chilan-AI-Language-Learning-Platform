@@ -465,6 +465,10 @@ class MinnaNoNihongoExplanationComposer:
             group = "core"
             source_items = context["core_vocabulary"]
             heading = "主线词汇"
+        elif kind == "vocabulary":
+            group = "core"
+            source_items = context["vocabulary"]
+            heading = "主线词汇"
         else:
             group = "core"
             source_items = context["core_vocabulary"]

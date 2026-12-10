@@ -16,7 +16,11 @@ from psycopg2.extras import RealDictCursor
 # 🌟 动态引入路径
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 from database.connection import get_connection
-from dependencies.auth import require_current_user_id, require_matching_user_id
+from dependencies.auth import (
+    require_current_user_id,
+    require_dev_endpoints_enabled,
+    require_matching_user_id,
+)
 
 # 🌟 引入监控工具和原有服务
 from services.utils.monitor import PerformanceMonitor
@@ -274,6 +278,9 @@ def ensure_lesson_progress_columns(cur):
     """)
 
 
+_VOCAB_KNOWLEDGE_SCHEMA_READY = False
+
+
 def ensure_vocabulary_knowledge_table(cur):
     cur.execute("""
         CREATE TABLE IF NOT EXISTS vocabulary_knowledge (
@@ -291,13 +298,16 @@ def ensure_vocabulary_knowledge_table(cur):
 
 def _run_startup_migrations():
     """在应用启动时执行一次性 schema 迁移，避免每次请求重复跑 DDL。"""
+    global _VOCAB_KNOWLEDGE_SCHEMA_READY
     try:
         conn = get_connection()
         cur = conn.cursor()
         ensure_lesson_progress_columns(cur)
+        ensure_vocabulary_knowledge_table(cur)
         ensure_language_item_progress_item_key(cur)
         ensure_review_logs_item_columns(cur)
         conn.commit()
+        _VOCAB_KNOWLEDGE_SCHEMA_READY = True
         cur.close()
         conn.close()
         print("[startup] schema migrations applied.")
@@ -371,6 +381,7 @@ def ensure_review_logs_item_columns(cur):
             item_id = COALESCE(rl.item_id, li.item_id)
         FROM language_items li
         WHERE rl.item_id = li.item_id
+          AND (rl.course_id IS NULL OR rl.lesson_id IS NULL)
     """)
     cur.execute("""
         CREATE INDEX IF NOT EXISTS review_logs_user_item_time_idx
@@ -817,12 +828,15 @@ async def get_knowledge_details(
     item_id: int,
     current_user_id: str = Depends(require_current_user_id),
 ):
+    global _VOCAB_KNOWLEDGE_SCHEMA_READY
     conn = None
     try:
         conn = get_connection()
         cur = conn.cursor(cursor_factory=RealDictCursor)
-        ensure_vocabulary_knowledge_table(cur)
-        conn.commit()
+        if not _VOCAB_KNOWLEDGE_SCHEMA_READY:
+            ensure_vocabulary_knowledge_table(cur)
+            conn.commit()
+            _VOCAB_KNOWLEDGE_SCHEMA_READY = True
 
         cur.execute("""
             SELECT item_id, course_id, lesson_id, question_type, original_text, standard_answers, metadata
@@ -951,7 +965,7 @@ async def generate_tts(text: str, language: str = Query("zh")):
 # ==========================================
 # 接口 6: 完成课程，推进总体进度
 # ==========================================
-@router.get("/study/lesson_preview")
+@router.get("/study/lesson_preview", dependencies=[Depends(require_dev_endpoints_enabled)])
 async def lesson_preview(course_id: int, lesson_id: int):
     """Dev-only: fetch a specific lesson's render plan by lesson_id."""
     conn = None

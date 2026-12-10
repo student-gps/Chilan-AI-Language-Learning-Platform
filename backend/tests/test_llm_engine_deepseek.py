@@ -168,10 +168,10 @@ class DeepSeekJudgeEngineTests(unittest.TestCase):
             fallback_engine=fallback,
         )
 
-        result = run(engine.generate_json("Return valid JSON only."))
+        with self.assertRaises(Exception) as ctx:
+            run(engine.generate_json("Return valid JSON only."))
 
-        self.assertEqual(result["level"], 1)
-        self.assertFalse(result["is_correct"])
+        self.assertIn("401 invalid_api_key", str(ctx.exception))
         fallback._call_sync.assert_not_called()
     @patch("openai.OpenAI")
     def test_status_coded_non_retryable_deepseek_failure_does_not_use_fallback(self, mock_openai):
@@ -189,9 +189,10 @@ class DeepSeekJudgeEngineTests(unittest.TestCase):
             fallback_engine=fallback,
         )
 
-        result = run(engine.generate_json("Return valid JSON only."))
+        with self.assertRaises(Exception) as ctx:
+            run(engine.generate_json("Return valid JSON only."))
 
-        self.assertEqual(result["level"], 1)
+        self.assertIn("gateway timeout", str(ctx.exception))
         fallback._call_sync.assert_not_called()
 
 

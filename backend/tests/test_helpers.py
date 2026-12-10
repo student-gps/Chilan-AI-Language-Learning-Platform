@@ -42,12 +42,14 @@ class FakeCursor:
         self.executed_queries = executed_queries
         self.fetchone_value = None
         self.fetchall_value = []
+        self.rowcount = 0
 
     def execute(self, query, params=None):
         self.executed_queries.append((query, params))
         result = self.handler(query, params) or {}
         self.fetchone_value = result.get("fetchone")
         self.fetchall_value = result.get("fetchall", [])
+        self.rowcount = result.get("rowcount", 0)
 
     def fetchone(self):
         return self.fetchone_value
