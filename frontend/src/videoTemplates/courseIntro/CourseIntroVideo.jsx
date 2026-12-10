@@ -204,8 +204,7 @@ function SlideAI() {
     const { t } = useTranslation();
     const tiers = [
         { n: '1', color: chalk.blue },
-        { n: '2', color: chalk.green },
-        { n: '3', color: chalk.pink },
+        { n: '2', color: chalk.pink },
     ];
     return (
         <div style={{ flex: 1, display: 'flex', padding: '10px 52px 10px', gap: 36, alignItems: 'center' }}>

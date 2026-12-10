@@ -35,11 +35,6 @@ function normalizeJapanese(value) {
         .replace(/\s+/g, '');
 }
 
-function hasMeaningfulReading(text, reading) {
-    if (!reading) return false;
-    return normalizeJapanese(text) !== normalizeJapanese(reading);
-}
-
 function tokenHasRuby(token) {
     const surface = cleanText(token?.surface);
     const reading = cleanText(token?.annotation ?? token?.reading);

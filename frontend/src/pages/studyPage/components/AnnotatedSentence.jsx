@@ -31,8 +31,8 @@ export default function AnnotatedSentence({
     pinyinClassName = '',
     textClassName = '',
     // legacy layout props \u2014 no longer used, kept for call-site compat
-    wrapperClassName,
-    tokenClassName,
+    wrapperClassName: _wrapperClassName,
+    tokenClassName: _tokenClassName,
 }) {
     const items = normalizeTokens(tokens, cn, py);
 

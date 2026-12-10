@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Clipboard, Database, FileJson, HardDrive, Loader2, RotateCcw, Search, Trash2 } from 'lucide-react';
 import apiClient from '../api/apiClient';
 
@@ -94,6 +94,8 @@ export default function CourseMaintenance() {
         setReport(null);
     }, []);
 
+    const initialCourseIdRef = useRef(courseId);
+
     useEffect(() => {
         let cancelled = false;
         const loadCourses = async () => {
@@ -103,7 +105,7 @@ export default function CourseMaintenance() {
                 const rows = Array.isArray(res.data) ? res.data : [];
                 if (cancelled) return;
                 setCourses(rows);
-                const current = rows.find((course) => Number(course.course_id ?? course.id) === Number(courseId));
+                const current = rows.find((course) => Number(course.course_id ?? course.id) === Number(initialCourseIdRef.current));
                 if (current) applyCourse(current);
             } catch (err) {
                 console.error('load courses failed:', err);
@@ -113,7 +115,7 @@ export default function CourseMaintenance() {
         };
         loadCourses();
         return () => { cancelled = true; };
-    }, []);
+    }, [applyCourse]);
 
     const toggleAction = (id) => {
         setActions((prev) => {

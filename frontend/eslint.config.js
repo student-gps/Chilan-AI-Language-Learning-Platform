@@ -25,7 +25,7 @@ export default defineConfig([
     rules: {
       'no-unused-vars': ['error', {
         varsIgnorePattern: '^([A-Z_]|motion$)',
-        argsIgnorePattern: '^_',
+        argsIgnorePattern: '^([A-Z_])',
         caughtErrorsIgnorePattern: '^_',
       }],
       'react-hooks/set-state-in-effect': 'off',

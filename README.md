@@ -29,15 +29,15 @@
 
 Chilan is an AI-powered, course-based language learning platform built around structured Chinese, English, and Japanese study tracks. This repository combines a learner-facing web app, a FastAPI backend, public developer docs, and contribution-friendly project metadata.
 
-At the product level, Chilan is designed to solve a familiar learning problem: string-match grading is fast, but often too rigid. Instead of stopping at exact answers, Chilan uses a **three-tier evaluation flow** — regex or normalized matching first, embedding similarity second, and LLM judgment last — so feedback can stay efficient for obvious cases while remaining flexible when answers are semantically close.
+At the product level, Chilan is designed to solve a familiar learning problem: string-match grading is fast, but often too rigid. Instead of stopping at exact answers, Chilan uses a **two-tier evaluation flow** — regex or normalized matching first, then LLM semantic judgment with explanation for every unmatched answer — so feedback stays instant for exact matches while accepting semantically equivalent wording.
 
 ## Highlights
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <strong>🧠 Three-tier semantic grading</strong><br />
-      Regex and pattern matching for fast wins, embeddings for semantic near-matches, and LLM analysis for nuanced evaluation and feedback.
+      <strong>🧠 Two-tier semantic grading</strong><br />
+      Regex and pattern matching for instant exact matches, followed by LLM analysis for meaning-based grading and nuanced feedback.
     </td>
     <td width="50%" valign="top">
       <strong>🔁 FSRS-driven review loop</strong><br />
@@ -109,7 +109,7 @@ At the product level, Chilan is designed to solve a familiar learning problem: s
    The app transitions through teaching, practice, review, completion, and related states.
 
 4. **Submit text or speech answers**  
-   Evaluation runs through the three-tier pipeline via the backend study flow.
+   Evaluation runs through the two-tier pipeline via the backend study flow.
 
 5. **Return through the review loop**  
    Review scheduling, stability, and progress updates feed back into classroom and overview experiences.

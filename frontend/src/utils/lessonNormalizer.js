@@ -77,6 +77,7 @@ export function normalizeLesson(data) {
         ...vocab,
         example_sentence: {
           ...ex,
+          translation: ex.translation || ex.en || '',
           tokens: _normaliseTokenArray(ex.tokens || ex.words),
         },
       };

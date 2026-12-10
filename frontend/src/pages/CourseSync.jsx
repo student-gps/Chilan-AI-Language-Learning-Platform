@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, CheckCircle2, Clipboard, DatabaseZap, FileJson, Loader2, RotateCw, Search, UploadCloud } from 'lucide-react';
 import apiClient from '../api/apiClient';
 
@@ -89,6 +89,8 @@ export default function CourseSync() {
         setReport(null);
     }, []);
 
+    const initialCourseIdRef = useRef(courseId);
+
     useEffect(() => {
         let cancelled = false;
         const loadCourses = async () => {
@@ -98,7 +100,7 @@ export default function CourseSync() {
                 const rows = Array.isArray(res.data) ? res.data : [];
                 if (cancelled) return;
                 setCourses(rows);
-                const current = rows.find((course) => Number(course.course_id ?? course.id) === Number(courseId));
+                const current = rows.find((course) => Number(course.course_id ?? course.id) === Number(initialCourseIdRef.current));
                 if (current) applyCourse(current);
             } catch (err) {
                 console.error('load courses failed:', err);
@@ -108,7 +110,7 @@ export default function CourseSync() {
         };
         loadCourses();
         return () => { cancelled = true; };
-    }, []);
+    }, [applyCourse]);
 
     const addProgressLog = useCallback((event) => {
         const now = new Date();

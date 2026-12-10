@@ -81,7 +81,7 @@ const currentCueFor = (slide, localMs) => {
 const cleanCaptionText = (text = '') => String(text).replace(/\[[a-z]{2}:([^\]]+)\]/gi, '$1');
 
 export default function LessonSlideDeckPlayer({ deck, apiBase = '' }) {
-    const slides = Array.isArray(deck?.slides) ? deck.slides : [];
+    const slides = useMemo(() => (Array.isArray(deck?.slides) ? deck.slides : []), [deck]);
     const [index, setIndex] = useState(0);
     const [playing, setPlaying] = useState(false);
     const [localMs, setLocalMs] = useState(0);

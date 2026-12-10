@@ -30,7 +30,7 @@ export default function WordContextCard({ word, pinyin, metadata, knowledgeData,
     const displayPinyin = knowledgeData?.pinyin || currentSense?.pinyin || pinyin;
     const displayDefinition = currentSense?.definition || '';
     const displayPartOfSpeech = currentSense?.part_of_speech || '';
-    const primaryExample = currentSense?.example_sentence;
+    const primaryExample = normalizeExample(currentSense?.example_sentence);
     const combinedExamples = [];
     const [showPinyin, setShowPinyin] = useState({});
     const [showTranslation, setShowTranslation] = useState({});
