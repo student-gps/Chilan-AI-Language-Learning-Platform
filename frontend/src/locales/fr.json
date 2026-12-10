@@ -1,0 +1,1494 @@
+{
+  "nav_auth": "Connexion/S'inscrire",
+  "auth_login": "Connexion",
+  "auth_register": "S'inscrire",
+  "auth_email": "Adresse E-mail",
+  "auth_password": "Mot de passe",
+  "auth_confirm_password": "Confirmer le mot de passe",
+  "auth_submit_reg": "S'inscrire",
+  "auth_submit_login": "Connexion",
+  "auth_submit_continue": "Continuer",
+  "auth_submit_verify": "Vérifier & Activer",
+  "auth_welcome": "Bon retour",
+  "auth_create": "Créer un compte",
+  "auth_back_home": "Retour à l'accueil",
+  "auth_login_subtitle": "Connectez-vous avec votre e-mail",
+  "auth_register_subtitle": "Commencez votre voyage d'apprentissage IA",
+  "auth_register_tip": "Définissez un mot de passe sécurisé",
+  "auth_verify_title": "Vérifiez votre e-mail",
+  "auth_verify_subtitle": "Un code a été envoyé à {{email}}",
+  "auth_success_title": "Succès !",
+  "auth_success_subtitle": "Compte activé. Redirection...",
+  "auth_change_email": "Modifier l'e-mail",
+  "auth_or_use": "Ou utiliser",
+  "auth_login_success_title": "Connexion réussie !",
+  "auth_login_success_subtitle": "Retour à l'accueil...",
+  "auth_pw_req_length": "8-32 caractères",
+  "auth_pw_req_letter": "Contient des lettres",
+  "auth_pw_req_number": "Chiffre",
+  "auth_pw_req_special": "N'importe quel caractère spécial",
+  "auth_pw_req_no_space": "Sans espaces",
+  "auth_pw_match": "Mots de passe identiques",
+  "hero_badge": "✨ Votre coach linguistique IA propulsé par LLM",
+  "hero_title_1": "Pensez et parlez comme un natif",
+  "hero_title_2": "Apprentissage IA des langues",
+  "hero_desc": "Arrêtez d'apprendre par cœur. Chilan utilise le LLM et l'algorithme FSRS pour une maîtrise efficace.",
+  "hero_btn_classroom": "Entrer en classe",
+  "hero_btn_more": "Explorer les fonctions",
+  "feat_1_title": "Évaluation sémantique",
+  "feat_1_desc": "La compréhension LLM permet une expression flexible au lieu d'une correspondance rigide.",
+  "feat_2_title": "Planification FSRS",
+  "feat_2_desc": "L'algorithme FSRS moderne calcule la stabilité de la mémoire pour optimiser vos intervalles.",
+  "feat_3_title": "Rapport de progrès IA",
+  "feat_3_desc": "Les agents IA analysent votre historique pour générer des conseils ciblés.",
+  "feat_4_title": "Manuels Classiques",
+  "feat_4_desc": "Support multi-langues et intégration de manuels réputés pour un apprentissage structuré.",
+  "feat_5_title": "Valeur Inégalée",
+  "feat_5_desc": "Seulement 3 €/mois. Un prix conçu uniquement pour couvrir les coûts des serveurs.",
+  "feat_6_title": "Communauté Mondiale",
+  "feat_6_desc": "Rejoignez des groupes et pratiquez avec des apprenants du monde entier et l'IA.",
+  "nav_profile": "Profil",
+  "nav_overview": "Aperçu",
+  "nav_settings": "Paramètres",
+  "nav_account_title": "Compte",
+  "nav_logout": "Déconnexion",
+  "settings_title": "Paramètres personnels",
+  "overview_title": "Aperçu de l'apprentissage",
+  "classroom_title": "Salle de classe",
+  "classroom_subtitle": "Choisissez un cours pour commencer aujourd'hui.",
+  "classroom_remaining_today": "À réviser",
+  "classroom_reviewed_today": "Révisés",
+  "classroom_new_learned_today": "Nouveaux appris",
+  "classroom_my_courses": "Mes cours",
+  "classroom_all_courses": "Tous les cours",
+  "classroom_mastered": "Maîtrisés",
+  "classroom_start": "Démarrer",
+  "classroom_add_course": "Ajouter un cours",
+  "classroom_filter_learning": "Langue cible",
+  "classroom_filter_native": "Langue maternelle",
+  "classroom_filter_all": "Tout",
+  "classroom_join_course": "Rejoindre",
+  "classroom_in_learning": "En cours",
+  "classroom_added": "Ajouté",
+  "classroom_active_limit": "En cours {{count}}/{{max}}. Vous pouvez suivre jusqu'à {{max}} cours à la fois.",
+  "classroom_no_courses": "Aucun cours ne correspond aux filtres",
+  "classroom_course_lessons": "{{count}} leçons",
+  "classroom_course_items": "{{count}} mots",
+  "btn_add": "Ajouter",
+  "course_en_zh": "Anglais (via CN)",
+  "course_fr_zh": "Français (via CN)",
+  "course_jp_zh": "Japonais (via CN)",
+  "practice_title_lesson": "Exercice intensif en classe",
+  "practice_title_review": "Révision intelligente",
+  "practice_compact_lesson": "Exercice",
+  "practice_compact_review": "Révision",
+  "practice_prompt_cn_to_en": "Traduisez en anglais",
+  "practice_prompt_en_to_cn": "Traduisez en chinois",
+  "practice_prompt_cn_listen_write": "Écouter et écrire en chinois",
+  "practice_input_placeholder": "Saisissez votre réponse ici...",
+  "practice_submit": "Soumettre",
+  "practice_evaluating": "Le tuteur IA corrige...",
+  "practice_retry": "Soumettre à nouveau",
+  "practice_skip": "Passer cette question",
+  "practice_next": "Question suivante",
+  "practice_finish": "Terminer",
+  "practice_feedback_excellent": "Excellent !",
+  "practice_feedback_good": "Bien, mais il reste une marge de progression !",
+  "practice_feedback_retry": "Continuez vos efforts !",
+  "practice_eval_failed": "Le service d'évaluation est indisponible. Veuillez réessayer.",
+  "practice_ai_feedback_title": "Retour IA",
+  "practice_ai_analyzing": "Le tuteur IA analyse votre réponse...",
+  "word_pinyin_btn": "Pinyin",
+  "word_translation_btn": "Trad",
+  "practice_badge_cn_to_en": "Traduire · ZH→EN",
+  "practice_badge_en_to_cn": "Traduire · EN→ZH",
+  "practice_badge_speak": "Expression orale · en chinois",
+  "practice_badge_dictation": "Dictée · 听写",
+  "practice_audio_play": "Lire",
+  "practice_audio_replay": "Rejouer",
+  "practice_audio_played_times": "Lu {{count}} fois · Rejouer à tout moment",
+  "practice_dictation_instruction": "Écrivez en chinois la phrase que vous entendez",
+  "practice_replay_hint": "Appuyer sur ↑ pour rejouer",
+  "practice_forfeit": "Voir la réponse",
+  "practice_retry_show_answer": "Réessayer d’afficher la réponse",
+  "practice_std_answer": "Réponse correcte",
+  "practice_ai_thinking": "Le tuteur IA génère des retours...",
+  "practice_asr_recognized": "Texte reconnu",
+  "practice_retry_text": "Réessayer",
+  "practice_retry_speech": "Réenregistrer",
+  "practice_skip_question": "Passer",
+  "practice_next_question": "Suivant",
+  "practice_finish_round": "Terminer ce tour",
+  "knowledge_title": "Détails du point clé",
+  "knowledge_current_sense": "Sens actuel",
+  "knowledge_other_senses": "Autres sens",
+  "knowledge_show": "Afficher",
+  "knowledge_hide": "Masquer",
+  "study_error_load": "Impossible de charger le cours. Veuillez vérifier que le backend a bien synchronisé la leçon.",
+  "study_not_enrolled_title": "Ce cours n'est pas dans votre liste",
+  "study_not_enrolled_desc": "Vous pouvez toujours le prévisualiser. Rejoignez-le d'abord pour apprendre, vous entraîner et enregistrer la progression.",
+  "study_not_enrolled_action": "Voir le cours",
+  "study_retry": "Réessayer",
+  "teaching_new_unit": "Nouvelle unité",
+  "teaching_video_label": "Moteur de contexte visuel",
+  "teaching_diary_original": "Texte du journal",
+  "teaching_reading": "Lecture",
+  "teaching_content": "Contenu du cours",
+  "teaching_dialogue": "Dialogue",
+  "teaching_pinyin_on": "Pinyin affiché",
+  "teaching_pinyin_off": "Pinyin masqué",
+  "teaching_translation_on": "Traduction affichée",
+  "teaching_translation_off": "Traduction masquée",
+  "teaching_vocab_title": "Vocabulaire",
+  "teaching_example": "Exemple",
+  "teaching_generating_quiz": "Génération du quiz...",
+  "teaching_start_quiz": "Terminer et commencer le quiz",
+  "auth_forgot_password": "Mot de passe oublié ?",
+  "auth_forgot_title": "Réinitialiser le mot de passe",
+  "auth_forgot_subtitle": "Entrez votre e-mail pour recevoir un code de vérification",
+  "auth_reset_title": "Définir un nouveau mot de passe",
+  "auth_reset_subtitle": "Entrez le code et définissez votre nouveau mot de passe",
+  "auth_submit_send_code": "Envoyer le code",
+  "auth_submit_reset": "Réinitialiser",
+  "auth_back_to_login": "Retour à la connexion",
+  "course_back": "Retour au choix des cours",
+  "course_foundations": "Bases",
+  "course_all_lessons": "Tous les cours",
+  "course_no_lessons": "Aucun cours disponible",
+  "course_start_learning": "Commencer",
+  "course_progress_label": "Progression du cours",
+  "course_progress_completed_count": "{{completed}} / {{total}} leçons terminées",
+  "course_progress_next_lesson": "Prochaine leçon",
+  "course_progress_start_practice": "Leçon vue. Commencer l'exercice",
+  "course_progress_resume_practice": "Reprendre à la question {{number}}",
+  "course_progress_completed": "Cours terminé",
+  "course_progress_all_done": "Toutes les leçons sont terminées",
+  "course_untitled_lesson": "Leçon sans titre",
+  "course_lesson_completed": "Terminée",
+  "course_lesson_current": "En cours",
+  "course_lesson_not_started": "Non commencée",
+  "course_adding_learning": "Ajout en cours...",
+  "course_remove_learning": "Mettre en pause",
+  "course_remove_failed": "Impossible de mettre ce cours en pause. Veuillez réessayer.",
+  "course_pause_confirm_eyebrow": "Confirmation",
+  "course_pause_confirm_title": "Mettre ce cours en pause ?",
+  "course_pause_confirm_desc": "Après la pause, {{course}} sera retiré de Mes cours. Votre progression sera conservée et vous pourrez le rajouter depuis Tous les cours.",
+  "course_pause_confirm_action": "Confirmer la pause",
+  "course_remove_confirm_eyebrow": "Gestion du cours",
+  "course_remove_confirm_title": "Mettre en pause ou effacer ce cours ?",
+  "course_remove_confirm_desc": "La pause conserve votre progression pour {{course}}. Effacer supprime les données d'apprentissage, les révisions et la progression de leçon.",
+  "course_clear_confirm_action": "Effacer les données",
+  "course_limit_reached": "Vous pouvez suivre jusqu'à 2 cours à la fois. Veuillez d'abord en terminer ou en mettre un en pause.",
+  "course_enroll_failed": "Impossible d'ajouter ce cours. Veuillez réessayer.",
+  "course_preview_before_join": "Vous pouvez d'abord parcourir la structure du cours et les leçons. Ajoutez-le à votre apprentissage pour enregistrer la pratique et la progression.",
+  "course_intro_card_title": "Présentation du cours",
+  "course_intro_card_sub": "Concepts · méthode · parcours",
+  "course_hanzi_card_title": "Bases des caractères",
+  "course_hanzi_card_sub": "Traits · radicaux · structure",
+  "course_pinyin_card_title": "Bases du pinyin",
+  "course_pinyin_card_sub": "Initiales · finales · tons",
+  "course_typing_card_title": "Saisie au clavier",
+  "course_typing_card_sub": "IME · saisie pinyin · pratique",
+  "teaching_back_to_course": "Retour au cours",
+  "ci_back": "Retour",
+  "ci_badge": "Chilan · Chinois",
+  "ci_h1_line1": "Apprendre le chinois",
+  "ci_h1_line2": "tel qu'il est vraiment parlé",
+  "ci_subtitle": "Un cours propulsé par l'IA qui développe de vraies compétences — écoute, expression orale et saisie — depuis les fondements.",
+  "ci_diff_heading": "Ce qui rend ce cours différent",
+  "ci_feat0_title": "Retours propulsés par l'IA",
+  "ci_feat0_desc": "Correspondance immédiate, puis évaluation du sens et retour par IA pour les autres réponses.",
+  "ci_feat1_title": "L'écoute en priorité",
+  "ci_feat1_desc": "Audio pour chaque mot et phrase. Les exercices de dictée entraînent votre oreille à percevoir les tons et les sons.",
+  "ci_feat2_title": "Pratique orale",
+  "ci_feat2_desc": "Répondez à voix haute. La reconnaissance vocale et l'IA vérifient votre sens — pas seulement votre prononciation.",
+  "ci_feat3_title": "Priorité à la saisie clavier",
+  "ci_feat3_desc": "Apprenez à saisir le chinois avec un IME pinyin standard — la méthode utilisée quotidiennement par les locuteurs natifs. Aucune écriture manuelle requise.",
+  "ci_feat4_title": "Répétition espacée (FSRS)",
+  "ci_feat4_desc": "Chaque question est planifiée par FSRS. Les éléments bien maîtrisés reviennent moins souvent ; les difficiles réapparaissent plus tôt.",
+  "ci_feat5_title": "Un progrès visible",
+  "ci_feat5_desc": "Votre salle de classe suit les éléments révisés, restants et maîtrisés. Chaque session fait avancer les choses.",
+  "ci_no_hw_title": "Nous n'enseignons pas l'écriture manuelle",
+  "ci_no_hw_body": "L'ordre des traits et l'écriture sont vraiment importants, mais il s'agit d'une compétence à part qui demande des années de pratique. Ce cours se concentre entièrement sur <strong>la lecture, l'écoute, l'expression orale et la saisie avec un IME pinyin</strong> — les compétences dont la plupart des apprenants ont d'abord besoin.",
+  "ci_how_heading": "Comment fonctionne chaque leçon",
+  "ci_step0_title": "Phase d'enseignement",
+  "ci_step0_desc": "Nouveaux mots avec pinyin, traduction, audio et une explication vidéo optionnelle. Pas de minuterie — prenez votre temps.",
+  "ci_step1_title": "Phase de pratique",
+  "ci_step1_desc": "Quatre types de questions : traduire en anglais, traduire en chinois, parler à voix haute ou écrire à partir d'une dictée audio.",
+  "ci_step2_title": "Évaluation IA",
+  "ci_step2_desc": "Correspondance immédiate, puis évaluation du sens et retour par IA pour les autres réponses.",
+  "ci_step3_title": "Planification FSRS",
+  "ci_step3_desc": "En fonction de votre résultat, FSRS calcule exactement quand vous montrer cet élément à nouveau — heures, jours ou semaines.",
+  "ci_cta_text": "Prêt à commencer ? Débutez par les modules fondamentaux.",
+  "ci_cta_hanzi": "Caractères chinois →",
+  "ci_cta_pinyin": "Pinyin",
+  "hi_back": "Retour",
+  "hi_badge": "Fondations · 基础",
+  "hi_h1": "Les caractères chinois",
+  "hi_subtitle": "Avant de plonger dans le vocabulaire, il est utile de comprendre ce que sont les caractères chinois et comment ils sont construits. Il s'agit d'un aperçu conceptuel — aucune mémorisation requise.",
+  "hi_reading_only": "Lecture seule — pas de questions de pratique ici",
+  "hi_what_h2": "Qu'est-ce qu'un caractère chinois ?",
+  "hi_what_p1": "Chaque caractère chinois est un <strong>logogramme</strong> — un symbole écrit qui représente un morphème (une unité de sens et de son), pas seulement un son. Le caractère 山 signifie <em>montagne</em> et se prononce <em>shān</em>. Le sens et le son sont tous deux liés à ce symbole unique.",
+  "hi_what_p2": "Le mandarin moderne utilise environ <strong>3 000 à 4 000 caractères</strong> pour la lecture courante. Le HSK 6 (avancé) en couvre environ 5 000. La bonne nouvelle : la plupart des caractères sont composés de petits éléments récurrents, ce qui fait émerger des structures rapidement.",
+  "hi_what_p3": "Contrairement aux écritures alphabétiques, le chinois n'a pas de majuscules ni de minuscules, pas d'espaces entre les mots, et les caractères n'indiquent pas directement leur prononciation — c'est à cela que sert le <strong>pinyin</strong>.",
+  "hi_strokes_h2": "Les traits de base",
+  "hi_strokes_intro": "Chaque caractère est construit à partir d'un petit ensemble de traits de pinceau fondamentaux. Il existe environ 6 à 8 types de base ; tout le reste est une variante ou une combinaison.",
+  "hi_strokes_note": "Nous n'enseignons pas l'ordre des traits dans ce cours, mais connaître ces noms aide à chercher des caractères dans un dictionnaire.",
+  "hi_stroke0_desc": "Horizontal — de gauche à droite",
+  "hi_stroke1_desc": "Vertical — de haut en bas",
+  "hi_stroke2_desc": "Balayage tombant à gauche",
+  "hi_stroke3_desc": "Pression tombant à droite",
+  "hi_stroke4_desc": "Point",
+  "hi_stroke5_desc": "Virage / coude (y compris les crochets)",
+  "hi_radicals_h2": "Les radicaux (部首 bùshǒu)",
+  "hi_radicals_intro": "Les radicaux sont des composants récurrents qui donnent souvent un indice sur la <strong>catégorie de sens</strong> d'un caractère. Les dictionnaires sont traditionnellement organisés par radical. Les reconnaître rend les nouveaux caractères plus faciles à deviner et à mémoriser.",
+  "hi_rad0_meaning": "eau",
+  "hi_rad0_hint": "trois points à gauche",
+  "hi_rad0_ex": "河 rivière · 海 mer · 洗 laver",
+  "hi_rad1_meaning": "bois / arbre",
+  "hi_rad1_hint": "seul ou comme 木 à gauche",
+  "hi_rad1_ex": "树 arbre · 林 forêt · 桌 table",
+  "hi_rad2_meaning": "bouche",
+  "hi_rad2_hint": "forme de petite boîte",
+  "hi_rad2_ex": "吃 manger · 喝 boire · 说 parler",
+  "hi_rad3_meaning": "personne",
+  "hi_rad3_hint": "silhouette debout ou radical latéral",
+  "hi_rad3_ex": "他 il · 你 tu · 做 faire",
+  "hi_rad4_meaning": "cœur / esprit",
+  "hi_rad4_hint": "seul ou trois points à gauche",
+  "hi_rad4_ex": "想 penser · 忘 oublier · 情 émotion",
+  "hi_rad5_meaning": "parole / mots",
+  "hi_rad5_hint": "simplifié en deux points + trait à gauche",
+  "hi_rad5_ex": "说 parler · 话 mots · 读 lire",
+  "hi_radicals_tip": "<strong>Conseil :</strong> Les radicaux ne permettent pas toujours de prédire la prononciation, et un caractère peut avoir plusieurs composants. Considérez-les comme des indices sémantiques approximatifs, pas comme des règles strictes.",
+  "hi_struct_h2": "Comment les caractères sont structurés",
+  "hi_struct_intro": "Les caractères combinent des composants selon des arrangements spatiaux prévisibles. Une fois le schéma compris, on commence à « lire » la forme des nouveaux caractères d'un coup d'œil.",
+  "hi_struct0_type": "Gauche–droite  左右",
+  "hi_struct0_desc": "Deux composants ou plus placés côte à côte. La structure la plus courante en chinois.",
+  "hi_struct0_ex0_m": "bien",
+  "hi_struct0_ex0_b": "女 (femme) + 子 (enfant)",
+  "hi_struct0_ex1_m": "brillant",
+  "hi_struct0_ex1_b": "日 (soleil) + 月 (lune)",
+  "hi_struct0_ex2_m": "s'il vous plaît / inviter",
+  "hi_struct0_ex2_b": "讠(parole) + 青 (bleu/clair)",
+  "hi_struct1_type": "Haut–bas  上下",
+  "hi_struct1_desc": "Un composant empilé sur un autre.",
+  "hi_struct1_ex0_m": "caractère / mot",
+  "hi_struct1_ex0_b": "宀 (toit) + 子 (enfant)",
+  "hi_struct1_ex1_m": "penser",
+  "hi_struct1_ex1_b": "田 (champ) + 心 (cœur)",
+  "hi_struct1_ex2_m": "masculin",
+  "hi_struct1_ex2_b": "田 (champ) + 力 (force)",
+  "hi_struct2_type": "Encadrement  包围",
+  "hi_struct2_desc": "Un composant entoure un autre — totalement ou sur trois côtés.",
+  "hi_struct2_ex0_m": "pays",
+  "hi_struct2_ex0_b": "囗 (frontière) + 玉 (jade)",
+  "hi_struct2_ex1_m": "demander",
+  "hi_struct2_ex1_b": "门 (porte) + 口 (bouche)",
+  "hi_struct2_ex2_m": "jardin",
+  "hi_struct2_ex2_b": "囗 (frontière) + 元",
+  "hi_struct3_type": "Unité simple  独体",
+  "hi_struct3_desc": "Un caractère unique et indivisible — souvent un pictogramme du chinois ancien.",
+  "hi_struct3_ex0_m": "montagne",
+  "hi_struct3_ex0_b": "Trois pics — forme de montagne",
+  "hi_struct3_ex1_m": "soleil / jour",
+  "hi_struct3_ex1_b": "Cercle avec une ligne — le soleil",
+  "hi_struct3_ex2_m": "bois / arbre",
+  "hi_struct3_ex2_b": "Arbre avec racines et branches",
+  "hi_typing_h2": "Saisir les caractères chinois",
+  "hi_typing_p1": "Dans ce cours, vous saisissez le chinois avec un <strong>IME pinyin</strong> (éditeur de méthode de saisie) — la même méthode utilisée par pratiquement tous les locuteurs natifs sur téléphone et ordinateur. Vous tapez la prononciation romanisée, et l'IME propose les caractères correspondants.",
+  "hi_typing_p2": "Par exemple, taper <code>hao</code> et sélectionner le bon caractère donne 好. Vous n'avez pas besoin de savoir tracer le caractère pour le produire numériquement.",
+  "hi_typing_p3": "C'est pourquoi <strong>la maîtrise du pinyin passe en premier</strong> : une saisie précise dépend de la connaissance de la prononciation de chaque caractère.",
+  "hi_cta_text": "Maintenant que vous avez un modèle mental des caractères chinois, vous êtes prêt pour le système phonétique.",
+  "hi_cta_btn": "Continuer vers le Pinyin",
+  "civ_welcome_h1": "Apprendre le chinois",
+  "civ_welcome_accent": "tel qu'on l'utilise vraiment",
+  "civ_welcome_sub": "Propulsé par IA · communication d'abord · conçu pour l'ère numérique",
+  "civ_sounds_label": "Fondation — étape 1",
+  "civ_sounds_h2_pre": "On commence par les ",
+  "civ_sounds_h2_accent": "sons",
+  "civ_sounds_sub": "Avant les mots et la grammaire : les 4 tons qui changent tout.",
+  "civ_sounds_tone0_label": "1er ton",
+  "civ_sounds_tone0_name": "haut plat",
+  "civ_sounds_tone1_label": "2e ton",
+  "civ_sounds_tone1_name": "montant",
+  "civ_sounds_tone2_label": "3e ton",
+  "civ_sounds_tone2_name": "descendant-montant",
+  "civ_sounds_tone3_label": "4e ton",
+  "civ_sounds_tone3_name": "descendant",
+  "civ_sounds_example": "妈 · 麻 · 马 · 骂 — même syllabe, quatre sens",
+  "civ_skills_label": "Ce que vous pratiquez",
+  "civ_skills_h2_pre": "Trois compétences, ",
+  "civ_skills_h2_accent": "un seul cours",
+  "civ_skills_sk0_label": "Écouter",
+  "civ_skills_sk0_sub": "Audio pour chaque mot et phrase. Les dictées entraînent l'oreille.",
+  "civ_skills_sk1_label": "Parler",
+  "civ_skills_sk1_sub": "Enregistrez votre voix. L'IA vérifie le sens, pas seulement la prononciation.",
+  "civ_skills_sk2_label": "Taper",
+  "civ_skills_sk2_sub": "IME pinyin, comme les locuteurs natifs écrivent au quotidien.",
+  "civ_skills_no_hw": "L'écriture manuscrite est une compétence séparée. Ce cours vise lecture, écoute, parole et saisie.",
+  "civ_ai_label": "Comment les réponses sont évaluées",
+  "civ_ai_h2_pre": "L'IA évalue ",
+  "civ_ai_h2_accent": "chaque réponse",
+  "civ_ai_sub": "Correspondance immédiate, puis évaluation du sens et retour par IA pour les autres réponses.",
+  "civ_ai_example_label": "exemple",
+  "civ_ai_example_ans1": "« Que faites-vous d'habitude ? »",
+  "civ_ai_example_ans2": "« Que faites-vous normalement ? »",
+  "civ_ai_example_note": "Les deux sont acceptées : même sens, mots différents.",
+  "civ_ai_tier0_label": "Exact",
+  "civ_ai_tier0_desc": "Regex / motif",
+  "civ_ai_tier1_label": "Analyse IA",
+  "civ_ai_tier1_desc": "Jugement LLM + explication",
+  "civ_fsrs_label": "Science de la mémoire",
+  "civ_fsrs_h2_pre": "Rien ne passe ",
+  "civ_fsrs_h2_accent": "à travers les mailles",
+  "civ_fsrs_sub": "FSRS calcule quand réviser chaque mot.",
+  "civ_fsrs_chart_label": "exemple de planning pour un mot",
+  "civ_fsrs_leg0": "révisions fréquentes au début",
+  "civ_fsrs_leg1": "espacement croissant",
+  "civ_fsrs_leg2": "mémoire long terme",
+  "civ_start_label": "Votre parcours",
+  "civ_start_h2_pre": "Prêt à ",
+  "civ_start_h2_accent": "commencer ?",
+  "civ_start_sub": "Commencez par les bases. Tout le reste se construit dessus.",
+  "civ_start_step0_label": "Pinyin",
+  "civ_start_step0_sub": "sons et tons",
+  "civ_start_step1_label": "Caractères",
+  "civ_start_step1_sub": "structure et radicaux",
+  "civ_start_step2_label": "Vocabulaire",
+  "civ_start_step2_sub": "mots en contexte",
+  "civ_start_step3_label": "Phrases",
+  "civ_start_step3_sub": "modèles grammaticaux",
+  "civ_start_note": "Utilisez les modules de base dans la salle de classe.",
+  "civ_narration_welcome": "Bienvenue sur Chilan, une plateforme d'apprentissage du chinois propulsée par l'IA. Ce cours développe de vraies compétences de communication : écouter, parler et taper. Nous partons des principes de base, en commençant par le système phonétique.",
+  "civ_narration_sounds": "Chaque syllabe chinoise a un ton, et changer le ton change complètement le sens. Les quatre tons sont haut et plat, montant, descendant puis montant, et descendant. Maîtriser les tons est la base la plus importante du chinois.",
+  "civ_narration_skills": "Ce cours entraîne trois compétences essentielles : écouter, parler et taper avec une méthode de saisie pinyin. Nous nous concentrons sur l'utilisation réelle du chinois dans la vie numérique quotidienne, pas sur l'écriture manuscrite. Vous pourrez bientôt lire, écouter, parler et taper.",
+  "civ_narration_ai": "Les réponses sont d’abord vérifiées par correspondance immédiate. Les autres sont évaluées par un grand modèle de langage qui vérifie le sens et explique son jugement. Des formulations équivalentes peuvent être acceptées.",
+  "civ_narration_fsrs": "Votre calendrier de révision est alimenté par FSRS, le Free Spaced Repetition Scheduler. Les éléments que vous connaissez bien reviennent moins souvent. Les éléments difficiles réapparaissent plus vite. Cela garantit que votre temps d'étude va exactement là où il est nécessaire.",
+  "civ_narration_start": "Vous êtes prêt à commencer. Démarrez avec les modules de base : le pinyin pour le système sonore, puis les caractères chinois pour la structure. Chaque leçon du cours s'appuie sur ces fondations.",
+  "common_back": "Retour",
+  "common_cancel": "Annuler",
+  "common_save": "Enregistrer",
+  "common_edit": "Modifier",
+  "typing_intro_title": "Tutoriel de saisie",
+  "typing_intro_subtitle": "Méthodes de saisie · pinyin · pratique",
+  "typing_intro_coming_soon": "Bientôt disponible",
+  "typing_intro_body": "Cette section couvrira l'installation des méthodes de saisie chinoises, la frappe en pinyin et les exercices.",
+  "overview_subtitle": "Votre plan d'apprentissage du jour avec FSRS",
+  "overview_due_review": "Révisions dues",
+  "overview_tasks_unit": "Tâches",
+  "overview_stability": "Stabilité",
+  "overview_stability_unit": "Stability",
+  "overview_learning_stage": "Étape",
+  "overview_level_unit": "Niveau",
+  "overview_today_list": "Liste du jour",
+  "overview_all_done": "Toutes les tâches du jour sont terminées !",
+  "finish_all_title": "All Clear!",
+  "finish_lesson_title": "Beau travail !",
+  "finish_all_desc": "You cleared every due review and completed all course content. Take a well-earned moment.",
+  "finish_lesson_desc": "You finished the current learning task. Ready to keep the momentum going?",
+  "finish_back_classroom": "Retour à la classe",
+  "finish_continue_next": "Continuer",
+  "speech_panel_label": "Pratique orale",
+  "speech_panel_title": "Enregistrez, vérifiez, puis envoyez",
+  "speech_panel_attempts": "{{count}} enregistrement(s)",
+  "speech_panel_max_seconds": "Jusqu'à {{count}} s",
+  "speech_status_recording": "Enregistrement",
+  "speech_status_transcribing": "Transcription",
+  "speech_status_idle": "Prêt",
+  "speech_submit_answer": "Envoyer la réponse",
+  "speech_preview_recording": "Listening. Start speaking when ready.",
+  "speech_preview_transcribing": "Recording ended. Generating the transcript.",
+  "speech_preview_idle": "No transcript yet. Start recording below.",
+  "speech_hint_transcribing": "Audio received. Converting it to text.",
+  "speech_start_recording": "Commencer l'enregistrement",
+  "speech_stop_recording": "Arrêter l'enregistrement",
+  "practice_answer_language_warning": "Please answer in {{language}}",
+  "speech_error_no_valid_input": "Aucune voix valide détectée. Réenregistrez.",
+  "speech_error_low_confidence": "La confiance de reconnaissance est faible ({{confidence}}). Réenregistrer est conseillé.",
+  "speech_error_transcribe_failed": "Échec de la transcription. Réessayez.",
+  "speech_error_unsupported_browser": "Ce navigateur ne prend pas en charge l'enregistrement.",
+  "speech_error_no_audio": "Aucun audio exploitable enregistré. Réenregistrez.",
+  "speech_error_max_duration": "Durée maximale atteinte. L'enregistrement est arrêté et la transcription commence.",
+  "speech_error_mic_unavailable": "Micro indisponible ou permission refusée.",
+  "speech_error_unstable_result": "Le résultat vocal n'est pas assez stable. Réenregistrez avant d'envoyer.",
+  "practice_prompt_pattern_replace": "Substitution de modèle",
+  "practice_prompt_understand_english": "Comprendre l'anglais",
+  "practice_prompt_en_listen_write": "Dictée anglaise",
+  "practice_prompt_speak_english": "Parler anglais",
+  "practice_badge_pattern_drill": "Exercice de modèle",
+  "practice_badge_english_dictation": "Dictée anglaise",
+  "practice_badge_speak_english": "Parler anglais",
+  "practice_pattern_label": "Modèle",
+  "practice_play_prompt_audio": "Lire l'audio de la question",
+  "teaching_full_lesson_audio": "Audio complet de la leçon",
+  "teaching_play_lesson_audio": "Lire l'audio",
+  "teaching_pause_lesson_audio": "Mettre l'audio en pause",
+  "teaching_adjust_volume": "Régler le volume",
+  "teaching_set_playback_speed": "Régler la vitesse",
+  "teaching_lesson_audio": "Audio du texte",
+  "teaching_set_floating_speed": "Régler la vitesse flottante",
+  "teaching_speed_value": "Vitesse {{rate}}x",
+  "teaching_collapse_audio_bar": "Réduire la barre audio",
+  "teaching_expand_audio_bar": "Déployer la barre audio",
+  "teaching_play_line_audio": "Lire l'audio",
+  "settings_loading": "Loading...",
+  "settings_loading_profile": "Reading profile...",
+  "settings_no_email": "No email",
+  "settings_change_avatar": "Change Avatar",
+  "settings_nickname_hint": "2-24 characters. Letters, numbers, spaces, and `_ - .` are supported. Nicknames must be unique.",
+  "settings_password_title": "Changer le mot de passe",
+  "settings_password_desc": "Verify with your current password, then set a new login password.",
+  "settings_current_password": "Current Password",
+  "settings_new_password": "New Password",
+  "settings_confirm_new_password": "Confirm New Password",
+  "settings_pw_req_length": "8 to 32 characters",
+  "settings_pw_req_letter": "At least one letter",
+  "settings_pw_req_number": "At least one number",
+  "settings_pw_req_special": "At least one special character",
+  "settings_pw_req_no_space": "No spaces",
+  "settings_pw_req_match": "Passwords match",
+  "settings_pw_req_different": "New password differs from current",
+  "settings_save_new_password": "Save New Password",
+  "settings_provider_password_desc": "This account signs in with {{provider}}. Passwords are managed by {{provider}}.",
+  "settings_provider_password": "Email password",
+  "settings_unknown_time": "Unknown time",
+  "settings_status_success": "Success",
+  "settings_device_label": "Device",
+  "settings_unknown_device": "Unknown device",
+  "settings_unknown_ip": "Unknown IP",
+  "settings_security_log_title": "Account Security Log",
+  "settings_view": "View",
+  "settings_refresh_logs": "Refresh",
+  "settings_no_login_logs": "No login records yet",
+  "settings_delete_account_title": "Delete Account",
+  "settings_delete": "Delete",
+  "settings_delete_confirm_desc_prefix": "Type",
+  "settings_delete_confirm_desc_suffix": "to confirm deletion. Your learning data and login history cannot be recovered.",
+  "settings_confirm_text": "Confirmation Text",
+  "settings_confirm_delete": "Confirm Delete",
+  "settings_user_missing": "Current user not found",
+  "settings_password_requirements_first": "Please satisfy all password requirements first",
+  "settings_password_updated": "Password updated",
+  "settings_password_update_failed": "Password update failed",
+  "settings_nickname_length_error": "Nickname must be 2 to 24 characters",
+  "settings_nickname_format_error": "Nickname only supports letters, numbers, spaces, and _-.",
+  "settings_nickname_save_failed": "Failed to save nickname",
+  "settings_login_history_failed": "Failed to load login history",
+  "settings_delete_success": "Account deleted. Returning home...",
+  "settings_delete_failed": "Account deletion failed",
+  "settings_account_security": "Compte et sécurité",
+  "settings_nickname": "Pseudo",
+  "settings_email": "E-mail",
+  "settings_language_eyebrow": "Language",
+  "settings_language_title": "Langue de l'interface / langue maternelle",
+  "settings_language_desc": "Manage the app language and your learning native language.",
+  "settings_interface_language": "Langue de l'interface",
+  "settings_native_language": "Langue maternelle",
+  "settings_feedback_eyebrow": "Feedback",
+  "settings_feedback_title": "Answer & Feedback Settings",
+  "settings_feedback_desc": "Control grading strictness, hints, and audio behavior.",
+  "settings_strictness_label": "Grading strictness",
+  "settings_strictness_strict": "Strict",
+  "settings_strictness_balanced": "Balanced",
+  "settings_strictness_friendly": "Friendly",
+  "settings_default_hints": "Default Hints",
+  "settings_show_pinyin": "Show pinyin by default",
+  "settings_show_meaning": "Show meanings by default",
+  "settings_show_grammar": "Show grammar hints by default",
+  "settings_ai_explanation": "Show AI explanation after mistakes",
+  "settings_ai_explanation_desc": "When an answer is wrong, immediately show explanation, error analysis, and more natural alternatives.",
+  "settings_auto_play_audio": "Auto-play audio",
+  "settings_auto_play_audio_desc": "Automatically play audio when entering questions or lesson content.",
+  "settings_playback_speed": "Pronunciation Speed",
+  "settings_speed_slow": "0.8x Slow",
+  "settings_speed_normal": "1.0x Standard",
+  "settings_speed_fast": "1.2x Faster",
+  "settings_notifications_eyebrow": "Notifications",
+  "settings_notifications_title": "Notifications et rappels",
+  "settings_notifications_desc": "Manage study reminders, course updates, and account notifications.",
+  "settings_email_notifications": "Email notifications",
+  "settings_email_notifications_desc": "Control all email notifications.",
+  "settings_daily_reminder": "Daily study reminder",
+  "settings_daily_reminder_desc": "Remind you to study at a fixed time each day.",
+  "settings_review_time": "Review Reminder Time",
+  "settings_course_updates": "Course update reminders",
+  "settings_course_updates_desc": "Send reminders when new lessons or course changes are available.",
+  "settings_security_alerts": "Account security alerts",
+  "settings_security_alerts_desc": "Notify you about password changes, unusual logins, and security events.",
+  "settings_support_eyebrow": "Support",
+  "settings_support_title": "Aide et support",
+  "settings_support_desc": "Find help, feedback channels, and version information.",
+  "settings_faq": "FAQ",
+  "settings_faq_desc": "Help for accounts, learning flow, AI grading, and reminders.",
+  "settings_feedback_link": "Feedback",
+  "settings_feedback_link_desc": "Submit bugs, experience suggestions, and course content corrections.",
+  "settings_contact": "Contact",
+  "settings_contact_desc": "Support email, collaboration, and course communication.",
+  "settings_version": "Version & Release Notes",
+  "settings_version_desc": "View the current version and recent updates.",
+  "typing_intro": {
+    "back": "Back",
+    "finish": "Finish",
+    "badge": "Foundation · Typing",
+    "title": "Typing Chinese with pinyin",
+    "subtitle": "Set up an input method, type pronunciation, choose the right characters, and handle the small traps that beginners meet first.",
+    "expandLabel": "Show full steps",
+    "collapseLabel": "Show less",
+    "moreTipsLabel": "More tips",
+    "hideMoreTipsLabel": "Hide extra tips",
+    "enterHint": "Enter keeps raw letters for names, URLs, and English words.",
+    "typingFlowNotes": [
+      "Sans tons",
+      "Espace confirme le candidat",
+      "Les phrases donnent de meilleurs résultats"
+    ],
+    "typingFlowSummary": "Pinyin → candidats → caractères chinois",
+    "noToneLabel": "Sans tons",
+    "setupTitle": "Set up the Chinese keyboard once",
+    "setupLead": "You do not need a special physical keyboard. Add a Simplified Chinese Pinyin input method to your operating system, then switch to it when you want to type Chinese.",
+    "platforms": [
+      [
+        "Windows",
+        [
+          "Ouvrez Paramètres.",
+          "Allez dans Heure et langue.",
+          "Ouvrez Langue et région.",
+          "Ajoutez Chinois (simplifié).",
+          "Dans les options du clavier, choisissez Microsoft Pinyin.",
+          "Basculez vers le clavier chinois depuis la barre des tâches.",
+          "Dans Microsoft Pinyin, appuyez sur Shift pour passer entre chinois et anglais."
+        ]
+      ],
+      [
+        "macOS",
+        [
+          "Ouvrez Réglages Système.",
+          "Allez dans Clavier.",
+          "Ouvrez Sources d’entrée.",
+          "Cliquez sur + et ajoutez Chinois, Pinyin simplifié.",
+          "Utilisez l’icône de saisie dans la barre de menu ou Control + Espace.",
+          "Tapez du pinyin dans un champ de texte ; la fenêtre de candidats apparaît."
+        ]
+      ],
+      [
+        "Téléphones",
+        [
+          "Ouvrez les réglages du clavier.",
+          "Ajoutez un clavier chinois.",
+          "Choisissez Pinyin ou Chinois simplifié Pinyin.",
+          "Ouvrez une app avec un champ de texte.",
+          "Maintenez la touche globe ou changement de clavier.",
+          "Sélectionnez le clavier pinyin chinois et commencez à taper."
+        ]
+      ]
+    ],
+    "flowTitle": "The everyday typing flow",
+    "flow": [
+      [
+        "Taper le pinyin",
+        "Tapez le son sans tons : nihao, xiexie, zhongwen. Les IME modernes comprennent les syllabes et les phrases entières."
+      ],
+      [
+        "Lire les candidats",
+        "Une fenêtre propose des caractères. Le premier est souvent correct, mais vérifiez les mots similaires."
+      ],
+      [
+        "Choisir",
+        "Appuyez sur Espace pour le candidat surligné, sur un chiffre pour un candidat précis, ou utilisez les flèches."
+      ],
+      [
+        "Confirmer ou garder l’anglais",
+        "Entrée garde souvent les lettres brutes, utile pour les noms, URL et mots anglais."
+      ]
+    ],
+    "demoTitle": "Try these keystrokes",
+    "demos": [
+      [
+        "nihao",
+        "你好",
+        "Tapez toute la salutation, puis Espace."
+      ],
+      [
+        "wo xiang xue zhongwen",
+        "我想学中文",
+        "La phrase entière est souvent plus facile que caractère par caractère."
+      ],
+      [
+        "nv",
+        "女",
+        "Utilisez v quand le pinyin demande ü."
+      ],
+      [
+        "lü / lv",
+        "绿",
+        "Dans la plupart des IME, lv donne lü. Après j/q/x, tapez u : ju, qu, xu."
+      ]
+    ],
+    "specialTitle": "The v = ü rule",
+    "specialBody": "Standard keyboards do not have a convenient ü key, and Mandarin pinyin does not use the letter v. That is why most pinyin input methods use v as the typing code for ü.",
+    "specialExamples": [
+      "nǚ → nv → 女",
+      "lǜ → lv → 绿",
+      "lüè → lve → 略"
+    ],
+    "skillsTitle": "Important habits",
+    "skills": [
+      [
+        "Tapez des groupes de mots",
+        "“wo yao he shui” donne plus de contexte que “wo / yao / he / shui”."
+      ],
+      [
+        "Ignorez les tons",
+        "Dans un IME chinois normal, tapez les lettres du pinyin sans marques de ton."
+      ],
+      [
+        "Utilisez l’apostrophe en cas d’ambiguïté",
+        "Si les syllabes peuvent être mal coupées, ajoutez une apostrophe : xi'an pour 西安."
+      ],
+      [
+        "Apprenez les signes de ponctuation",
+        "Le mode chinois produit souvent une ponctuation chinoise. Windows prend aussi Ctrl + . en charge."
+      ],
+      [
+        "Surveillez le mode pleine largeur",
+        "Si les lettres deviennent trop larges, repassez en demi-largeur."
+      ],
+      [
+        "Laissez l’IME apprendre",
+        "Les mots fréquents montent dans la liste avec le temps."
+      ]
+    ],
+    "pitfallsTitle": "When something feels wrong",
+    "pitfalls": [
+      [
+        "Vous ne tapez que des lettres",
+        "Vous êtes peut-être en mode anglais. Passez en mode chinois ou changez de clavier actif."
+      ],
+      [
+        "Le mauvais caractère apparaît",
+        "Utilisez les chiffres ou les flèches pour choisir un autre candidat. Tapez une phrase plus longue."
+      ],
+      [
+        "Les mots avec ü échouent",
+        "Utilisez v : nv, lv, lve. Après j/q/x, tapez u : ju, qu, xu."
+      ],
+      [
+        "La ponctuation semble étrange",
+        "Vous utilisez peut-être la ponctuation chinoise ou le mode pleine largeur."
+      ]
+    ]
+  },
+  "pinyin_intro": {
+    "overview": "Aperçu",
+    "nativeHint": "Indice en langue maternelle",
+    "articulation": "Comment produire le son",
+    "introTitle": "Introduction",
+    "introDesc": "Les syllabes chinoises ont trois parties : une initiale, une finale et un ton.",
+    "initial": "Initiale",
+    "final": "Finale",
+    "tone": "Ton",
+    "syllable": "Syllabe",
+    "initials": "Initiales",
+    "finals": "Finales",
+    "exploreHint": "Touchez pour écouter · ouvrez un groupe",
+    "detail": "Détail",
+    "tonesTitle": "Tons",
+    "tonesDesc": "Le chinois est une langue tonale : la même syllabe peut changer complètement de sens selon le ton.",
+    "toneNames": [
+      "haut et plat",
+      "montant",
+      "descendant-montant",
+      "descendant",
+      "neutre"
+    ],
+    "toneMeanings": [
+      "maman",
+      "chanvre",
+      "cheval",
+      "gronder",
+      "particule interrogative"
+    ],
+    "neutralNote": "Le ton neutre (5) est court et non accentué ; on omet généralement la marque de ton à l’écrit."
+  },
+  "hanzi_intro": {
+    "badge": "Fondations · Caractères",
+    "title": "Comment les caractères chinois sont construits",
+    "subtitle": "Cette page transforme les pages Basic 13-17 du manuel en carte plus lisible : structure d'abord, puis radicaux, traits et ordre des traits.",
+    "readingOnly": "Construire d'abord un modèle de reconnaissance - pas besoin de tout mémoriser",
+    "studyModel": {
+      "eyebrow": "Comment regarder",
+      "title": "Devant un nouveau caractère, posez trois questions",
+      "body": "Au début, on voit surtout beaucoup de traits. Gardez toujours le même ordre : forme globale, composants, puis prononciation.",
+      "steps": [
+        {
+          "title": "Lire la forme",
+          "body": "Est-il gauche-droite, haut-bas, encerclant ou unitaire ? Séparez d'abord les grands blocs."
+        },
+        {
+          "title": "Trouver le radical",
+          "body": "Quelle partie peut donner le sens ? Eau, bouche, main et parole sont très fréquents."
+        },
+        {
+          "title": "Vérifier le son",
+          "body": "Beaucoup de caractères ont un indice sonore, mais la prononciation moderne peut avoir changé. Confirmez avec le pinyin."
+        }
+      ]
+    },
+    "formation": {
+      "eyebrow": "Système d'écriture",
+      "title": "Commencer ici : les caractères ne sont pas seulement de petites images",
+      "body": "Le chinois s'écrit en caractères carrés. Un caractère correspond souvent à une syllabe et porte une unité de sens. Quelques caractères viennent d'images ; beaucoup combinent des indices de sens et de son.",
+      "note": "Modèle pratique : devant un nouveau caractère, repérez ses composants, son radical et sa structure spatiale. Le pinyin et l'IME aideront pour la prononciation et la saisie.",
+      "priority": {
+        "title": "Priorité utile : sens + indice sonore",
+        "body": "Le manuel corrige un mythe courant : peu de caractères sont de vrais pictogrammes. Pour apprendre, le modèle composant de sens + indice sonore est souvent plus utile que mémoriser également les six catégories historiques.",
+        "examples": [
+          {
+            "char": "河",
+            "parts": [
+              "氵 = eau/liquide",
+              "可 = indice sonore historique"
+            ],
+            "note": "Le sens est lié à l'eau ; le pinyin confirme hé."
+          },
+          {
+            "char": "饭",
+            "parts": [
+              "饣 = nourriture",
+              "反 = indice sonore historique"
+            ],
+            "note": "Le sens est lié à manger ; la prononciation est fàn."
+          },
+          {
+            "char": "妈",
+            "parts": [
+              "女 = personne/identité",
+              "马 = indice sonore historique"
+            ],
+            "note": "L'indice sonore est proche, mais le ton change."
+          }
+        ]
+      },
+      "types": [
+        {
+          "title": "Pictogrammes",
+          "pinyin": "xiàngxíng",
+          "glyph": "山",
+          "glyphMeaning": "montagne",
+          "description": "Caractères issus du contour de choses concrètes.",
+          "examples": [
+            {
+              "char": "人",
+              "pinyin": "rén",
+              "meaning": "personne"
+            },
+            {
+              "char": "山",
+              "pinyin": "shān",
+              "meaning": "montagne"
+            },
+            {
+              "char": "日",
+              "pinyin": "rì",
+              "meaning": "soleil"
+            },
+            {
+              "char": "月",
+              "pinyin": "yuè",
+              "meaning": "lune"
+            },
+            {
+              "char": "木",
+              "pinyin": "mù",
+              "meaning": "arbre"
+            }
+          ]
+        },
+        {
+          "title": "Idéogrammes simples",
+          "pinyin": "zhǐshì",
+          "glyph": "上",
+          "glyphMeaning": "au-dessus",
+          "description": "Marques simples indiquant une relation ou une position abstraite.",
+          "examples": [
+            {
+              "char": "上",
+              "pinyin": "shàng",
+              "meaning": "au-dessus"
+            },
+            {
+              "char": "下",
+              "pinyin": "xià",
+              "meaning": "au-dessous"
+            }
+          ]
+        },
+        {
+          "title": "Idéogrammes composés",
+          "pinyin": "huìyì",
+          "glyph": "明",
+          "glyphMeaning": "clair",
+          "description": "Des composants de sens sont réunis pour faire apparaître un sens combiné.",
+          "examples": [
+            {
+              "char": "明",
+              "pinyin": "míng",
+              "meaning": "clair"
+            },
+            {
+              "char": "休",
+              "pinyin": "xiū",
+              "meaning": "se reposer"
+            }
+          ],
+          "breakdowns": [
+            {
+              "parts": [
+                {
+                  "char": "日",
+                  "pinyin": "rì",
+                  "meaning": "soleil"
+                },
+                {
+                  "char": "月",
+                  "pinyin": "yuè",
+                  "meaning": "lune"
+                }
+              ],
+              "result": {
+                "char": "明",
+                "pinyin": "míng",
+                "meaning": "clair"
+              }
+            },
+            {
+              "parts": [
+                {
+                  "char": "人",
+                  "pinyin": "rén",
+                  "meaning": "personne"
+                },
+                {
+                  "char": "木",
+                  "pinyin": "mù",
+                  "meaning": "arbre"
+                }
+              ],
+              "result": {
+                "char": "休",
+                "pinyin": "xiū",
+                "meaning": "se reposer"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Sémantico-phonétiques",
+          "pinyin": "xíngshēng",
+          "glyph": "河",
+          "glyphMeaning": "rivière",
+          "description": "Une partie indique le sens, l'autre donne un indice sonore historique.",
+          "examples": [
+            {
+              "char": "江",
+              "pinyin": "jiāng",
+              "meaning": "fleuve"
+            },
+            {
+              "char": "河",
+              "pinyin": "hé",
+              "meaning": "rivière"
+            },
+            {
+              "char": "饭",
+              "pinyin": "fàn",
+              "meaning": "repas"
+            },
+            {
+              "char": "姑",
+              "pinyin": "gū",
+              "meaning": "tante"
+            }
+          ]
+        },
+        {
+          "title": "Explication mutuelle",
+          "pinyin": "zhuǎnzhù",
+          "glyph": "老",
+          "glyphMeaning": "vieux",
+          "description": "Catégorie historique où des caractères apparentés s'expliquent ou s'étendent.",
+          "examples": [
+            {
+              "char": "老",
+              "pinyin": "lǎo",
+              "meaning": "vieux"
+            },
+            {
+              "char": "考",
+              "pinyin": "kǎo",
+              "meaning": "examen"
+            }
+          ]
+        },
+        {
+          "title": "Emprunts phonétiques",
+          "pinyin": "jiǎjiè",
+          "glyph": "来",
+          "glyphMeaning": "venir",
+          "description": "Des caractères existants sont empruntés pour noter un son identique ou proche.",
+          "examples": [
+            {
+              "char": "来",
+              "pinyin": "lái",
+              "meaning": "venir"
+            },
+            {
+              "char": "我",
+              "pinyin": "wǒ",
+              "meaning": "je / moi"
+            }
+          ]
+        }
+      ]
+    },
+    "radicals": {
+      "eyebrow": "Radicaux",
+      "title": "Les radicaux servent à chercher et mémoriser",
+      "body": "Les dictionnaires traditionnels organisent les caractères par radicaux. Le manuel en présente quarante ; cette version les garde tous dans une grille compacte.",
+      "tip": "Apprenez d'abord la zone de sens. Un radical est souvent un indice, pas une définition stricte.",
+      "items": [
+        {
+          "no": 1,
+          "radical": "人/亻",
+          "pinyin": "rén",
+          "examples": "今 · 他",
+          "meaning": "personne",
+          "hint": "personnes, rôles, actions"
+        },
+        {
+          "no": 2,
+          "radical": "刀/刂",
+          "pinyin": "dāo",
+          "examples": "分 · 到",
+          "meaning": "couteau",
+          "hint": "couper ou outils"
+        },
+        {
+          "no": 3,
+          "radical": "力",
+          "pinyin": "lì",
+          "examples": "加 · 助",
+          "meaning": "force",
+          "hint": "action ou puissance"
+        },
+        {
+          "no": 4,
+          "radical": "又",
+          "pinyin": "yòu",
+          "examples": "友 · 取",
+          "meaning": "main droite / encore",
+          "hint": "action de la main ou répétition"
+        },
+        {
+          "no": 5,
+          "radical": "口",
+          "pinyin": "kǒu",
+          "examples": "叫 · 可",
+          "meaning": "bouche",
+          "hint": "parole, ouverture, forme de bouche"
+        },
+        {
+          "no": 6,
+          "radical": "囗",
+          "pinyin": "wéi",
+          "examples": "回 · 因",
+          "meaning": "enceinte",
+          "hint": "cadre extérieur"
+        },
+        {
+          "no": 7,
+          "radical": "土",
+          "pinyin": "tǔ",
+          "examples": "在 · 坐",
+          "meaning": "terre",
+          "hint": "lieu ou sol"
+        },
+        {
+          "no": 8,
+          "radical": "夕",
+          "pinyin": "xī",
+          "examples": "外 · 多",
+          "meaning": "soir",
+          "hint": "soir ou temps"
+        },
+        {
+          "no": 9,
+          "radical": "大",
+          "pinyin": "dà",
+          "examples": "天 · 太",
+          "meaning": "grand",
+          "hint": "taille ou posture"
+        },
+        {
+          "no": 10,
+          "radical": "女",
+          "pinyin": "nǚ",
+          "examples": "婆 · 好",
+          "meaning": "femme",
+          "hint": "personnes ou identité"
+        },
+        {
+          "no": 11,
+          "radical": "子",
+          "pinyin": "zǐ",
+          "examples": "字 · 孩",
+          "meaning": "enfant",
+          "hint": "enfant ou composant bas"
+        },
+        {
+          "no": 12,
+          "radical": "寸",
+          "pinyin": "cùn",
+          "examples": "寺 · 封",
+          "meaning": "pouce",
+          "hint": "mesure ou empan"
+        },
+        {
+          "no": 13,
+          "radical": "小",
+          "pinyin": "xiǎo",
+          "examples": "少 · 尖",
+          "meaning": "petit",
+          "hint": "formes petites ou fines"
+        },
+        {
+          "no": 14,
+          "radical": "工",
+          "pinyin": "gōng",
+          "examples": "左 · 差",
+          "meaning": "travail",
+          "hint": "travail, outil, forme"
+        },
+        {
+          "no": 15,
+          "radical": "幺",
+          "pinyin": "yāo",
+          "examples": "幻 · 幼",
+          "meaning": "minuscule",
+          "hint": "petit ou filiforme"
+        },
+        {
+          "no": 16,
+          "radical": "弓",
+          "pinyin": "gōng",
+          "examples": "引 · 弟",
+          "meaning": "arc",
+          "hint": "forme d'arc ou traction"
+        },
+        {
+          "no": 17,
+          "radical": "心/忄",
+          "pinyin": "xīn",
+          "examples": "想 · 忙",
+          "meaning": "coeur",
+          "hint": "esprit, émotion"
+        },
+        {
+          "no": 18,
+          "radical": "戈",
+          "pinyin": "gē",
+          "examples": "我 · 或",
+          "meaning": "hallebarde",
+          "hint": "ancienne arme ou action"
+        },
+        {
+          "no": 19,
+          "radical": "手/扌",
+          "pinyin": "shǒu",
+          "examples": "拿 · 打",
+          "meaning": "main",
+          "hint": "actions de la main"
+        },
+        {
+          "no": 20,
+          "radical": "日",
+          "pinyin": "rì",
+          "examples": "早 · 明",
+          "meaning": "soleil",
+          "hint": "temps ou lumière"
+        },
+        {
+          "no": 21,
+          "radical": "月",
+          "pinyin": "yuè",
+          "examples": "期 · 朗",
+          "meaning": "lune / chair",
+          "hint": "lune, temps ou corps"
+        },
+        {
+          "no": 22,
+          "radical": "木",
+          "pinyin": "mù",
+          "examples": "李 · 杯",
+          "meaning": "bois",
+          "hint": "arbres ou objets en bois"
+        },
+        {
+          "no": 23,
+          "radical": "水/氵",
+          "pinyin": "shuǐ",
+          "examples": "河 · 洗",
+          "meaning": "eau",
+          "hint": "eau ou liquide"
+        },
+        {
+          "no": 24,
+          "radical": "火/灬",
+          "pinyin": "huǒ",
+          "examples": "烧 · 热",
+          "meaning": "feu",
+          "hint": "feu ou chaleur"
+        },
+        {
+          "no": 25,
+          "radical": "田",
+          "pinyin": "tián",
+          "examples": "男 · 留",
+          "meaning": "champ",
+          "hint": "champ ou zone"
+        },
+        {
+          "no": 26,
+          "radical": "目",
+          "pinyin": "mù",
+          "examples": "看 · 睡",
+          "meaning": "oeil",
+          "hint": "yeux ou vision"
+        },
+        {
+          "no": 27,
+          "radical": "示/礻",
+          "pinyin": "shì",
+          "examples": "票 · 社",
+          "meaning": "montrer",
+          "hint": "rite, signe, affichage"
+        },
+        {
+          "no": 28,
+          "radical": "糸/纟",
+          "pinyin": "mì",
+          "examples": "素 · 红",
+          "meaning": "soie fine",
+          "hint": "fil ou fibre"
+        },
+        {
+          "no": 29,
+          "radical": "耳",
+          "pinyin": "ěr",
+          "examples": "聋 · 聊",
+          "meaning": "oreille",
+          "hint": "oreille ou audition"
+        },
+        {
+          "no": 30,
+          "radical": "衣/衤",
+          "pinyin": "yī",
+          "examples": "袋 · 衫",
+          "meaning": "vêtement",
+          "hint": "vêtements ou tissu"
+        },
+        {
+          "no": 31,
+          "radical": "言/讠",
+          "pinyin": "yán",
+          "examples": "誓 · 话",
+          "meaning": "parole",
+          "hint": "parole et langage"
+        },
+        {
+          "no": 32,
+          "radical": "贝",
+          "pinyin": "bèi",
+          "examples": "贵 · 财",
+          "meaning": "coquillage",
+          "hint": "argent ou valeur"
+        },
+        {
+          "no": 33,
+          "radical": "走",
+          "pinyin": "zǒu",
+          "examples": "趣 · 起",
+          "meaning": "marcher",
+          "hint": "marche ou mouvement"
+        },
+        {
+          "no": 34,
+          "radical": "足",
+          "pinyin": "zú",
+          "examples": "跳 · 跑",
+          "meaning": "pied",
+          "hint": "pied et mouvement"
+        },
+        {
+          "no": 35,
+          "radical": "金/钅",
+          "pinyin": "jīn",
+          "examples": "鉴 · 银",
+          "meaning": "or",
+          "hint": "métal ou argent"
+        },
+        {
+          "no": 36,
+          "radical": "门",
+          "pinyin": "mén",
+          "examples": "间 · 闷",
+          "meaning": "porte",
+          "hint": "porte ou entrée"
+        },
+        {
+          "no": 37,
+          "radical": "隹",
+          "pinyin": "zhuī",
+          "examples": "难 · 集",
+          "meaning": "oiseau à queue courte",
+          "hint": "formes liées aux oiseaux"
+        },
+        {
+          "no": 38,
+          "radical": "雨",
+          "pinyin": "yǔ",
+          "examples": "雪 · 雷",
+          "meaning": "pluie",
+          "hint": "pluie ou météo"
+        },
+        {
+          "no": 39,
+          "radical": "食/饣",
+          "pinyin": "shí",
+          "examples": "餐 · 饭",
+          "meaning": "nourriture",
+          "hint": "manger ou aliment"
+        },
+        {
+          "no": 40,
+          "radical": "马",
+          "pinyin": "mǎ",
+          "examples": "骑 · 驾",
+          "meaning": "cheval",
+          "hint": "cheval ou équitation"
+        }
+      ]
+    },
+    "structures": {
+      "eyebrow": "Structures",
+      "title": "Les caractères sont des blocs : lire d'abord la disposition",
+      "body": "Le manuel présente neuf dispositions fréquentes. Le but n'est pas le vocabulaire technique, mais de voir comment le caractère est assemblé.",
+      "items": [
+        {
+          "type": "Unitaire",
+          "label": "独体",
+          "sketch": "unitary",
+          "examples": "上 · 水 · 人 · 女 · 山"
+        },
+        {
+          "type": "Gauche-droite",
+          "label": "左右",
+          "sketch": "leftRight",
+          "examples": "忙 · 唱 · 便 · 汉 · 都"
+        },
+        {
+          "type": "Haut-bas",
+          "label": "上下",
+          "sketch": "topBottom",
+          "examples": "李 · 字 · 念 · 想 · 笔"
+        },
+        {
+          "type": "Semi-encerclant",
+          "label": "半包围",
+          "sketch": "semiEnclosing",
+          "examples": "同 · 周 · 问 · 间 · 风"
+        },
+        {
+          "type": "Encerclant",
+          "label": "全包围",
+          "sketch": "enclosing",
+          "examples": "回 · 因 · 国 · 图 · 圆"
+        },
+        {
+          "type": "Gauche-centre-droite",
+          "label": "左中右",
+          "sketch": "horizontalTrisection",
+          "examples": "班 · 街 · 辩 · 粥"
+        },
+        {
+          "type": "Haut-centre-bas",
+          "label": "上中下",
+          "sketch": "verticalTrisection",
+          "examples": "鼻 · 幕 · 曼"
+        },
+        {
+          "type": "Encerclant gauche-bas",
+          "label": "左下包围",
+          "sketch": "leftBottomEnclosing",
+          "examples": "这 · 起 · 过 · 道 · 造"
+        },
+        {
+          "type": "Encerclant gauche-haut",
+          "label": "左上包围",
+          "sketch": "leftTopEnclosing",
+          "examples": "床 · 麻 · 病 · 历 · 屋"
+        }
+      ]
+    },
+    "strokes": {
+      "eyebrow": "Traits de base",
+      "title": "Traits de base : les plus petits gestes d'écriture",
+      "body": "La plupart des traits vont de haut en bas ou de gauche à droite. Cette liste aide à reconnaître et chercher les caractères.",
+      "note": "Deux exceptions utiles : tí monte vers la droite, piě descend vers la gauche.",
+      "items": [
+        {
+          "mark": "丶",
+          "name": "点 diǎn",
+          "description": "point",
+          "examples": "小 · 六"
+        },
+        {
+          "mark": "一",
+          "name": "横 héng",
+          "description": "horizontal",
+          "examples": "一 · 六"
+        },
+        {
+          "mark": "丨",
+          "name": "竖 shù",
+          "description": "vertical",
+          "examples": "十 · 中"
+        },
+        {
+          "mark": "丿",
+          "name": "撇 piě",
+          "description": "descendant gauche",
+          "examples": "人 · 大"
+        },
+        {
+          "mark": "㇏",
+          "name": "捺 nà",
+          "description": "descendant droit",
+          "examples": "八 · 人"
+        },
+        {
+          "mark": "㇀",
+          "name": "提 tí",
+          "description": "montant",
+          "examples": "我 · 江"
+        },
+        {
+          "mark": "乛",
+          "name": "横钩 hénggōu",
+          "description": "crochet horizontal",
+          "examples": "你 · 字"
+        },
+        {
+          "mark": "亅",
+          "name": "竖钩 shùgōu",
+          "description": "crochet vertical",
+          "examples": "小 · 你"
+        },
+        {
+          "mark": "㇂",
+          "name": "斜钩 xiégōu",
+          "description": "crochet oblique",
+          "examples": "我 · 戈"
+        },
+        {
+          "mark": "𠃍",
+          "name": "横折 héngzhé",
+          "description": "pli horizontal",
+          "examples": "五 · 口"
+        },
+        {
+          "mark": "㇄",
+          "name": "竖折 shùzhé",
+          "description": "pli vertical",
+          "examples": "七 · 亡"
+        }
+      ]
+    },
+    "strokeOrder": {
+      "eyebrow": "Ordre des traits",
+      "title": "L'ordre des traits stabilise la forme",
+      "body": "Ce n'est pas un cours d'écriture manuscrite, mais l'ordre des traits aide à compter, chercher et comprendre l'équilibre des caractères.",
+      "note": "Le cours reste centré sur lecture, écoute, parole et saisie pinyin. L'ordre des traits sert ici de contexte pour reconnaître les caractères.",
+      "rules": [
+        {
+          "title": "De gauche à droite",
+          "example": "Exemples : 川, 人",
+          "steps": [
+            "gauche",
+            "centre",
+            "droite"
+          ]
+        },
+        {
+          "title": "De haut en bas",
+          "example": "Exemple : 三",
+          "steps": [
+            "一",
+            "二",
+            "三"
+          ]
+        },
+        {
+          "title": "Horizontal avant vertical",
+          "example": "Exemple : 十",
+          "steps": [
+            "一",
+            "十"
+          ]
+        },
+        {
+          "title": "Extérieur avant intérieur",
+          "example": "Exemple : 月",
+          "steps": [
+            "extérieur",
+            "intérieur"
+          ]
+        },
+        {
+          "title": "Milieu avant les côtés",
+          "example": "Exemple : 小",
+          "steps": [
+            "亅",
+            "丿",
+            "丶"
+          ]
+        },
+        {
+          "title": "Intérieur avant fermeture",
+          "example": "Exemples : 日, 回",
+          "steps": [
+            "cadre",
+            "intérieur",
+            "fermer"
+          ]
+        }
+      ]
+    },
+    "typing": {
+      "title": "Objectif du cours : reconnaître, lire et saisir",
+      "p1": "L'écriture manuscrite et l'ordre des traits comptent, mais ce cours se concentre sur <strong>la lecture, l'écoute, l'oral et la saisie avec un IME pinyin</strong>.",
+      "p2": "Utilisez cette page pour construire le modèle visuel, la page pinyin pour la prononciation, puis l'IME transforme les sons en caractères."
+    }
+  },
+  "course_japanese_intro_card_title": "Guide du cours de japonais",
+  "course_japanese_intro_card_sub": "Systèmes d’écriture · méthode · parcours",
+  "course_japanese_kana_card_title": "Bases des kana",
+  "course_japanese_kana_card_sub": "Hiragana · katakana · combinaisons",
+  "course_japanese_pronunciation_card_title": "Prononciation",
+  "course_japanese_pronunciation_card_sub": "Voyelles · morae · sons particuliers",
+  "course_japanese_kanji_card_title": "Kanji japonais",
+  "course_japanese_kanji_card_sub": "Lectures · composants · contexte",
+  "course_japanese_typing_card_title": "Saisie japonaise",
+  "course_japanese_typing_card_sub": "IME · romaji · kana vers kanji"
+}

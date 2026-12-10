@@ -1,0 +1,1534 @@
+{
+  "nav_auth": "Masuk/Daftar",
+  "auth_login": "Masuk",
+  "auth_register": "Daftar",
+  "auth_email": "Email",
+  "auth_password": "Kata sandi",
+  "auth_confirm_password": "Konfirmasi kata sandi",
+  "auth_submit_reg": "Daftar",
+  "auth_submit_login": "Masuk",
+  "auth_submit_continue": "Lanjut",
+  "auth_submit_verify": "Verifikasi",
+  "auth_welcome": "Selamat datang kembali",
+  "auth_create": "Buat akun",
+  "auth_back_home": "Kembali ke beranda",
+  "auth_login_subtitle": "Masuk dengan email Anda",
+  "auth_register_subtitle": "Mulai belajar bahasa dengan AI",
+  "auth_register_tip": "Buat kata sandi yang aman",
+  "auth_verify_title": "Verifikasi email",
+  "auth_verify_subtitle": "Kode dikirim ke {{email}}",
+  "auth_success_title": "Verifikasi berhasil!",
+  "auth_success_subtitle": "Akun aktif. Mengalihkan...",
+  "auth_change_email": "Ubah email",
+  "auth_or_use": "Atau gunakan",
+  "auth_login_success_title": "Login berhasil!",
+  "auth_login_success_subtitle": "Kembali ke beranda...",
+  "auth_pw_req_length": "8-32 karakter",
+  "auth_pw_req_letter": "Berisi huruf",
+  "auth_pw_req_number": "Berisi angka",
+  "auth_pw_req_special": "Berisi karakter khusus",
+  "auth_pw_req_no_space": "Tanpa spasi",
+  "auth_pw_match": "Kata sandi cocok",
+  "hero_badge": "✨ Tutor bahasa AI berbasis LLM",
+  "hero_title_1": "Berpikir dan berbicara seperti penutur asli",
+  "hero_title_2": "Belajar bahasa dengan AI",
+  "hero_desc": "Tinggalkan hafalan mekanis. Chilan memakai LLM dan FSRS agar belajar lebih efektif.",
+  "hero_btn_classroom": "Masuk kelas",
+  "hero_btn_more": "Lihat fitur",
+  "feat_1_title": "Semantic Grading",
+  "feat_1_desc": "Advanced LLM understanding allows for flexible expression instead of rigid matching.",
+  "feat_2_title": "FSRS Scheduling",
+  "feat_2_desc": "FSRS algorithm calculates memory stability to optimize your review intervals.",
+  "feat_3_title": "AI Progress Report",
+  "feat_3_desc": "Built-in AI Agents analyze history to generate deep insights and targeted advice.",
+  "feat_4_title": "Classic Textbooks",
+  "feat_4_desc": "Support for multiple languages and world-class textbooks for structured learning.",
+  "feat_5_title": "Unbeatable Value",
+  "feat_5_desc": "Only €3/month. Non-profit pricing designed to cover server costs.",
+  "feat_6_title": "Global Community",
+  "feat_6_desc": "Join language-specific groups and practice with global learners and AI.",
+  "nav_profile": "Profil",
+  "nav_overview": "Ringkasan",
+  "nav_settings": "Pengaturan",
+  "nav_account_title": "Akun",
+  "nav_logout": "Keluar",
+  "settings_title": "Pengaturan",
+  "overview_title": "Ringkasan belajar",
+  "classroom_title": "Kelas belajar",
+  "classroom_subtitle": "Pilih kursus dan mulai hari ini.",
+  "classroom_remaining_today": "Perlu diulas",
+  "classroom_reviewed_today": "Diulas hari ini",
+  "classroom_new_learned_today": "Baru hari ini",
+  "classroom_my_courses": "Kursus saya",
+  "classroom_all_courses": "Semua kursus",
+  "classroom_mastered": "Dikuasai",
+  "classroom_start": "Mulai",
+  "classroom_add_course": "Add New Course",
+  "classroom_filter_learning": "Bahasa belajar",
+  "classroom_filter_native": "Bahasa ibu",
+  "classroom_filter_all": "Semua",
+  "classroom_join_course": "Ikut kursus",
+  "classroom_in_learning": "Sedang belajar",
+  "classroom_added": "Ditambahkan",
+  "classroom_active_limit": "In progress {{count}}/{{max}}. You can study up to {{max}} courses at once.",
+  "classroom_no_courses": "Tidak ada kursus yang cocok",
+  "classroom_course_lessons": "{{count}} pelajaran",
+  "classroom_course_items": "{{count}} kosakata",
+  "btn_add": "Tambah",
+  "course_en_zh": "English (CN)",
+  "course_fr_zh": "French (CN)",
+  "course_jp_zh": "Japanese (CN)",
+  "practice_title_lesson": "Latihan intensif",
+  "practice_title_review": "Ulasan cerdas",
+  "practice_compact_lesson": "Practice",
+  "practice_compact_review": "Review",
+  "practice_prompt_cn_to_en": "Terjemahkan ke Inggris",
+  "practice_prompt_en_to_cn": "Terjemahkan ke Tionghoa",
+  "practice_prompt_cn_listen_write": "Dengar lalu tulis aksara Tionghoa",
+  "practice_input_placeholder": "Masukkan jawaban di sini...",
+  "practice_submit": "Kirim jawaban",
+  "practice_evaluating": "Tutor AI sedang menilai...",
+  "practice_retry": "Coba lagi",
+  "practice_skip": "Lewati",
+  "practice_next": "Berikutnya",
+  "practice_finish": "Selesai",
+  "practice_feedback_excellent": "Luar biasa!",
+  "practice_feedback_good": "Bagus, masih bisa ditingkatkan.",
+  "practice_feedback_retry": "Terus berlatih!",
+  "practice_eval_failed": "Gagal terhubung ke layanan penilaian. Coba lagi.",
+  "practice_ai_feedback_title": "Umpan balik AI",
+  "practice_ai_analyzing": "Tutor AI menganalisis jawaban...",
+  "word_pinyin_btn": "Pinyin",
+  "word_translation_btn": "Terj.",
+  "practice_badge_cn_to_en": "Terjemahan · ZH→EN",
+  "practice_badge_en_to_cn": "Terjemahan · EN→ZH",
+  "practice_badge_speak": "Bicara · Tionghoa",
+  "practice_badge_dictation": "Dikte",
+  "practice_audio_play": "Putar",
+  "practice_audio_replay": "Putar ulang",
+  "practice_audio_played_times": "Diputar {{count}} kali · bisa diulang",
+  "practice_dictation_instruction": "Tulis kalimat yang Anda dengar dengan aksara Tionghoa",
+  "practice_replay_hint": "Tekan ↑ untuk mengulang",
+  "practice_forfeit": "Lihat jawaban",
+  "practice_retry_show_answer": "Tampilkan jawaban lagi",
+  "practice_std_answer": "Jawaban standar",
+  "practice_ai_thinking": "Tutor AI membuat umpan balik",
+  "practice_asr_recognized": "Teks dikenali",
+  "practice_retry_text": "Jawab ulang",
+  "practice_retry_speech": "Rekam ulang",
+  "practice_skip_question": "Lewati pertanyaan",
+  "practice_next_question": "Pertanyaan berikutnya",
+  "practice_finish_round": "Selesaikan ronde",
+  "knowledge_title": "Detail pengetahuan",
+  "knowledge_current_sense": "Makna saat ini",
+  "knowledge_other_senses": "Makna lain",
+  "knowledge_show": "Tampilkan",
+  "knowledge_hide": "Sembunyikan",
+  "study_error_load": "Gagal memuat data kursus. Periksa sinkronisasi backend.",
+  "study_not_enrolled_title": "This course is not in your learning list",
+  "study_not_enrolled_desc": "You can still preview the course. Join it first when you want learning, practice, and progress tracking.",
+  "study_not_enrolled_action": "View Course",
+  "study_retry": "Coba lagi",
+  "teaching_new_unit": "Unit baru",
+  "teaching_video_label": "Mesin konteks visual",
+  "teaching_diary_original": "Teks asli",
+  "teaching_reading": "Bacaan",
+  "teaching_content": "Konten",
+  "teaching_dialogue": "Dialog",
+  "teaching_pinyin_on": "Pinyin aktif",
+  "teaching_pinyin_off": "Pinyin nonaktif",
+  "teaching_translation_on": "Terjemahan aktif",
+  "teaching_translation_off": "Terjemahan nonaktif",
+  "teaching_vocab_title": "Kosakata pelajaran",
+  "teaching_example": "Contoh",
+  "teaching_generating_quiz": "Membuat kuis...",
+  "teaching_start_quiz": "Selesai belajar, mulai kuis",
+  "auth_forgot_password": "Lupa kata sandi?",
+  "auth_forgot_title": "Reset kata sandi",
+  "auth_forgot_subtitle": "Masukkan email untuk menerima kode",
+  "auth_reset_title": "Atur kata sandi baru",
+  "auth_reset_subtitle": "Masukkan kode dan kata sandi baru",
+  "auth_submit_send_code": "Kirim kode",
+  "auth_submit_reset": "Reset",
+  "auth_back_to_login": "Kembali ke login",
+  "course_back": "Kembali ke pilihan kursus",
+  "course_foundations": "Dasar",
+  "course_all_lessons": "Semua pelajaran",
+  "course_no_lessons": "Belum ada pelajaran",
+  "course_start_learning": "Mulai belajar",
+  "course_progress_label": "Progres kursus",
+  "course_progress_completed_count": "{{completed}} / {{total}} pelajaran selesai",
+  "course_progress_next_lesson": "Pelajaran berikutnya",
+  "course_progress_start_practice": "Materi sudah dilihat. Mulai latihan",
+  "course_progress_resume_practice": "Lanjutkan pertanyaan {{number}}",
+  "course_progress_completed": "Kursus selesai",
+  "course_progress_all_done": "Semua pelajaran selesai",
+  "course_untitled_lesson": "Pelajaran tanpa judul",
+  "course_lesson_completed": "Selesai",
+  "course_lesson_current": "Saat ini",
+  "course_lesson_not_started": "Belum mulai",
+  "course_adding_learning": "Adding...",
+  "course_remove_learning": "Pause",
+  "course_remove_failed": "Failed to pause the course. Please try again.",
+  "course_pause_confirm_eyebrow": "Pause confirmation",
+  "course_pause_confirm_title": "Pause this course?",
+  "course_pause_confirm_desc": "After pausing, {{course}} will be removed from My Courses. Your progress will be kept, and you can add it again from All Courses later.",
+  "course_pause_confirm_action": "Confirm pause",
+  "course_remove_confirm_eyebrow": "Course management",
+  "course_remove_confirm_title": "Pause or clear this course?",
+  "course_remove_confirm_desc": "Pause keeps your progress for {{course}}. Clear removes learning records, review logs, and lesson progress, so adding it again starts from the beginning.",
+  "course_clear_confirm_action": "Clear records",
+  "course_limit_reached": "You can study up to 2 courses at once. Please complete or pause one first.",
+  "course_enroll_failed": "Failed to add the course. Please try again.",
+  "course_preview_before_join": "You can preview the course structure and lessons first. Add it to your learning list when you want practice and progress tracking.",
+  "course_intro_card_title": "Intro kursus",
+  "course_intro_card_sub": "Konsep · cara belajar · jalur",
+  "course_hanzi_card_title": "Dasar Hanzi",
+  "course_hanzi_card_sub": "Goresan · radikal · struktur",
+  "course_pinyin_card_title": "Dasar Pinyin",
+  "course_pinyin_card_sub": "Inisial · final · nada",
+  "course_typing_card_title": "Mengetik",
+  "course_typing_card_sub": "IME · pinyin · latihan",
+  "course_japanese_intro_card_title": "Panduan Kursus Bahasa Jepang",
+  "course_japanese_intro_card_sub": "Sistem tulisan · metode · jalur",
+  "course_japanese_kana_card_title": "Dasar-Dasar Kana",
+  "course_japanese_kana_card_sub": "Hiragana · katakana · kombinasi",
+  "course_japanese_pronunciation_card_title": "Pelafalan",
+  "course_japanese_pronunciation_card_sub": "Vokal · mora · bunyi khusus",
+  "course_japanese_kanji_card_title": "Kanji Bahasa Jepang",
+  "course_japanese_kanji_card_sub": "Bacaan · komponen · konteks",
+  "course_japanese_typing_card_title": "Mengetik Bahasa Jepang",
+  "course_japanese_typing_card_sub": "IME · romaji · kana-ke-kanji",
+  "teaching_back_to_course": "Kembali ke kursus",
+  "ci_back": "Kembali",
+  "ci_badge": "Chilan · Mandarin",
+  "ci_h1_line1": "Belajar Mandarin",
+  "ci_h1_line2": "seperti benar-benar digunakan",
+  "ci_subtitle": "Kursus berbasis AI untuk membangun komunikasi nyata: mendengar, berbicara, dan mengetik.",
+  "ci_diff_heading": "Yang membuatnya berbeda",
+  "ci_feat0_title": "Umpan balik AI",
+  "ci_feat0_desc": "Pencocokan jawaban instan, lalu AI menilai makna dan memberi penjelasan.",
+  "ci_feat1_title": "Mendengar dulu",
+  "ci_feat1_desc": "Audio untuk setiap kata dan kalimat.",
+  "ci_feat2_title": "Latihan bicara",
+  "ci_feat2_desc": "Ucapkan jawaban, AI memeriksa makna.",
+  "ci_feat3_title": "Fokus keyboard",
+  "ci_feat3_desc": "Mengetik Mandarin dengan IME pinyin.",
+  "ci_feat4_title": "Pengulangan berjeda",
+  "ci_feat4_desc": "FSRS menjadwalkan tiap ulasan.",
+  "ci_feat5_title": "Progres terlihat",
+  "ci_feat5_desc": "Kelas melacak yang diulas, tersisa, dan dikuasai.",
+  "ci_no_hw_title": "Kami tidak mengajarkan tulisan tangan",
+  "ci_no_hw_body": "Tulisan tangan penting, tetapi keterampilan terpisah. Kursus ini fokus pada <strong>membaca, mendengar, berbicara, dan mengetik dengan IME pinyin</strong>.",
+  "ci_how_heading": "Cara kerja tiap pelajaran",
+  "ci_step0_title": "Fase belajar",
+  "ci_step0_desc": "Kata baru dengan pinyin, terjemahan, audio, dan video opsional.",
+  "ci_step1_title": "Fase latihan",
+  "ci_step1_desc": "Menerjemahkan, berbicara, atau menulis dari audio.",
+  "ci_step2_title": "Evaluasi AI",
+  "ci_step2_desc": "Pencocokan jawaban instan, lalu AI menilai makna dan memberi penjelasan.",
+  "ci_step3_title": "Jadwal FSRS",
+  "ci_step3_desc": "FSRS menghitung kapan item muncul lagi.",
+  "ci_cta_text": "Siap? Mulai dari modul dasar.",
+  "ci_cta_hanzi": "Karakter Mandarin →",
+  "ci_cta_pinyin": "Pinyin",
+  "hi_back": "Back",
+  "hi_badge": "Foundation · 基础",
+  "hi_h1": "Chinese Characters",
+  "hi_subtitle": "Before diving into vocabulary, it helps to understand what Chinese characters are and how they're built. This is a conceptual overview — no memorisation required.",
+  "hi_reading_only": "Reading only — no practice questions here",
+  "hi_what_h2": "What is a Chinese character?",
+  "hi_what_p1": "Each Chinese character is a <strong>logogram</strong> — a written symbol that represents a morpheme (a unit of meaning and sound), not just a sound. The character 山 means <em>mountain</em> and is pronounced <em>shān</em>. Both the meaning and the sound are tied to that single symbol.",
+  "hi_what_p2": "Modern Mandarin uses roughly <strong>3,000–4,000 characters</strong> for everyday literacy. HSK 6 (advanced) covers around 5,000. The good news: most characters are made of smaller recurring pieces, so patterns emerge quickly.",
+  "hi_what_p3": "Unlike alphabetic scripts, Chinese has no uppercase or lowercase, no spaces between words, and characters don't tell you their pronunciation directly — that's what <strong>pinyin</strong> is for.",
+  "hi_strokes_h2": "Basic strokes",
+  "hi_strokes_intro": "Every character is built from a small set of fundamental brush strokes. There are about 6–8 basic types; everything else is a variant or combination.",
+  "hi_strokes_note": "We don't teach stroke order in this course, but knowing these names helps when you look characters up in a dictionary.",
+  "hi_stroke0_desc": "Horizontal — left to right",
+  "hi_stroke1_desc": "Vertical — top to bottom",
+  "hi_stroke2_desc": "Left-falling sweep",
+  "hi_stroke3_desc": "Right-falling press",
+  "hi_stroke4_desc": "Dot",
+  "hi_stroke5_desc": "Turn / bend (includes hooks)",
+  "hi_radicals_h2": "Radicals (部首 bùshǒu)",
+  "hi_radicals_intro": "Radicals are recurring components that often hint at a character's <strong>category of meaning</strong>. Dictionaries are traditionally organized by radical. Recognizing them makes new characters easier to guess and remember.",
+  "hi_rad0_meaning": "water",
+  "hi_rad0_hint": "three dots on the left",
+  "hi_rad0_ex": "河 river · 海 sea · 洗 wash",
+  "hi_rad1_meaning": "wood / tree",
+  "hi_rad1_hint": "standalone or as 木 on left",
+  "hi_rad1_ex": "树 tree · 林 forest · 桌 table",
+  "hi_rad2_meaning": "mouth",
+  "hi_rad2_hint": "small box shape",
+  "hi_rad2_ex": "吃 eat · 喝 drink · 说 speak",
+  "hi_rad3_meaning": "person",
+  "hi_rad3_hint": "standing figure or side radical",
+  "hi_rad3_ex": "他 he · 你 you · 做 do",
+  "hi_rad4_meaning": "heart / mind",
+  "hi_rad4_hint": "standalone or three dots on left",
+  "hi_rad4_ex": "想 think · 忘 forget · 情 emotion",
+  "hi_rad5_meaning": "speech / words",
+  "hi_rad5_hint": "simplified to two dots + stroke on left",
+  "hi_rad5_ex": "说 speak · 话 words · 读 read",
+  "hi_radicals_tip": "<strong>Tip:</strong> Radicals don't always predict pronunciation, and one character can have multiple components. Think of them as rough semantic hints, not strict rules.",
+  "hi_struct_h2": "How characters are structured",
+  "hi_struct_intro": "Characters combine components in predictable spatial arrangements. Once you see the pattern, you start to \"read\" the shape of new characters at a glance.",
+  "hi_struct0_type": "Left–right  左右",
+  "hi_struct0_desc": "Two or more components placed side by side. The most common structure in Chinese.",
+  "hi_struct0_ex0_m": "good",
+  "hi_struct0_ex0_b": "女 (woman) + 子 (child)",
+  "hi_struct0_ex1_m": "bright",
+  "hi_struct0_ex1_b": "日 (sun) + 月 (moon)",
+  "hi_struct0_ex2_m": "please / invite",
+  "hi_struct0_ex2_b": "讠(speech) + 青 (blue/clear)",
+  "hi_struct1_type": "Top–bottom  上下",
+  "hi_struct1_desc": "One component stacked on top of another.",
+  "hi_struct1_ex0_m": "character / word",
+  "hi_struct1_ex0_b": "宀 (roof) + 子 (child)",
+  "hi_struct1_ex1_m": "to think",
+  "hi_struct1_ex1_b": "田 (field) + 心 (heart)",
+  "hi_struct1_ex2_m": "male",
+  "hi_struct1_ex2_b": "田 (field) + 力 (strength)",
+  "hi_struct2_type": "Enclosure  包围",
+  "hi_struct2_desc": "One component wraps around another — fully or on three sides.",
+  "hi_struct2_ex0_m": "country",
+  "hi_struct2_ex0_b": "囗 (border) + 玉 (jade)",
+  "hi_struct2_ex1_m": "to ask",
+  "hi_struct2_ex1_b": "门 (door) + 口 (mouth)",
+  "hi_struct2_ex2_m": "garden",
+  "hi_struct2_ex2_b": "囗 (border) + 元",
+  "hi_struct3_type": "Single unit  独体",
+  "hi_struct3_desc": "A single, indivisible character — often a pictograph from ancient Chinese.",
+  "hi_struct3_ex0_m": "mountain",
+  "hi_struct3_ex0_b": "Three peaks — mountain shape",
+  "hi_struct3_ex1_m": "sun / day",
+  "hi_struct3_ex1_b": "Circle with a line — the sun",
+  "hi_struct3_ex2_m": "wood / tree",
+  "hi_struct3_ex2_b": "Tree with roots and branches",
+  "hi_typing_h2": "Typing Chinese characters",
+  "hi_typing_p1": "In this course, you type Chinese using a <strong>pinyin IME</strong> (Input Method Editor) — the same method virtually all native speakers use on phones and computers. You type the romanised pronunciation, and the IME offers matching characters to pick from.",
+  "hi_typing_p2": "For example, typing <code>hao</code> and selecting the right character gives you 好. You don't need to know how to draw the character to produce it digitally.",
+  "hi_typing_p3": "This is why <strong>pinyin mastery comes first</strong>: accurate typing depends on knowing how each character is pronounced.",
+  "hi_cta_text": "Now that you have a mental model of Chinese characters, you're ready for the sound system.",
+  "hi_cta_btn": "Continue to Pinyin",
+  "civ_welcome_h1": "Belajar Mandarin",
+  "civ_welcome_accent": "seperti benar-benar digunakan",
+  "civ_welcome_sub": "Didukung AI · komunikasi dulu · untuk era digital",
+  "civ_sounds_label": "Dasar — langkah 1",
+  "civ_sounds_h2_pre": "Mulai dari ",
+  "civ_sounds_h2_accent": "bunyi",
+  "civ_sounds_sub": "Sebelum kata dan tata bahasa: 4 nada yang mengubah makna.",
+  "civ_sounds_tone0_label": "Nada 1",
+  "civ_sounds_tone0_name": "tinggi datar",
+  "civ_sounds_tone1_label": "Nada 2",
+  "civ_sounds_tone1_name": "naik",
+  "civ_sounds_tone2_label": "Nada 3",
+  "civ_sounds_tone2_name": "turun-naik",
+  "civ_sounds_tone3_label": "Nada 4",
+  "civ_sounds_tone3_name": "turun",
+  "civ_sounds_example": "妈 · 麻 · 马 · 骂 — suku kata sama, empat makna",
+  "civ_skills_label": "Yang dilatih",
+  "civ_skills_h2_pre": "Tiga keterampilan, ",
+  "civ_skills_h2_accent": "satu kursus",
+  "civ_skills_sk0_label": "Mendengar",
+  "civ_skills_sk0_sub": "Audio untuk setiap kata dan kalimat.",
+  "civ_skills_sk1_label": "Berbicara",
+  "civ_skills_sk1_sub": "Rekam suara, AI memeriksa makna.",
+  "civ_skills_sk2_label": "Mengetik",
+  "civ_skills_sk2_sub": "IME pinyin untuk penggunaan sehari-hari.",
+  "civ_skills_no_hw": "Tulisan tangan adalah keterampilan terpisah. Fokus kursus ini membaca, mendengar, berbicara, dan mengetik.",
+  "civ_ai_label": "Cara jawaban dinilai",
+  "civ_ai_h2_pre": "AI menilai ",
+  "civ_ai_h2_accent": "setiap jawaban",
+  "civ_ai_sub": "Pencocokan jawaban instan, lalu AI menilai makna dan memberi penjelasan.",
+  "civ_ai_example_label": "contoh",
+  "civ_ai_example_ans1": "Biasanya kamu melakukan apa?",
+  "civ_ai_example_ans2": "Kamu biasanya apa?",
+  "civ_ai_example_note": "Keduanya diterima.",
+  "civ_ai_tier0_label": "Cocok",
+  "civ_ai_tier0_desc": "pola",
+  "civ_ai_tier1_label": "AI",
+  "civ_ai_tier1_desc": "penilaian + penjelasan",
+  "civ_fsrs_label": "Ilmu memori",
+  "civ_fsrs_h2_pre": "Tidak ada yang ",
+  "civ_fsrs_h2_accent": "terlewat",
+  "civ_fsrs_sub": "FSRS menghitung waktu ulasan tiap kata.",
+  "civ_fsrs_chart_label": "contoh jadwal ulasan",
+  "civ_fsrs_leg0": "sering di awal",
+  "civ_fsrs_leg1": "jarak bertambah",
+  "civ_fsrs_leg2": "ingatan jangka panjang",
+  "civ_start_label": "Jalurmu",
+  "civ_start_h2_pre": "Siap ",
+  "civ_start_h2_accent": "mulai?",
+  "civ_start_sub": "Mulai dari dasar.",
+  "civ_start_step0_label": "Pinyin",
+  "civ_start_step0_sub": "bunyi dan nada",
+  "civ_start_step1_label": "Karakter",
+  "civ_start_step1_sub": "struktur dan radikal",
+  "civ_start_step2_label": "Kosakata",
+  "civ_start_step2_sub": "kata dalam konteks",
+  "civ_start_step3_label": "Kalimat",
+  "civ_start_step3_sub": "pola tata bahasa",
+  "civ_start_note": "Mulai dari modul dasar di kelas.",
+  "civ_narration_welcome": "Selamat datang di Chilan, platform belajar bahasa Mandarin yang didukung AI. Kursus ini membangun keterampilan komunikasi nyata: mendengar, berbicara, dan mengetik. Kita mulai dari prinsip dasar, dimulai dengan sistem bunyi.",
+  "civ_narration_sounds": "Setiap suku kata Mandarin memiliki nada, dan perubahan nada dapat mengubah makna sepenuhnya. Empat nada itu adalah tinggi dan datar, naik, turun lalu naik, dan turun. Menguasai nada adalah fondasi terpenting dalam bahasa Mandarin.",
+  "civ_narration_skills": "Kursus ini melatih tiga keterampilan inti: mendengar, berbicara, dan mengetik dengan metode input pinyin. Kita berfokus pada bagaimana bahasa Mandarin benar-benar digunakan dalam kehidupan digital sehari-hari, bukan tulisan tangan. Tidak lama lagi, kamu akan bisa membaca, mendengar, berbicara, dan mengetik.",
+  "civ_narration_ai": "Jawaban dicocokkan terlebih dahulu. Jawaban lain dinilai oleh model bahasa besar yang memeriksa makna dan menjelaskan keputusannya. Ungkapan berbeda dengan makna sama juga dapat diterima.",
+  "civ_narration_fsrs": "Jadwal ulasanmu didukung oleh FSRS, Free Spaced Repetition Scheduler. Item yang sudah kamu kuasai muncul lebih jarang. Item yang sulit muncul kembali lebih cepat. Ini memastikan waktu belajarmu digunakan tepat di tempat yang paling dibutuhkan.",
+  "civ_narration_start": "Kamu siap memulai. Mulailah dengan modul dasar: pinyin untuk sistem bunyi, lalu karakter Mandarin untuk struktur. Setiap pelajaran dalam kursus ini dibangun di atas fondasi tersebut.",
+  "common_back": "Back",
+  "common_cancel": "Cancel",
+  "common_save": "Save",
+  "common_edit": "Edit",
+  "typing_intro_title": "Tutorial mengetik",
+  "typing_intro_subtitle": "IME · pinyin · latihan",
+  "typing_intro_coming_soon": "Coming soon",
+  "typing_intro_body": "This section will cover Chinese input method setup, pinyin typing, and typing drills.",
+  "overview_subtitle": "Rencana belajar hari ini dengan FSRS",
+  "overview_due_review": "Due Review",
+  "overview_tasks_unit": "Tasks",
+  "overview_stability": "Stability",
+  "overview_stability_unit": "Stability",
+  "overview_learning_stage": "Learning Stage",
+  "overview_level_unit": "Level",
+  "overview_today_list": "Today's List",
+  "overview_all_done": "All tasks are done for today!",
+  "finish_all_title": "All Clear!",
+  "finish_lesson_title": "Kerja bagus!",
+  "finish_all_desc": "You cleared every due review and completed all course content. Take a well-earned moment.",
+  "finish_lesson_desc": "You finished the current learning task. Ready to keep the momentum going?",
+  "finish_back_classroom": "Back to Classroom",
+  "finish_continue_next": "Continue",
+  "speech_panel_label": "Speech Practice",
+  "speech_panel_title": "Rekam, periksa, lalu kirim",
+  "speech_panel_attempts": "{{count}} recording(s)",
+  "speech_panel_max_seconds": "Up to {{count}} seconds",
+  "speech_status_recording": "Recording",
+  "speech_status_transcribing": "Transcribing",
+  "speech_status_idle": "Ready",
+  "speech_submit_answer": "Submit answer",
+  "speech_preview_recording": "Listening. Start speaking when ready.",
+  "speech_preview_transcribing": "Recording ended. Generating the transcript.",
+  "speech_preview_idle": "No transcript yet. Start recording below.",
+  "speech_hint_transcribing": "Audio received. Converting it to text.",
+  "speech_start_recording": "Start recording",
+  "speech_stop_recording": "Stop recording",
+  "practice_answer_language_warning": "Please answer in {{language}}",
+  "speech_error_no_valid_input": "Tidak ada suara valid terdeteksi. Rekam lagi.",
+  "speech_error_low_confidence": "Speech recognition confidence is low ({{confidence}}). Recording again is recommended.",
+  "speech_error_transcribe_failed": "Transkripsi gagal. Coba lagi.",
+  "speech_error_unsupported_browser": "This browser does not support recording. Please try a modern browser.",
+  "speech_error_no_audio": "No usable audio was recorded. Please record again.",
+  "speech_error_max_duration": "Maximum recording time reached. Recording stopped and transcription has started.",
+  "speech_error_mic_unavailable": "Microphone permission is unavailable, or this device cannot record audio.",
+  "speech_error_unstable_result": "Hasil pengenalan suara belum stabil. Rekam lagi.",
+  "practice_prompt_pattern_replace": "Ganti pola kalimat",
+  "practice_prompt_understand_english": "Pahami bahasa Inggris",
+  "practice_prompt_en_listen_write": "Dikte bahasa Inggris",
+  "practice_prompt_speak_english": "Bicara bahasa Inggris",
+  "practice_badge_pattern_drill": "Latihan pola",
+  "practice_badge_english_dictation": "Dikte Inggris",
+  "practice_badge_speak_english": "Bicara Inggris",
+  "practice_pattern_label": "Pattern",
+  "practice_play_prompt_audio": "Play prompt audio",
+  "teaching_full_lesson_audio": "Audio pelajaran penuh",
+  "teaching_play_lesson_audio": "Play lesson audio",
+  "teaching_pause_lesson_audio": "Pause lesson audio",
+  "teaching_adjust_volume": "Adjust volume",
+  "teaching_set_playback_speed": "Set playback speed",
+  "teaching_lesson_audio": "Audio teks",
+  "teaching_set_floating_speed": "Set floating audio speed",
+  "teaching_speed_value": "Kecepatan {{rate}}x",
+  "teaching_collapse_audio_bar": "Collapse audio bar",
+  "teaching_expand_audio_bar": "Expand audio bar",
+  "teaching_play_line_audio": "Putar audio",
+  "settings_loading": "Loading...",
+  "settings_loading_profile": "Reading profile...",
+  "settings_no_email": "No email",
+  "settings_change_avatar": "Change Avatar",
+  "settings_nickname_hint": "2-24 characters. Letters, numbers, spaces, and `_ - .` are supported. Nicknames must be unique.",
+  "settings_password_title": "Change Password",
+  "settings_password_desc": "Verify with your current password, then set a new login password.",
+  "settings_current_password": "Current Password",
+  "settings_new_password": "New Password",
+  "settings_confirm_new_password": "Confirm New Password",
+  "settings_pw_req_length": "8 to 32 characters",
+  "settings_pw_req_letter": "At least one letter",
+  "settings_pw_req_number": "At least one number",
+  "settings_pw_req_special": "At least one special character",
+  "settings_pw_req_no_space": "No spaces",
+  "settings_pw_req_match": "Passwords match",
+  "settings_pw_req_different": "New password differs from current",
+  "settings_save_new_password": "Save New Password",
+  "settings_provider_password_desc": "This account signs in with {{provider}}. Passwords are managed by {{provider}}.",
+  "settings_provider_password": "Email password",
+  "settings_unknown_time": "Unknown time",
+  "settings_status_success": "Success",
+  "settings_device_label": "Device",
+  "settings_unknown_device": "Unknown device",
+  "settings_unknown_ip": "Unknown IP",
+  "settings_security_log_title": "Account Security Log",
+  "settings_view": "View",
+  "settings_refresh_logs": "Refresh",
+  "settings_no_login_logs": "No login records yet",
+  "settings_delete_account_title": "Delete Account",
+  "settings_delete": "Delete",
+  "settings_delete_confirm_desc_prefix": "Type",
+  "settings_delete_confirm_desc_suffix": "to confirm deletion. Your learning data and login history cannot be recovered.",
+  "settings_confirm_text": "Confirmation Text",
+  "settings_confirm_delete": "Confirm Delete",
+  "settings_user_missing": "Current user not found",
+  "settings_password_requirements_first": "Please satisfy all password requirements first",
+  "settings_password_updated": "Password updated",
+  "settings_password_update_failed": "Password update failed",
+  "settings_nickname_length_error": "Nickname must be 2 to 24 characters",
+  "settings_nickname_format_error": "Nickname only supports letters, numbers, spaces, and _-.",
+  "settings_nickname_save_failed": "Failed to save nickname",
+  "settings_login_history_failed": "Failed to load login history",
+  "settings_delete_success": "Account deleted. Returning home...",
+  "settings_delete_failed": "Account deletion failed",
+  "settings_account_security": "Account & Security",
+  "settings_nickname": "Nickname",
+  "settings_email": "Email",
+  "settings_language_eyebrow": "Language",
+  "settings_language_title": "Interface Language / Native Language",
+  "settings_language_desc": "Manage the app language and your learning native language.",
+  "settings_interface_language": "Interface Language",
+  "settings_native_language": "Native Language",
+  "settings_feedback_eyebrow": "Feedback",
+  "settings_feedback_title": "Answer & Feedback Settings",
+  "settings_feedback_desc": "Control grading strictness, hints, and audio behavior.",
+  "settings_strictness_label": "Grading strictness",
+  "settings_strictness_strict": "Strict",
+  "settings_strictness_balanced": "Balanced",
+  "settings_strictness_friendly": "Friendly",
+  "settings_default_hints": "Default Hints",
+  "settings_show_pinyin": "Show pinyin by default",
+  "settings_show_meaning": "Show meanings by default",
+  "settings_show_grammar": "Show grammar hints by default",
+  "settings_ai_explanation": "Show AI explanation after mistakes",
+  "settings_ai_explanation_desc": "When an answer is wrong, immediately show explanation, error analysis, and more natural alternatives.",
+  "settings_auto_play_audio": "Auto-play audio",
+  "settings_auto_play_audio_desc": "Automatically play audio when entering questions or lesson content.",
+  "settings_playback_speed": "Pronunciation Speed",
+  "settings_speed_slow": "0.8x Slow",
+  "settings_speed_normal": "1.0x Standard",
+  "settings_speed_fast": "1.2x Faster",
+  "settings_notifications_eyebrow": "Notifications",
+  "settings_notifications_title": "Notifications & Reminders",
+  "settings_notifications_desc": "Manage study reminders, course updates, and account notifications.",
+  "settings_email_notifications": "Email notifications",
+  "settings_email_notifications_desc": "Control all email notifications.",
+  "settings_daily_reminder": "Daily study reminder",
+  "settings_daily_reminder_desc": "Remind you to study at a fixed time each day.",
+  "settings_review_time": "Review Reminder Time",
+  "settings_course_updates": "Course update reminders",
+  "settings_course_updates_desc": "Send reminders when new lessons or course changes are available.",
+  "settings_security_alerts": "Account security alerts",
+  "settings_security_alerts_desc": "Notify you about password changes, unusual logins, and security events.",
+  "settings_support_eyebrow": "Support",
+  "settings_support_title": "Help & Support",
+  "settings_support_desc": "Find help, feedback channels, and version information.",
+  "settings_faq": "FAQ",
+  "settings_faq_desc": "Help for accounts, learning flow, AI grading, and reminders.",
+  "settings_feedback_link": "Feedback",
+  "settings_feedback_link_desc": "Submit bugs, experience suggestions, and course content corrections.",
+  "settings_contact": "Contact",
+  "settings_contact_desc": "Support email, collaboration, and course communication.",
+  "settings_version": "Version & Release Notes",
+  "settings_version_desc": "View the current version and recent updates.",
+  "typing_intro": {
+    "back": "Back",
+    "finish": "Finish",
+    "badge": "Foundation · Typing",
+    "title": "Typing Chinese with pinyin",
+    "subtitle": "Set up an input method, type pronunciation, choose the right characters, and handle the small traps that beginners meet first.",
+    "expandLabel": "Show full steps",
+    "collapseLabel": "Show less",
+    "moreTipsLabel": "More tips",
+    "hideMoreTipsLabel": "Hide extra tips",
+    "enterHint": "Enter keeps raw letters for names, URLs, and English words.",
+    "typingFlowNotes": [
+      "Tanpa nada",
+      "Spasi mengonfirmasi kandidat",
+      "Masukkan frasa utuh agar lebih akurat"
+    ],
+    "typingFlowSummary": "Pinyin → kandidat → karakter Tionghoa",
+    "noToneLabel": "Tanpa nada",
+    "setupTitle": "Set up the Chinese keyboard once",
+    "setupLead": "You do not need a special physical keyboard. Add a Simplified Chinese Pinyin input method to your operating system, then switch to it when you want to type Chinese.",
+    "platforms": [
+      [
+        "Windows",
+        [
+          "Buka Settings.",
+          "Masuk ke Time & language.",
+          "Buka Language & region.",
+          "Tambahkan Chinese (Simplified).",
+          "Di opsi keyboard, pilih Microsoft Pinyin.",
+          "Pindah ke keyboard Mandarin dari tombol bahasa di taskbar.",
+          "Di Microsoft Pinyin, tekan Shift untuk berganti mode Mandarin/Inggris."
+        ]
+      ],
+      [
+        "macOS",
+        [
+          "Buka System Settings.",
+          "Masuk ke Keyboard.",
+          "Buka Input Sources.",
+          "Klik + dan tambahkan Chinese, Simplified Pinyin.",
+          "Gunakan ikon input di menu bar atau Control + Space.",
+          "Ketik pinyin di kotak teks; jendela kandidat muncul otomatis."
+        ]
+      ],
+      [
+        "Ponsel",
+        [
+          "Buka pengaturan keyboard.",
+          "Tambahkan keyboard Mandarin.",
+          "Pilih Pinyin atau Chinese Simplified Pinyin.",
+          "Buka app dengan kotak teks.",
+          "Tekan lama tombol globe atau tombol ganti keyboard.",
+          "Pilih keyboard Chinese Pinyin dan mulai mengetik."
+        ]
+      ]
+    ],
+    "flowTitle": "The everyday typing flow",
+    "flow": [
+      [
+        "Ketik pinyin",
+        "Ketik bunyi tanpa tanda nada: nihao, xiexie, zhongwen. IME modern memahami suku kata dan frasa penuh."
+      ],
+      [
+        "Baca kandidat",
+        "Jendela kandidat muncul. Opsi pertama sering benar, tetapi periksa kata yang mirip."
+      ],
+      [
+        "Pilih",
+        "Space memilih kandidat yang disorot, angka memilih kandidat tertentu, panah memindahkan pilihan."
+      ],
+      [
+        "Konfirmasi atau biarkan Inggris",
+        "Enter biasanya mempertahankan huruf mentah, berguna untuk nama, URL, dan kata Inggris."
+      ]
+    ],
+    "demoTitle": "Try these keystrokes",
+    "demos": [
+      [
+        "nihao",
+        "你好",
+        "Ketik seluruh sapaan, lalu Space."
+      ],
+      [
+        "wo xiang xue zhongwen",
+        "我想学中文",
+        "Mengetik kalimat penuh biasanya lebih mudah daripada satu karakter."
+      ],
+      [
+        "nv",
+        "女",
+        "Gunakan v saat pinyin membutuhkan ü."
+      ],
+      [
+        "lü / lv",
+        "绿",
+        "Di kebanyakan IME, lv menghasilkan lü. Setelah j/q/x, ketik u: ju, qu, xu."
+      ]
+    ],
+    "specialTitle": "The v = ü rule",
+    "specialBody": "Standard keyboards do not have a convenient ü key, and Mandarin pinyin does not use the letter v. That is why most pinyin input methods use v as the typing code for ü.",
+    "specialExamples": [
+      "nǚ → nv → 女",
+      "lǜ → lv → 绿",
+      "lüè → lve → 略"
+    ],
+    "skillsTitle": "Important habits",
+    "skills": [
+      [
+        "Ketik frasa, bukan karakter terpisah",
+        "“wo yao he shui” memberi IME lebih banyak konteks."
+      ],
+      [
+        "Abaikan nada saat mengetik",
+        "Untuk IME Mandarin biasa, ketik huruf pinyin tanpa tanda nada."
+      ],
+      [
+        "Gunakan apostrof untuk ambiguitas",
+        "Jika suku kata bisa terpisah salah, gunakan xi'an untuk 西安."
+      ],
+      [
+        "Pelajari pengalihan tanda baca",
+        "Mode Mandarin biasanya menghasilkan tanda baca Mandarin. Windows juga mendukung Ctrl + ."
+      ],
+      [
+        "Perhatikan mode full-width",
+        "Jika huruf atau tanda baca tiba-tiba lebar, kembali ke half-width."
+      ],
+      [
+        "Biarkan IME belajar",
+        "Kata yang sering dipakai akan naik dari waktu ke waktu."
+      ]
+    ],
+    "pitfallsTitle": "When something feels wrong",
+    "pitfalls": [
+      [
+        "Hanya huruf yang muncul",
+        "Anda mungkin berada di mode Inggris. Pindah ke mode Mandarin atau keyboard aktif yang benar."
+      ],
+      [
+        "Karakter salah muncul",
+        "Gunakan angka atau panah untuk kandidat lain. Ketik frasa lebih panjang."
+      ],
+      [
+        "Kata ü gagal",
+        "Gunakan v: nv, lv, lve. Setelah j/q/x, gunakan u."
+      ],
+      [
+        "Tanda baca terlihat aneh",
+        "Mungkin tanda baca Mandarin atau mode full-width sedang aktif."
+      ]
+    ]
+  },
+  "pinyin_intro": {
+    "overview": "Ikhtisar",
+    "nativeHint": "Petunjuk bahasa ibu",
+    "articulation": "Cara membuat bunyi",
+    "introTitle": "Pengantar",
+    "introDesc": "Suku kata Mandarin memiliki tiga bagian: initial, final, dan nada.",
+    "initial": "Initial",
+    "final": "Final",
+    "tone": "Nada",
+    "syllable": "Suku kata",
+    "initials": "Initial",
+    "finals": "Final",
+    "exploreHint": "Ketuk untuk dengar · buka grup",
+    "detail": "Detail",
+    "tonesTitle": "Nada",
+    "tonesDesc": "Mandarin adalah bahasa bernada: suku kata yang sama bisa berarti sangat berbeda jika nadanya berubah.",
+    "toneNames": [
+      "tinggi dan datar",
+      "naik",
+      "turun-naik",
+      "turun",
+      "netral"
+    ],
+    "toneMeanings": [
+      "ibu",
+      "rami",
+      "kuda",
+      "memarahi",
+      "partikel tanya"
+    ],
+    "neutralNote": "Nada netral (5) pendek dan tidak ditekankan; tanda nada biasanya tidak ditulis."
+  },
+  "hanzi_intro": {
+    "badge": "Dasar · Karakter",
+    "title": "Bagaimana aksara Tionghoa dibentuk",
+    "subtitle": "Peta Basic halaman 13-17: bentuk dulu, lalu radikal, goresan, dan urutan.",
+    "readingOnly": "Bangun pola pengenalan dulu - tidak perlu hafal semua",
+    "studyModel": {
+      "eyebrow": "Cara melihat",
+      "title": "Saat melihat karakter baru, ajukan tiga pertanyaan",
+      "body": "Lihat bentuk utuh, bagian-bagian, lalu bunyi.",
+      "steps": [
+        {
+          "title": "Bentuk",
+          "body": "Kiri-kanan, atas-bawah, mengurung, atau tunggal?"
+        },
+        {
+          "title": "Radikal",
+          "body": "Bagian mana yang memberi petunjuk makna?"
+        },
+        {
+          "title": "Bunyi",
+          "body": "Petunjuk bunyi bisa berubah; cek dengan pinyin."
+        }
+      ]
+    },
+    "formation": {
+      "eyebrow": "Sistem tulisan",
+      "title": "Karakter bukan sekadar gambar kecil",
+      "body": "Satu karakter biasanya mewakili satu suku kata dan satu unit makna. Banyak karakter menggabungkan bagian makna dan petunjuk bunyi.",
+      "note": "",
+      "priority": {
+        "title": "Paling berguna: makna + bunyi",
+        "body": "Untuk pemula, pola ini lebih berguna daripada menghafal enam kategori sejarah secara merata.",
+        "examples": [
+          {
+            "char": "河",
+            "parts": [
+              "氵 = water/liquid",
+              "可 = historical sound clue"
+            ],
+            "note": "Meaning relates to water; pinyin confirms hé."
+          },
+          {
+            "char": "饭",
+            "parts": [
+              "饣 = food",
+              "反 = historical sound clue"
+            ],
+            "note": "Meaning relates to eating; pronunciation is fàn."
+          },
+          {
+            "char": "妈",
+            "parts": [
+              "女 = person/identity",
+              "马 = historical sound clue"
+            ],
+            "note": "The sound clue is close, but the tone changes."
+          }
+        ]
+      },
+      "types": [
+        {
+          "key": "pictograph",
+          "pinyin": "xiàngxíng",
+          "glyph": "山",
+          "exampleKeys": [
+            "person",
+            "mountain",
+            "sun",
+            "moon",
+            "tree"
+          ],
+          "title": "Piktograf",
+          "description": "Karakter dari garis bentuk benda nyata.",
+          "glyphMeaning": "gunung",
+          "examples": [
+            {
+              "char": "人",
+              "pinyin": "rén",
+              "meaning": "orang"
+            },
+            {
+              "char": "山",
+              "pinyin": "shān",
+              "meaning": "gunung"
+            },
+            {
+              "char": "日",
+              "pinyin": "rì",
+              "meaning": "matahari"
+            },
+            {
+              "char": "月",
+              "pinyin": "yuè",
+              "meaning": "bulan"
+            },
+            {
+              "char": "木",
+              "pinyin": "mù",
+              "meaning": "pohon"
+            }
+          ],
+          "breakdowns": []
+        },
+        {
+          "key": "ideogram",
+          "pinyin": "zhǐshì",
+          "glyph": "上",
+          "exampleKeys": [
+            "above",
+            "below"
+          ],
+          "title": "Ideogram sederhana",
+          "description": "Tanda sederhana untuk relasi atau posisi.",
+          "glyphMeaning": "atas",
+          "examples": [
+            {
+              "char": "上",
+              "pinyin": "shàng",
+              "meaning": "atas"
+            },
+            {
+              "char": "下",
+              "pinyin": "xià",
+              "meaning": "bawah"
+            }
+          ],
+          "breakdowns": []
+        },
+        {
+          "key": "compound",
+          "pinyin": "huìyì",
+          "glyph": "明",
+          "exampleKeys": [
+            "bright",
+            "rest"
+          ],
+          "title": "Ideogram gabungan",
+          "description": "Komponen makna digabungkan.",
+          "glyphMeaning": "terang",
+          "examples": [
+            {
+              "char": "明",
+              "pinyin": "míng",
+              "meaning": "terang"
+            },
+            {
+              "char": "休",
+              "pinyin": "xiū",
+              "meaning": "istirahat"
+            }
+          ],
+          "breakdowns": [
+            {
+              "parts": [
+                {
+                  "char": "日",
+                  "pinyin": "rì",
+                  "meaning": "matahari"
+                },
+                {
+                  "char": "月",
+                  "pinyin": "yuè",
+                  "meaning": "bulan"
+                }
+              ],
+              "result": {
+                "char": "明",
+                "pinyin": "míng",
+                "meaning": "terang"
+              }
+            },
+            {
+              "parts": [
+                {
+                  "char": "人",
+                  "pinyin": "rén",
+                  "meaning": "orang"
+                },
+                {
+                  "char": "木",
+                  "pinyin": "mù",
+                  "meaning": "pohon"
+                }
+              ],
+              "result": {
+                "char": "休",
+                "pinyin": "xiū",
+                "meaning": "istirahat"
+              }
+            }
+          ]
+        },
+        {
+          "key": "semanticPhonetic",
+          "pinyin": "xíngshēng",
+          "glyph": "河",
+          "exampleKeys": [
+            "riverJiang",
+            "riverHe",
+            "meal",
+            "aunt"
+          ],
+          "title": "Semantik-fonetik",
+          "description": "Satu bagian makna, satu bagian bunyi historis.",
+          "glyphMeaning": "sungai",
+          "examples": [
+            {
+              "char": "江",
+              "pinyin": "jiāng",
+              "meaning": "sungai"
+            },
+            {
+              "char": "河",
+              "pinyin": "hé",
+              "meaning": "sungai"
+            },
+            {
+              "char": "饭",
+              "pinyin": "fàn",
+              "meaning": "makanan"
+            },
+            {
+              "char": "姑",
+              "pinyin": "gū",
+              "meaning": "bibi"
+            }
+          ],
+          "breakdowns": []
+        },
+        {
+          "key": "mutual",
+          "pinyin": "zhuǎnzhù",
+          "glyph": "老",
+          "exampleKeys": [
+            "old",
+            "test"
+          ],
+          "title": "Penjelasan timbal balik",
+          "description": "Kategori historis karakter terkait.",
+          "glyphMeaning": "tua",
+          "examples": [
+            {
+              "char": "老",
+              "pinyin": "lǎo",
+              "meaning": "tua"
+            },
+            {
+              "char": "考",
+              "pinyin": "kǎo",
+              "meaning": "ujian"
+            }
+          ],
+          "breakdowns": []
+        },
+        {
+          "key": "loan",
+          "pinyin": "jiǎjiè",
+          "glyph": "来",
+          "exampleKeys": [
+            "come",
+            "me"
+          ],
+          "title": "Pinjaman fonetik",
+          "description": "Karakter dipakai karena bunyi mirip.",
+          "glyphMeaning": "datang",
+          "examples": [
+            {
+              "char": "来",
+              "pinyin": "lái",
+              "meaning": "datang"
+            },
+            {
+              "char": "我",
+              "pinyin": "wǒ",
+              "meaning": "saya"
+            }
+          ],
+          "breakdowns": []
+        }
+      ]
+    },
+    "radicals": {
+      "eyebrow": "Radikal",
+      "title": "Radikal membantu mencari dan mengingat",
+      "body": "Empat puluh radikal dasar dari buku disusun sebagai kartu ringkas.",
+      "tip": "",
+      "items": [
+        {
+          "no": 1,
+          "radical": "人/亻",
+          "pinyin": "rén",
+          "examples": "今 · 他",
+          "meaning": "orang",
+          "hint": ""
+        },
+        {
+          "no": 2,
+          "radical": "刀/刂",
+          "pinyin": "dāo",
+          "examples": "分 · 到",
+          "meaning": "pisau",
+          "hint": ""
+        },
+        {
+          "no": 3,
+          "radical": "力",
+          "pinyin": "lì",
+          "examples": "加 · 助",
+          "meaning": "kekuatan",
+          "hint": ""
+        },
+        {
+          "no": 4,
+          "radical": "又",
+          "pinyin": "yòu",
+          "examples": "友 · 取",
+          "meaning": "tangan/lagi",
+          "hint": ""
+        },
+        {
+          "no": 5,
+          "radical": "口",
+          "pinyin": "kǒu",
+          "examples": "叫 · 可",
+          "meaning": "mulut",
+          "hint": ""
+        },
+        {
+          "no": 6,
+          "radical": "囗",
+          "pinyin": "wéi",
+          "examples": "回 · 因",
+          "meaning": "kurungan",
+          "hint": ""
+        },
+        {
+          "no": 7,
+          "radical": "土",
+          "pinyin": "tǔ",
+          "examples": "在 · 坐",
+          "meaning": "tanah",
+          "hint": ""
+        },
+        {
+          "no": 8,
+          "radical": "夕",
+          "pinyin": "xī",
+          "examples": "外 · 多",
+          "meaning": "senja",
+          "hint": ""
+        },
+        {
+          "no": 9,
+          "radical": "大",
+          "pinyin": "dà",
+          "examples": "天 · 太",
+          "meaning": "besar",
+          "hint": ""
+        },
+        {
+          "no": 10,
+          "radical": "女",
+          "pinyin": "nǚ",
+          "examples": "婆 · 好",
+          "meaning": "perempuan",
+          "hint": ""
+        },
+        {
+          "no": 11,
+          "radical": "子",
+          "pinyin": "zǐ",
+          "examples": "字 · 孩",
+          "meaning": "anak",
+          "hint": ""
+        },
+        {
+          "no": 12,
+          "radical": "寸",
+          "pinyin": "cùn",
+          "examples": "寺 · 封",
+          "meaning": "ukuran",
+          "hint": ""
+        },
+        {
+          "no": 13,
+          "radical": "小",
+          "pinyin": "xiǎo",
+          "examples": "少 · 尖",
+          "meaning": "kecil",
+          "hint": ""
+        },
+        {
+          "no": 14,
+          "radical": "工",
+          "pinyin": "gōng",
+          "examples": "左 · 差",
+          "meaning": "kerja",
+          "hint": ""
+        },
+        {
+          "no": 15,
+          "radical": "幺",
+          "pinyin": "yāo",
+          "examples": "幻 · 幼",
+          "meaning": "mungil",
+          "hint": ""
+        },
+        {
+          "no": 16,
+          "radical": "弓",
+          "pinyin": "gōng",
+          "examples": "引 · 弟",
+          "meaning": "busur",
+          "hint": ""
+        },
+        {
+          "no": 17,
+          "radical": "心/忄",
+          "pinyin": "xīn",
+          "examples": "想 · 忙",
+          "meaning": "hati",
+          "hint": ""
+        },
+        {
+          "no": 18,
+          "radical": "戈",
+          "pinyin": "gē",
+          "examples": "我 · 或",
+          "meaning": "senjata",
+          "hint": ""
+        },
+        {
+          "no": 19,
+          "radical": "手/扌",
+          "pinyin": "shǒu",
+          "examples": "拿 · 打",
+          "meaning": "tangan",
+          "hint": ""
+        },
+        {
+          "no": 20,
+          "radical": "日",
+          "pinyin": "rì",
+          "examples": "早 · 明",
+          "meaning": "matahari",
+          "hint": ""
+        },
+        {
+          "no": 21,
+          "radical": "月",
+          "pinyin": "yuè",
+          "examples": "期 · 朗",
+          "meaning": "bulan/tubuh",
+          "hint": ""
+        },
+        {
+          "no": 22,
+          "radical": "木",
+          "pinyin": "mù",
+          "examples": "李 · 杯",
+          "meaning": "kayu",
+          "hint": ""
+        },
+        {
+          "no": 23,
+          "radical": "水/氵",
+          "pinyin": "shuǐ",
+          "examples": "河 · 洗",
+          "meaning": "air",
+          "hint": ""
+        },
+        {
+          "no": 24,
+          "radical": "火/灬",
+          "pinyin": "huǒ",
+          "examples": "烧 · 热",
+          "meaning": "api",
+          "hint": ""
+        },
+        {
+          "no": 25,
+          "radical": "田",
+          "pinyin": "tián",
+          "examples": "男 · 留",
+          "meaning": "ladang",
+          "hint": ""
+        },
+        {
+          "no": 26,
+          "radical": "目",
+          "pinyin": "mù",
+          "examples": "看 · 睡",
+          "meaning": "mata",
+          "hint": ""
+        },
+        {
+          "no": 27,
+          "radical": "示/礻",
+          "pinyin": "shì",
+          "examples": "票 · 社",
+          "meaning": "menunjukkan",
+          "hint": ""
+        },
+        {
+          "no": 28,
+          "radical": "糸/纟",
+          "pinyin": "mì",
+          "examples": "素 · 红",
+          "meaning": "sutra",
+          "hint": ""
+        },
+        {
+          "no": 29,
+          "radical": "耳",
+          "pinyin": "ěr",
+          "examples": "聋 · 聊",
+          "meaning": "telinga",
+          "hint": ""
+        },
+        {
+          "no": 30,
+          "radical": "衣/衤",
+          "pinyin": "yī",
+          "examples": "袋 · 衫",
+          "meaning": "pakaian",
+          "hint": ""
+        },
+        {
+          "no": 31,
+          "radical": "言/讠",
+          "pinyin": "yán",
+          "examples": "誓 · 话",
+          "meaning": "ucapan",
+          "hint": ""
+        },
+        {
+          "no": 32,
+          "radical": "贝",
+          "pinyin": "bèi",
+          "examples": "贵 · 财",
+          "meaning": "nilai",
+          "hint": ""
+        },
+        {
+          "no": 33,
+          "radical": "走",
+          "pinyin": "zǒu",
+          "examples": "趣 · 起",
+          "meaning": "berjalan",
+          "hint": ""
+        },
+        {
+          "no": 34,
+          "radical": "足",
+          "pinyin": "zú",
+          "examples": "跳 · 跑",
+          "meaning": "kaki",
+          "hint": ""
+        },
+        {
+          "no": 35,
+          "radical": "金/钅",
+          "pinyin": "jīn",
+          "examples": "鉴 · 银",
+          "meaning": "logam",
+          "hint": ""
+        },
+        {
+          "no": 36,
+          "radical": "门",
+          "pinyin": "mén",
+          "examples": "间 · 闷",
+          "meaning": "pintu",
+          "hint": ""
+        },
+        {
+          "no": 37,
+          "radical": "隹",
+          "pinyin": "zhuī",
+          "examples": "难 · 集",
+          "meaning": "burung",
+          "hint": ""
+        },
+        {
+          "no": 38,
+          "radical": "雨",
+          "pinyin": "yǔ",
+          "examples": "雪 · 雷",
+          "meaning": "hujan",
+          "hint": ""
+        },
+        {
+          "no": 39,
+          "radical": "食/饣",
+          "pinyin": "shí",
+          "examples": "餐 · 饭",
+          "meaning": "makanan",
+          "hint": ""
+        },
+        {
+          "no": 40,
+          "radical": "马",
+          "pinyin": "mǎ",
+          "examples": "骑 · 驾",
+          "meaning": "kuda",
+          "hint": ""
+        }
+      ]
+    },
+    "structures": {
+      "eyebrow": "Struktur",
+      "title": "Baca tata letaknya dulu",
+      "body": "Tujuannya melihat karakter tersusun dari blok apa saja.",
+      "items": [
+        {
+          "label": "独体",
+          "sketch": "unitary",
+          "examples": "上 · 水 · 人 · 女 · 山",
+          "type": "Tunggal"
+        },
+        {
+          "label": "左右",
+          "sketch": "leftRight",
+          "examples": "忙 · 唱 · 便 · 汉 · 都",
+          "type": "Kiri-kanan"
+        },
+        {
+          "label": "上下",
+          "sketch": "topBottom",
+          "examples": "李 · 字 · 念 · 想 · 笔",
+          "type": "Atas-bawah"
+        },
+        {
+          "label": "半包围",
+          "sketch": "semiEnclosing",
+          "examples": "同 · 周 · 问 · 间 · 风",
+          "type": "Setengah mengurung"
+        },
+        {
+          "label": "全包围",
+          "sketch": "enclosing",
+          "examples": "回 · 因 · 国 · 图 · 圆",
+          "type": "Mengurung penuh"
+        },
+        {
+          "label": "左中右",
+          "sketch": "horizontalTrisection",
+          "examples": "班 · 街 · 辩 · 粥",
+          "type": "Kiri-tengah-kanan"
+        },
+        {
+          "label": "上中下",
+          "sketch": "verticalTrisection",
+          "examples": "鼻 · 幕 · 曼",
+          "type": "Atas-tengah-bawah"
+        },
+        {
+          "label": "左下包围",
+          "sketch": "leftBottomEnclosing",
+          "examples": "这 · 起 · 过 · 道 · 造",
+          "type": "Mengurung kiri-bawah"
+        },
+        {
+          "label": "左上包围",
+          "sketch": "leftTopEnclosing",
+          "examples": "床 · 麻 · 病 · 历 · 屋",
+          "type": "Mengurung kiri-atas"
+        }
+      ]
+    },
+    "strokes": {
+      "eyebrow": "Goresan dasar",
+      "title": "Goresan adalah gerakan terkecil",
+      "body": "Nama-nama ini membantu mengenali dan mencari karakter.",
+      "note": "",
+      "items": [
+        {
+          "mark": "丶",
+          "name": "点 diǎn",
+          "examples": "小 · 六",
+          "description": "titik"
+        },
+        {
+          "mark": "一",
+          "name": "横 héng",
+          "examples": "一 · 六",
+          "description": "horizontal"
+        },
+        {
+          "mark": "丨",
+          "name": "竖 shù",
+          "examples": "十 · 中",
+          "description": "vertikal"
+        },
+        {
+          "mark": "丿",
+          "name": "撇 piě",
+          "examples": "人 · 大",
+          "description": "turun ke kiri"
+        },
+        {
+          "mark": "㇏",
+          "name": "捺 nà",
+          "examples": "八 · 人",
+          "description": "turun ke kanan"
+        },
+        {
+          "mark": "㇀",
+          "name": "提 tí",
+          "examples": "我 · 江",
+          "description": "naik ke kanan"
+        },
+        {
+          "mark": "乛",
+          "name": "横钩 hénggōu",
+          "examples": "你 · 字",
+          "description": "kait horizontal"
+        },
+        {
+          "mark": "亅",
+          "name": "竖钩 shùgōu",
+          "examples": "小 · 你",
+          "description": "kait vertikal"
+        },
+        {
+          "mark": "㇂",
+          "name": "斜钩 xiégōu",
+          "examples": "我 · 戈",
+          "description": "kait miring"
+        },
+        {
+          "mark": "𠃍",
+          "name": "横折 héngzhé",
+          "examples": "五 · 口",
+          "description": "belok horizontal"
+        },
+        {
+          "mark": "㇄",
+          "name": "竖折 shùzhé",
+          "examples": "七 · 亡",
+          "description": "belok vertikal"
+        }
+      ]
+    },
+    "strokeOrder": {
+      "eyebrow": "Urutan goresan",
+      "title": "Urutan menstabilkan bentuk",
+      "body": "Membantu menghitung goresan, kamus, dan keseimbangan bentuk.",
+      "note": "",
+      "rules": [
+        {
+          "title": "Kiri ke kanan",
+          "example": "Examples: 川, 人",
+          "steps": [
+            "left",
+            "middle",
+            "right"
+          ]
+        },
+        {
+          "title": "Atas ke bawah",
+          "example": "Example: 三",
+          "steps": [
+            "一",
+            "二",
+            "三"
+          ]
+        },
+        {
+          "title": "Horizontal sebelum vertikal",
+          "example": "Example: 十",
+          "steps": [
+            "一",
+            "十"
+          ]
+        },
+        {
+          "title": "Luar sebelum dalam",
+          "example": "Example: 月",
+          "steps": [
+            "outside",
+            "inside"
+          ]
+        },
+        {
+          "title": "Tengah sebelum dua sisi",
+          "example": "Example: 小",
+          "steps": [
+            "亅",
+            "丿",
+            "丶"
+          ]
+        },
+        {
+          "title": "Dalam sebelum menutup",
+          "example": "Examples: 日, 回",
+          "steps": [
+            "frame",
+            "inside",
+            "close"
+          ]
+        }
+      ]
+    },
+    "typing": {
+      "title": "Tujuan: mengenali, membaca, mengetik",
+      "p1": "Tulisan tangan penting, tetapi kursus ini fokus pada <strong>membaca, mendengar, berbicara, dan mengetik pinyin</strong>.",
+      "p2": "Bangun model visual, lalu gunakan pinyin untuk bunyi dan input."
+    }
+  }
+}

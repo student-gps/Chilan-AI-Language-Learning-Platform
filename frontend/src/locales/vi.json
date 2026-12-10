@@ -1,0 +1,1534 @@
+{
+  "nav_auth": "Đăng nhập/Đăng ký",
+  "auth_login": "Đăng nhập",
+  "auth_register": "Đăng ký",
+  "auth_email": "Email",
+  "auth_password": "Mật khẩu",
+  "auth_confirm_password": "Xác nhận mật khẩu",
+  "auth_submit_reg": "Đăng ký",
+  "auth_submit_login": "Đăng nhập",
+  "auth_submit_continue": "Tiếp tục",
+  "auth_submit_verify": "Xác minh",
+  "auth_welcome": "Chào mừng trở lại",
+  "auth_create": "Tạo tài khoản",
+  "auth_back_home": "Về trang chủ",
+  "auth_login_subtitle": "Đăng nhập bằng email của bạn",
+  "auth_register_subtitle": "Bắt đầu hành trình học ngôn ngữ với AI",
+  "auth_register_tip": "Thiết lập mật khẩu an toàn",
+  "auth_verify_title": "Xác minh email",
+  "auth_verify_subtitle": "Mã đã được gửi đến {{email}}",
+  "auth_success_title": "Xác minh thành công!",
+  "auth_success_subtitle": "Tài khoản đã kích hoạt. Đang chuyển hướng...",
+  "auth_change_email": "Đổi email",
+  "auth_or_use": "Hoặc dùng",
+  "auth_login_success_title": "Đăng nhập thành công!",
+  "auth_login_success_subtitle": "Đang quay về trang chủ...",
+  "auth_pw_req_length": "8-32 ký tự",
+  "auth_pw_req_letter": "Có chữ cái",
+  "auth_pw_req_number": "Có số",
+  "auth_pw_req_special": "Có ký tự đặc biệt",
+  "auth_pw_req_no_space": "Không có khoảng trắng",
+  "auth_pw_match": "Mật khẩu khớp",
+  "hero_badge": "✨ Gia sư ngôn ngữ AI dùng LLM",
+  "hero_title_1": "Suy nghĩ và nói như người bản xứ",
+  "hero_title_2": "Học ngôn ngữ với AI",
+  "hero_desc": "Tạm biệt học vẹt. Chilan dùng LLM và FSRS để giúp bạn học hiệu quả hơn.",
+  "hero_btn_classroom": "Vào lớp học",
+  "hero_btn_more": "Xem tính năng",
+  "feat_1_title": "Đánh giá ngữ nghĩa",
+  "feat_1_desc": "AI hiểu ý nghĩa câu trả lời của bạn.",
+  "feat_2_title": "Lịch ôn FSRS",
+  "feat_2_desc": "Tối ưu thời điểm ôn tập bằng lặp lại ngắt quãng.",
+  "feat_3_title": "Báo cáo AI",
+  "feat_3_desc": "Phân tích tiến độ và điểm yếu.",
+  "feat_4_title": "Giáo trình kinh điển",
+  "feat_4_desc": "Hỗ trợ nhiều ngôn ngữ và lộ trình có cấu trúc.",
+  "feat_5_title": "Chi phí hợp lý",
+  "feat_5_desc": "Phí thấp để duy trì máy chủ.",
+  "feat_6_title": "Cộng đồng toàn cầu",
+  "feat_6_desc": "Luyện tập cùng người học khắp thế giới và AI.",
+  "nav_profile": "Hồ sơ",
+  "nav_overview": "Tổng quan",
+  "nav_settings": "Cài đặt",
+  "nav_account_title": "Tài khoản",
+  "nav_logout": "Đăng xuất",
+  "settings_title": "Cài đặt",
+  "overview_title": "Tổng quan học tập",
+  "classroom_title": "Lớp học",
+  "classroom_subtitle": "Chọn một khóa học và bắt đầu hôm nay.",
+  "classroom_remaining_today": "Cần ôn hôm nay",
+  "classroom_reviewed_today": "Đã ôn hôm nay",
+  "classroom_new_learned_today": "Mới học hôm nay",
+  "classroom_my_courses": "Khóa học của tôi",
+  "classroom_all_courses": "Tất cả khóa học",
+  "classroom_mastered": "Đã nắm",
+  "classroom_start": "Bắt đầu",
+  "classroom_add_course": "Add New Course",
+  "classroom_filter_learning": "Ngôn ngữ học",
+  "classroom_filter_native": "Tiếng mẹ đẻ",
+  "classroom_filter_all": "Tất cả",
+  "classroom_join_course": "Tham gia",
+  "classroom_in_learning": "Đang học",
+  "classroom_added": "Đã thêm",
+  "classroom_active_limit": "In progress {{count}}/{{max}}. You can study up to {{max}} courses at once.",
+  "classroom_no_courses": "Không có khóa học phù hợp",
+  "classroom_course_lessons": "{{count}} bài",
+  "classroom_course_items": "{{count}} từ vựng",
+  "btn_add": "Thêm",
+  "course_en_zh": "English (CN)",
+  "course_fr_zh": "French (CN)",
+  "course_jp_zh": "Japanese (CN)",
+  "practice_title_lesson": "Luyện tập tăng cường",
+  "practice_title_review": "Ôn tập thông minh",
+  "practice_compact_lesson": "Practice",
+  "practice_compact_review": "Review",
+  "practice_prompt_cn_to_en": "Dịch sang tiếng Anh",
+  "practice_prompt_en_to_cn": "Dịch sang tiếng Trung",
+  "practice_prompt_cn_listen_write": "Nghe và viết chữ Hán",
+  "practice_input_placeholder": "Nhập câu trả lời ở đây...",
+  "practice_submit": "Nộp câu trả lời",
+  "practice_evaluating": "Gia sư AI đang chấm...",
+  "practice_retry": "Thử lại",
+  "practice_skip": "Bỏ qua",
+  "practice_next": "Tiếp theo",
+  "practice_finish": "Hoàn thành",
+  "practice_feedback_excellent": "Xuất sắc!",
+  "practice_feedback_good": "Tốt, nhưng vẫn có thể cải thiện.",
+  "practice_feedback_retry": "Cần luyện thêm!",
+  "practice_eval_failed": "Không kết nối được dịch vụ chấm. Vui lòng thử lại.",
+  "practice_ai_feedback_title": "Phản hồi AI",
+  "practice_ai_analyzing": "Gia sư AI đang phân tích câu trả lời...",
+  "word_pinyin_btn": "Pinyin",
+  "word_translation_btn": "Dịch",
+  "practice_badge_cn_to_en": "Dịch · Trung→Anh",
+  "practice_badge_en_to_cn": "Dịch · Anh→Trung",
+  "practice_badge_speak": "Nói · tiếng Trung",
+  "practice_badge_dictation": "Chính tả",
+  "practice_audio_play": "Phát",
+  "practice_audio_replay": "Phát lại",
+  "practice_audio_played_times": "Đã phát {{count}} lần · có thể phát lại",
+  "practice_dictation_instruction": "Viết bằng chữ Hán câu bạn nghe được",
+  "practice_replay_hint": "Nhấn ↑ để phát lại",
+  "practice_forfeit": "Xem đáp án",
+  "practice_retry_show_answer": "Xem lại đáp án",
+  "practice_std_answer": "Đáp án mẫu",
+  "practice_ai_thinking": "Gia sư AI đang tạo phản hồi",
+  "practice_asr_recognized": "Văn bản nhận dạng",
+  "practice_retry_text": "Làm lại",
+  "practice_retry_speech": "Ghi âm lại",
+  "practice_skip_question": "Bỏ qua câu này",
+  "practice_next_question": "Câu tiếp theo",
+  "practice_finish_round": "Kết thúc lượt luyện",
+  "knowledge_title": "Chi tiết kiến thức",
+  "knowledge_current_sense": "Nghĩa hiện tại",
+  "knowledge_other_senses": "Nghĩa khác",
+  "knowledge_show": "Hiện",
+  "knowledge_hide": "Ẩn",
+  "study_error_load": "Không tải được dữ liệu khóa học. Hãy kiểm tra đồng bộ backend.",
+  "study_not_enrolled_title": "This course is not in your learning list",
+  "study_not_enrolled_desc": "You can still preview the course. Join it first when you want learning, practice, and progress tracking.",
+  "study_not_enrolled_action": "View Course",
+  "study_retry": "Thử lại",
+  "teaching_new_unit": "Bài mới",
+  "teaching_video_label": "Công cụ ngữ cảnh trực quan",
+  "teaching_diary_original": "Nguyên văn",
+  "teaching_reading": "Đọc bài",
+  "teaching_content": "Nội dung bài",
+  "teaching_dialogue": "Hội thoại",
+  "teaching_pinyin_on": "Bật pinyin",
+  "teaching_pinyin_off": "Tắt pinyin",
+  "teaching_translation_on": "Bật dịch",
+  "teaching_translation_off": "Tắt dịch",
+  "teaching_vocab_title": "Từ vựng bài này",
+  "teaching_example": "Ví dụ",
+  "teaching_generating_quiz": "Đang tạo bài kiểm tra...",
+  "teaching_start_quiz": "Hoàn thành học và làm bài kiểm tra",
+  "auth_forgot_password": "Quên mật khẩu?",
+  "auth_forgot_title": "Đặt lại mật khẩu",
+  "auth_forgot_subtitle": "Nhập email để nhận mã xác minh",
+  "auth_reset_title": "Đặt mật khẩu mới",
+  "auth_reset_subtitle": "Nhập mã và đặt mật khẩu mới",
+  "auth_submit_send_code": "Gửi mã",
+  "auth_submit_reset": "Đặt lại",
+  "auth_back_to_login": "Quay lại đăng nhập",
+  "course_back": "Quay lại chọn khóa",
+  "course_foundations": "Nền tảng",
+  "course_all_lessons": "Tất cả bài học",
+  "course_no_lessons": "Chưa có bài học",
+  "course_start_learning": "Bắt đầu học",
+  "course_progress_label": "Tiến độ khóa học",
+  "course_progress_completed_count": "Đã hoàn thành {{completed}} / {{total}} bài",
+  "course_progress_next_lesson": "Bài tiếp theo",
+  "course_progress_start_practice": "Đã xem bài giảng. Bắt đầu luyện tập",
+  "course_progress_resume_practice": "Tiếp tục câu {{number}}",
+  "course_progress_completed": "Đã hoàn thành khóa học",
+  "course_progress_all_done": "Đã hoàn thành tất cả bài học",
+  "course_untitled_lesson": "Bài học chưa đặt tên",
+  "course_lesson_completed": "Đã xong",
+  "course_lesson_current": "Bài hiện tại",
+  "course_lesson_not_started": "Chưa bắt đầu",
+  "course_adding_learning": "Adding...",
+  "course_remove_learning": "Pause",
+  "course_remove_failed": "Failed to pause the course. Please try again.",
+  "course_pause_confirm_eyebrow": "Pause confirmation",
+  "course_pause_confirm_title": "Pause this course?",
+  "course_pause_confirm_desc": "After pausing, {{course}} will be removed from My Courses. Your progress will be kept, and you can add it again from All Courses later.",
+  "course_pause_confirm_action": "Confirm pause",
+  "course_remove_confirm_eyebrow": "Course management",
+  "course_remove_confirm_title": "Pause or clear this course?",
+  "course_remove_confirm_desc": "Pause keeps your progress for {{course}}. Clear removes learning records, review logs, and lesson progress, so adding it again starts from the beginning.",
+  "course_clear_confirm_action": "Clear records",
+  "course_limit_reached": "You can study up to 2 courses at once. Please complete or pause one first.",
+  "course_enroll_failed": "Failed to add the course. Please try again.",
+  "course_preview_before_join": "You can preview the course structure and lessons first. Add it to your learning list when you want practice and progress tracking.",
+  "course_intro_card_title": "Giới thiệu khóa học",
+  "course_intro_card_sub": "Ý tưởng · cách học · lộ trình",
+  "course_hanzi_card_title": "Cơ bản Hán tự",
+  "course_hanzi_card_sub": "Nét · bộ thủ · cấu trúc",
+  "course_pinyin_card_title": "Cơ bản Pinyin",
+  "course_pinyin_card_sub": "Thanh mẫu · vận mẫu · thanh điệu",
+  "course_typing_card_title": "Gõ máy",
+  "course_typing_card_sub": "IME · gõ pinyin · luyện tập",
+  "course_japanese_intro_card_title": "Hướng dẫn khóa học tiếng Nhật",
+  "course_japanese_intro_card_sub": "Hệ chữ viết · phương pháp · lộ trình",
+  "course_japanese_kana_card_title": "Nền tảng Kana",
+  "course_japanese_kana_card_sub": "Hiragana · katakana · âm ghép",
+  "course_japanese_pronunciation_card_title": "Phát âm",
+  "course_japanese_pronunciation_card_sub": "Nguyên âm · morae · âm đặc biệt",
+  "course_japanese_kanji_card_title": "Kanji tiếng Nhật",
+  "course_japanese_kanji_card_sub": "Cách đọc · thành phần · ngữ cảnh",
+  "course_japanese_typing_card_title": "Gõ tiếng Nhật",
+  "course_japanese_typing_card_sub": "IME · romaji · kana-to-kanji",
+  "teaching_back_to_course": "Quay lại khóa học",
+  "ci_back": "Quay lại",
+  "ci_badge": "Chilan · Tiếng Trung",
+  "ci_h1_line1": "Học tiếng Trung",
+  "ci_h1_line2": "như cách nó thật sự được dùng",
+  "ci_subtitle": "Khóa học dùng AI để xây dựng kỹ năng giao tiếp thật: nghe, nói và gõ từ nền tảng.",
+  "ci_diff_heading": "Điểm khác biệt",
+  "ci_feat0_title": "Phản hồi bằng AI",
+  "ci_feat0_desc": "So khớp ngay, sau đó AI đánh giá ý nghĩa và phản hồi cho các câu trả lời khác.",
+  "ci_feat1_title": "Ưu tiên nghe",
+  "ci_feat1_desc": "Mỗi từ và câu đều có âm thanh.",
+  "ci_feat2_title": "Luyện nói",
+  "ci_feat2_desc": "Nói câu trả lời, AI kiểm tra ý nghĩa.",
+  "ci_feat3_title": "Tập trung gõ phím",
+  "ci_feat3_desc": "Gõ tiếng Trung bằng IME pinyin tiêu chuẩn.",
+  "ci_feat4_title": "Lặp lại ngắt quãng",
+  "ci_feat4_desc": "FSRS lên lịch ôn tập cho từng câu.",
+  "ci_feat5_title": "Tiến bộ rõ ràng",
+  "ci_feat5_desc": "Lớp học theo dõi đã ôn, còn lại và đã nắm.",
+  "ci_no_hw_title": "Chúng tôi không dạy viết tay",
+  "ci_no_hw_body": "Viết tay rất quan trọng nhưng là kỹ năng riêng. Khóa này tập trung vào <strong>đọc, nghe, nói và gõ bằng IME pinyin</strong>.",
+  "ci_how_heading": "Mỗi bài học diễn ra thế nào",
+  "ci_step0_title": "Giai đoạn học",
+  "ci_step0_desc": "Từ mới kèm pinyin, bản dịch, âm thanh và video tùy chọn.",
+  "ci_step1_title": "Giai đoạn luyện tập",
+  "ci_step1_desc": "Dịch, nói to hoặc viết theo âm thanh.",
+  "ci_step2_title": "Đánh giá AI",
+  "ci_step2_desc": "So khớp ngay, sau đó AI đánh giá ý nghĩa và phản hồi cho các câu trả lời khác.",
+  "ci_step3_title": "Lịch FSRS",
+  "ci_step3_desc": "FSRS tính thời điểm ôn lại: vài giờ, vài ngày hoặc vài tuần.",
+  "ci_cta_text": "Sẵn sàng chưa? Hãy bắt đầu với các mô-đun nền tảng.",
+  "ci_cta_hanzi": "Chữ Hán →",
+  "ci_cta_pinyin": "Pinyin",
+  "hi_back": "Back",
+  "hi_badge": "Foundation · 基础",
+  "hi_h1": "Chinese Characters",
+  "hi_subtitle": "Before diving into vocabulary, it helps to understand what Chinese characters are and how they're built. This is a conceptual overview — no memorisation required.",
+  "hi_reading_only": "Reading only — no practice questions here",
+  "hi_what_h2": "What is a Chinese character?",
+  "hi_what_p1": "Each Chinese character is a <strong>logogram</strong> — a written symbol that represents a morpheme (a unit of meaning and sound), not just a sound. The character 山 means <em>mountain</em> and is pronounced <em>shān</em>. Both the meaning and the sound are tied to that single symbol.",
+  "hi_what_p2": "Modern Mandarin uses roughly <strong>3,000–4,000 characters</strong> for everyday literacy. HSK 6 (advanced) covers around 5,000. The good news: most characters are made of smaller recurring pieces, so patterns emerge quickly.",
+  "hi_what_p3": "Unlike alphabetic scripts, Chinese has no uppercase or lowercase, no spaces between words, and characters don't tell you their pronunciation directly — that's what <strong>pinyin</strong> is for.",
+  "hi_strokes_h2": "Basic strokes",
+  "hi_strokes_intro": "Every character is built from a small set of fundamental brush strokes. There are about 6–8 basic types; everything else is a variant or combination.",
+  "hi_strokes_note": "We don't teach stroke order in this course, but knowing these names helps when you look characters up in a dictionary.",
+  "hi_stroke0_desc": "Horizontal — left to right",
+  "hi_stroke1_desc": "Vertical — top to bottom",
+  "hi_stroke2_desc": "Left-falling sweep",
+  "hi_stroke3_desc": "Right-falling press",
+  "hi_stroke4_desc": "Dot",
+  "hi_stroke5_desc": "Turn / bend (includes hooks)",
+  "hi_radicals_h2": "Radicals (部首 bùshǒu)",
+  "hi_radicals_intro": "Radicals are recurring components that often hint at a character's <strong>category of meaning</strong>. Dictionaries are traditionally organized by radical. Recognizing them makes new characters easier to guess and remember.",
+  "hi_rad0_meaning": "water",
+  "hi_rad0_hint": "three dots on the left",
+  "hi_rad0_ex": "河 river · 海 sea · 洗 wash",
+  "hi_rad1_meaning": "wood / tree",
+  "hi_rad1_hint": "standalone or as 木 on left",
+  "hi_rad1_ex": "树 tree · 林 forest · 桌 table",
+  "hi_rad2_meaning": "mouth",
+  "hi_rad2_hint": "small box shape",
+  "hi_rad2_ex": "吃 eat · 喝 drink · 说 speak",
+  "hi_rad3_meaning": "person",
+  "hi_rad3_hint": "standing figure or side radical",
+  "hi_rad3_ex": "他 he · 你 you · 做 do",
+  "hi_rad4_meaning": "heart / mind",
+  "hi_rad4_hint": "standalone or three dots on left",
+  "hi_rad4_ex": "想 think · 忘 forget · 情 emotion",
+  "hi_rad5_meaning": "speech / words",
+  "hi_rad5_hint": "simplified to two dots + stroke on left",
+  "hi_rad5_ex": "说 speak · 话 words · 读 read",
+  "hi_radicals_tip": "<strong>Tip:</strong> Radicals don't always predict pronunciation, and one character can have multiple components. Think of them as rough semantic hints, not strict rules.",
+  "hi_struct_h2": "How characters are structured",
+  "hi_struct_intro": "Characters combine components in predictable spatial arrangements. Once you see the pattern, you start to \"read\" the shape of new characters at a glance.",
+  "hi_struct0_type": "Left–right  左右",
+  "hi_struct0_desc": "Two or more components placed side by side. The most common structure in Chinese.",
+  "hi_struct0_ex0_m": "good",
+  "hi_struct0_ex0_b": "女 (woman) + 子 (child)",
+  "hi_struct0_ex1_m": "bright",
+  "hi_struct0_ex1_b": "日 (sun) + 月 (moon)",
+  "hi_struct0_ex2_m": "please / invite",
+  "hi_struct0_ex2_b": "讠(speech) + 青 (blue/clear)",
+  "hi_struct1_type": "Top–bottom  上下",
+  "hi_struct1_desc": "One component stacked on top of another.",
+  "hi_struct1_ex0_m": "character / word",
+  "hi_struct1_ex0_b": "宀 (roof) + 子 (child)",
+  "hi_struct1_ex1_m": "to think",
+  "hi_struct1_ex1_b": "田 (field) + 心 (heart)",
+  "hi_struct1_ex2_m": "male",
+  "hi_struct1_ex2_b": "田 (field) + 力 (strength)",
+  "hi_struct2_type": "Enclosure  包围",
+  "hi_struct2_desc": "One component wraps around another — fully or on three sides.",
+  "hi_struct2_ex0_m": "country",
+  "hi_struct2_ex0_b": "囗 (border) + 玉 (jade)",
+  "hi_struct2_ex1_m": "to ask",
+  "hi_struct2_ex1_b": "门 (door) + 口 (mouth)",
+  "hi_struct2_ex2_m": "garden",
+  "hi_struct2_ex2_b": "囗 (border) + 元",
+  "hi_struct3_type": "Single unit  独体",
+  "hi_struct3_desc": "A single, indivisible character — often a pictograph from ancient Chinese.",
+  "hi_struct3_ex0_m": "mountain",
+  "hi_struct3_ex0_b": "Three peaks — mountain shape",
+  "hi_struct3_ex1_m": "sun / day",
+  "hi_struct3_ex1_b": "Circle with a line — the sun",
+  "hi_struct3_ex2_m": "wood / tree",
+  "hi_struct3_ex2_b": "Tree with roots and branches",
+  "hi_typing_h2": "Typing Chinese characters",
+  "hi_typing_p1": "In this course, you type Chinese using a <strong>pinyin IME</strong> (Input Method Editor) — the same method virtually all native speakers use on phones and computers. You type the romanised pronunciation, and the IME offers matching characters to pick from.",
+  "hi_typing_p2": "For example, typing <code>hao</code> and selecting the right character gives you 好. You don't need to know how to draw the character to produce it digitally.",
+  "hi_typing_p3": "This is why <strong>pinyin mastery comes first</strong>: accurate typing depends on knowing how each character is pronounced.",
+  "hi_cta_text": "Now that you have a mental model of Chinese characters, you're ready for the sound system.",
+  "hi_cta_btn": "Continue to Pinyin",
+  "civ_welcome_h1": "Học tiếng Trung",
+  "civ_welcome_accent": "như cách nó thật sự được dùng",
+  "civ_welcome_sub": "AI hỗ trợ · ưu tiên giao tiếp · dành cho thời đại số",
+  "civ_sounds_label": "Nền tảng — bước 1",
+  "civ_sounds_h2_pre": "Bắt đầu với ",
+  "civ_sounds_h2_accent": "âm thanh",
+  "civ_sounds_sub": "Trước từ vựng và ngữ pháp: 4 thanh điệu thay đổi mọi thứ.",
+  "civ_sounds_tone0_label": "Thanh 1",
+  "civ_sounds_tone0_name": "cao ngang",
+  "civ_sounds_tone1_label": "Thanh 2",
+  "civ_sounds_tone1_name": "đi lên",
+  "civ_sounds_tone2_label": "Thanh 3",
+  "civ_sounds_tone2_name": "xuống rồi lên",
+  "civ_sounds_tone3_label": "Thanh 4",
+  "civ_sounds_tone3_name": "đi xuống",
+  "civ_sounds_example": "妈 · 麻 · 马 · 骂 — cùng âm tiết, bốn nghĩa",
+  "civ_skills_label": "Bạn sẽ luyện gì",
+  "civ_skills_h2_pre": "Ba kỹ năng, ",
+  "civ_skills_h2_accent": "một khóa học",
+  "civ_skills_sk0_label": "Nghe",
+  "civ_skills_sk0_sub": "Âm thanh cho từng từ và câu. Chính tả luyện tai nghe.",
+  "civ_skills_sk1_label": "Nói",
+  "civ_skills_sk1_sub": "Ghi âm giọng nói. AI kiểm tra ý nghĩa, không chỉ phát âm.",
+  "civ_skills_sk2_label": "Gõ",
+  "civ_skills_sk2_sub": "IME pinyin, cách người bản xứ gõ hằng ngày.",
+  "civ_skills_no_hw": "Viết tay là kỹ năng riêng. Khóa này tập trung vào đọc, nghe, nói và gõ.",
+  "civ_ai_label": "Cách chấm câu trả lời",
+  "civ_ai_h2_pre": "AI đánh giá ",
+  "civ_ai_h2_accent": "mọi câu trả lời",
+  "civ_ai_sub": "So khớp ngay, sau đó AI đánh giá ý nghĩa và phản hồi cho các câu trả lời khác.",
+  "civ_ai_example_label": "ví dụ",
+  "civ_ai_example_ans1": "Bạn thường làm gì?",
+  "civ_ai_example_ans2": "Bình thường bạn làm gì?",
+  "civ_ai_example_note": "Cả hai đều đúng: cùng nghĩa, khác cách nói.",
+  "civ_ai_tier0_label": "Khớp",
+  "civ_ai_tier0_desc": "mẫu / regex",
+  "civ_ai_tier1_label": "AI",
+  "civ_ai_tier1_desc": "LLM + giải thích",
+  "civ_fsrs_label": "Khoa học ghi nhớ",
+  "civ_fsrs_h2_pre": "Không bỏ sót ",
+  "civ_fsrs_h2_accent": "nội dung nào",
+  "civ_fsrs_sub": "FSRS tính thời điểm ôn từng từ.",
+  "civ_fsrs_chart_label": "ví dụ lịch ôn một từ",
+  "civ_fsrs_leg0": "ôn sớm thường xuyên",
+  "civ_fsrs_leg1": "khoảng cách tăng",
+  "civ_fsrs_leg2": "ghi nhớ lâu dài",
+  "civ_start_label": "Lộ trình",
+  "civ_start_h2_pre": "Sẵn sàng ",
+  "civ_start_h2_accent": "bắt đầu?",
+  "civ_start_sub": "Bắt đầu từ nền tảng. Mọi thứ xây trên đó.",
+  "civ_start_step0_label": "Pinyin",
+  "civ_start_step0_sub": "âm và thanh",
+  "civ_start_step1_label": "Chữ Hán",
+  "civ_start_step1_sub": "cấu trúc và bộ thủ",
+  "civ_start_step2_label": "Từ vựng",
+  "civ_start_step2_sub": "từ trong ngữ cảnh",
+  "civ_start_step3_label": "Câu",
+  "civ_start_step3_sub": "mẫu ngữ pháp",
+  "civ_start_note": "Bắt đầu bằng các mô-đun nền tảng trong lớp học.",
+  "civ_narration_welcome": "Chào mừng bạn đến với Chilan, nền tảng học tiếng Trung được hỗ trợ bởi AI. Khóa học này xây dựng năng lực giao tiếp thật: nghe, nói và gõ. Chúng ta bắt đầu từ những nguyên lý cơ bản nhất, trước hết là hệ thống âm thanh.",
+  "civ_narration_sounds": "Mỗi âm tiết tiếng Trung đều có thanh điệu, và khi đổi thanh điệu, nghĩa có thể thay đổi hoàn toàn. Bốn thanh là thanh cao ngang, thanh đi lên, thanh xuống rồi lên, và thanh đi xuống. Nắm vững thanh điệu là nền tảng quan trọng nhất khi học tiếng Trung.",
+  "civ_narration_skills": "Khóa học này rèn ba kỹ năng chính: nghe, nói và gõ bằng bộ gõ pinyin. Chúng ta tập trung vào cách tiếng Trung thật sự được dùng trong đời sống số hằng ngày, không phải chữ viết tay. Không lâu nữa, bạn sẽ có thể đọc, nghe, nói và gõ tiếng Trung.",
+  "civ_narration_ai": "Câu trả lời được so khớp trước. Những câu không khớp được mô hình ngôn ngữ lớn đánh giá ý nghĩa và giải thích. Cách diễn đạt khác nhưng cùng ý nghĩa vẫn có thể được chấp nhận.",
+  "civ_narration_fsrs": "Lịch ôn tập của bạn được điều khiển bởi FSRS, bộ lập lịch lặp lại ngắt quãng miễn phí. Những nội dung bạn đã nắm chắc sẽ xuất hiện ít hơn. Những phần khó sẽ quay lại sớm hơn. Nhờ vậy, thời gian học của bạn được dùng đúng vào nơi cần nhất.",
+  "civ_narration_start": "Bạn đã sẵn sàng bắt đầu. Hãy bắt đầu với các mô-đun nền tảng: pinyin cho hệ thống âm thanh, rồi chữ Hán cho cấu trúc. Mỗi bài học trong khóa đều được xây dựng trên những nền tảng này.",
+  "common_back": "Back",
+  "common_cancel": "Cancel",
+  "common_save": "Save",
+  "common_edit": "Edit",
+  "typing_intro_title": "Hướng dẫn gõ",
+  "typing_intro_subtitle": "Bộ gõ · gõ pinyin · luyện tập",
+  "typing_intro_coming_soon": "Coming soon",
+  "typing_intro_body": "This section will cover Chinese input method setup, pinyin typing, and typing drills.",
+  "overview_subtitle": "Kế hoạch học hôm nay theo FSRS",
+  "overview_due_review": "Due Review",
+  "overview_tasks_unit": "Tasks",
+  "overview_stability": "Stability",
+  "overview_stability_unit": "Stability",
+  "overview_learning_stage": "Learning Stage",
+  "overview_level_unit": "Level",
+  "overview_today_list": "Today's List",
+  "overview_all_done": "All tasks are done for today!",
+  "finish_all_title": "All Clear!",
+  "finish_lesson_title": "Làm tốt lắm!",
+  "finish_all_desc": "You cleared every due review and completed all course content. Take a well-earned moment.",
+  "finish_lesson_desc": "You finished the current learning task. Ready to keep the momentum going?",
+  "finish_back_classroom": "Back to Classroom",
+  "finish_continue_next": "Continue",
+  "speech_panel_label": "Speech Practice",
+  "speech_panel_title": "Ghi âm, kiểm tra rồi gửi",
+  "speech_panel_attempts": "{{count}} recording(s)",
+  "speech_panel_max_seconds": "Up to {{count}} seconds",
+  "speech_status_recording": "Recording",
+  "speech_status_transcribing": "Transcribing",
+  "speech_status_idle": "Ready",
+  "speech_submit_answer": "Submit answer",
+  "speech_preview_recording": "Listening. Start speaking when ready.",
+  "speech_preview_transcribing": "Recording ended. Generating the transcript.",
+  "speech_preview_idle": "No transcript yet. Start recording below.",
+  "speech_hint_transcribing": "Audio received. Converting it to text.",
+  "speech_start_recording": "Start recording",
+  "speech_stop_recording": "Stop recording",
+  "practice_answer_language_warning": "Please answer in {{language}}",
+  "speech_error_no_valid_input": "Không phát hiện giọng nói hợp lệ. Hãy ghi âm lại.",
+  "speech_error_low_confidence": "Speech recognition confidence is low ({{confidence}}). Recording again is recommended.",
+  "speech_error_transcribe_failed": "Không chuyển giọng nói thành văn bản được. Thử lại nhé.",
+  "speech_error_unsupported_browser": "This browser does not support recording. Please try a modern browser.",
+  "speech_error_no_audio": "No usable audio was recorded. Please record again.",
+  "speech_error_max_duration": "Maximum recording time reached. Recording stopped and transcription has started.",
+  "speech_error_mic_unavailable": "Microphone permission is unavailable, or this device cannot record audio.",
+  "speech_error_unstable_result": "Kết quả nhận dạng chưa đủ ổn định. Hãy ghi âm lại.",
+  "practice_prompt_pattern_replace": "Thay mẫu câu",
+  "practice_prompt_understand_english": "Hiểu tiếng Anh",
+  "practice_prompt_en_listen_write": "Chính tả tiếng Anh",
+  "practice_prompt_speak_english": "Nói tiếng Anh",
+  "practice_badge_pattern_drill": "Luyện mẫu câu",
+  "practice_badge_english_dictation": "Chính tả tiếng Anh",
+  "practice_badge_speak_english": "Nói tiếng Anh",
+  "practice_pattern_label": "Pattern",
+  "practice_play_prompt_audio": "Play prompt audio",
+  "teaching_full_lesson_audio": "Âm thanh toàn bài",
+  "teaching_play_lesson_audio": "Play lesson audio",
+  "teaching_pause_lesson_audio": "Pause lesson audio",
+  "teaching_adjust_volume": "Adjust volume",
+  "teaching_set_playback_speed": "Set playback speed",
+  "teaching_lesson_audio": "Âm thanh bài đọc",
+  "teaching_set_floating_speed": "Set floating audio speed",
+  "teaching_speed_value": "Tốc độ {{rate}}x",
+  "teaching_collapse_audio_bar": "Collapse audio bar",
+  "teaching_expand_audio_bar": "Expand audio bar",
+  "teaching_play_line_audio": "Phát âm thanh",
+  "settings_loading": "Loading...",
+  "settings_loading_profile": "Reading profile...",
+  "settings_no_email": "No email",
+  "settings_change_avatar": "Change Avatar",
+  "settings_nickname_hint": "2-24 characters. Letters, numbers, spaces, and `_ - .` are supported. Nicknames must be unique.",
+  "settings_password_title": "Change Password",
+  "settings_password_desc": "Verify with your current password, then set a new login password.",
+  "settings_current_password": "Current Password",
+  "settings_new_password": "New Password",
+  "settings_confirm_new_password": "Confirm New Password",
+  "settings_pw_req_length": "8 to 32 characters",
+  "settings_pw_req_letter": "At least one letter",
+  "settings_pw_req_number": "At least one number",
+  "settings_pw_req_special": "At least one special character",
+  "settings_pw_req_no_space": "No spaces",
+  "settings_pw_req_match": "Passwords match",
+  "settings_pw_req_different": "New password differs from current",
+  "settings_save_new_password": "Save New Password",
+  "settings_provider_password_desc": "This account signs in with {{provider}}. Passwords are managed by {{provider}}.",
+  "settings_provider_password": "Email password",
+  "settings_unknown_time": "Unknown time",
+  "settings_status_success": "Success",
+  "settings_device_label": "Device",
+  "settings_unknown_device": "Unknown device",
+  "settings_unknown_ip": "Unknown IP",
+  "settings_security_log_title": "Account Security Log",
+  "settings_view": "View",
+  "settings_refresh_logs": "Refresh",
+  "settings_no_login_logs": "No login records yet",
+  "settings_delete_account_title": "Delete Account",
+  "settings_delete": "Delete",
+  "settings_delete_confirm_desc_prefix": "Type",
+  "settings_delete_confirm_desc_suffix": "to confirm deletion. Your learning data and login history cannot be recovered.",
+  "settings_confirm_text": "Confirmation Text",
+  "settings_confirm_delete": "Confirm Delete",
+  "settings_user_missing": "Current user not found",
+  "settings_password_requirements_first": "Please satisfy all password requirements first",
+  "settings_password_updated": "Password updated",
+  "settings_password_update_failed": "Password update failed",
+  "settings_nickname_length_error": "Nickname must be 2 to 24 characters",
+  "settings_nickname_format_error": "Nickname only supports letters, numbers, spaces, and _-.",
+  "settings_nickname_save_failed": "Failed to save nickname",
+  "settings_login_history_failed": "Failed to load login history",
+  "settings_delete_success": "Account deleted. Returning home...",
+  "settings_delete_failed": "Account deletion failed",
+  "settings_account_security": "Account & Security",
+  "settings_nickname": "Nickname",
+  "settings_email": "Email",
+  "settings_language_eyebrow": "Language",
+  "settings_language_title": "Interface Language / Native Language",
+  "settings_language_desc": "Manage the app language and your learning native language.",
+  "settings_interface_language": "Interface Language",
+  "settings_native_language": "Native Language",
+  "settings_feedback_eyebrow": "Feedback",
+  "settings_feedback_title": "Answer & Feedback Settings",
+  "settings_feedback_desc": "Control grading strictness, hints, and audio behavior.",
+  "settings_strictness_label": "Grading strictness",
+  "settings_strictness_strict": "Strict",
+  "settings_strictness_balanced": "Balanced",
+  "settings_strictness_friendly": "Friendly",
+  "settings_default_hints": "Default Hints",
+  "settings_show_pinyin": "Show pinyin by default",
+  "settings_show_meaning": "Show meanings by default",
+  "settings_show_grammar": "Show grammar hints by default",
+  "settings_ai_explanation": "Show AI explanation after mistakes",
+  "settings_ai_explanation_desc": "When an answer is wrong, immediately show explanation, error analysis, and more natural alternatives.",
+  "settings_auto_play_audio": "Auto-play audio",
+  "settings_auto_play_audio_desc": "Automatically play audio when entering questions or lesson content.",
+  "settings_playback_speed": "Pronunciation Speed",
+  "settings_speed_slow": "0.8x Slow",
+  "settings_speed_normal": "1.0x Standard",
+  "settings_speed_fast": "1.2x Faster",
+  "settings_notifications_eyebrow": "Notifications",
+  "settings_notifications_title": "Notifications & Reminders",
+  "settings_notifications_desc": "Manage study reminders, course updates, and account notifications.",
+  "settings_email_notifications": "Email notifications",
+  "settings_email_notifications_desc": "Control all email notifications.",
+  "settings_daily_reminder": "Daily study reminder",
+  "settings_daily_reminder_desc": "Remind you to study at a fixed time each day.",
+  "settings_review_time": "Review Reminder Time",
+  "settings_course_updates": "Course update reminders",
+  "settings_course_updates_desc": "Send reminders when new lessons or course changes are available.",
+  "settings_security_alerts": "Account security alerts",
+  "settings_security_alerts_desc": "Notify you about password changes, unusual logins, and security events.",
+  "settings_support_eyebrow": "Support",
+  "settings_support_title": "Help & Support",
+  "settings_support_desc": "Find help, feedback channels, and version information.",
+  "settings_faq": "FAQ",
+  "settings_faq_desc": "Help for accounts, learning flow, AI grading, and reminders.",
+  "settings_feedback_link": "Feedback",
+  "settings_feedback_link_desc": "Submit bugs, experience suggestions, and course content corrections.",
+  "settings_contact": "Contact",
+  "settings_contact_desc": "Support email, collaboration, and course communication.",
+  "settings_version": "Version & Release Notes",
+  "settings_version_desc": "View the current version and recent updates.",
+  "typing_intro": {
+    "back": "Back",
+    "finish": "Finish",
+    "badge": "Foundation · Typing",
+    "title": "Typing Chinese with pinyin",
+    "subtitle": "Set up an input method, type pronunciation, choose the right characters, and handle the small traps that beginners meet first.",
+    "expandLabel": "Show full steps",
+    "collapseLabel": "Show less",
+    "moreTipsLabel": "More tips",
+    "hideMoreTipsLabel": "Hide extra tips",
+    "enterHint": "Enter keeps raw letters for names, URLs, and English words.",
+    "typingFlowNotes": [
+      "Không nhập thanh điệu",
+      "Phím cách xác nhận ứng viên",
+      "Nhập cả cụm từ chính xác hơn"
+    ],
+    "typingFlowSummary": "Pinyin → lựa chọn → chữ Hán",
+    "noToneLabel": "Không nhập thanh điệu",
+    "setupTitle": "Set up the Chinese keyboard once",
+    "setupLead": "You do not need a special physical keyboard. Add a Simplified Chinese Pinyin input method to your operating system, then switch to it when you want to type Chinese.",
+    "platforms": [
+      [
+        "Windows",
+        [
+          "Mở Settings.",
+          "Vào Time & language.",
+          "Mở Language & region.",
+          "Thêm Chinese (Simplified).",
+          "Trong tùy chọn bàn phím, chọn Microsoft Pinyin.",
+          "Chuyển sang bàn phím tiếng Trung từ nút ngôn ngữ trên thanh tác vụ.",
+          "Trong Microsoft Pinyin, nhấn Shift để đổi chế độ Trung/Anh."
+        ]
+      ],
+      [
+        "macOS",
+        [
+          "Mở System Settings.",
+          "Vào Keyboard.",
+          "Mở Input Sources.",
+          "Bấm + và thêm Chinese, Simplified Pinyin.",
+          "Dùng biểu tượng bộ gõ trên thanh menu hoặc Control + Space.",
+          "Gõ pinyin trong ô văn bản; cửa sổ ứng viên sẽ hiện ra."
+        ]
+      ],
+      [
+        "Điện thoại",
+        [
+          "Mở cài đặt bàn phím.",
+          "Thêm bàn phím tiếng Trung.",
+          "Chọn Pinyin hoặc Chinese Simplified Pinyin.",
+          "Mở app có ô nhập chữ.",
+          "Nhấn giữ phím quả địa cầu hoặc phím đổi bàn phím.",
+          "Chọn bàn phím Chinese Pinyin và bắt đầu gõ."
+        ]
+      ]
+    ],
+    "flowTitle": "The everyday typing flow",
+    "flow": [
+      [
+        "Gõ pinyin",
+        "Gõ âm không dấu thanh: nihao, xiexie, zhongwen. Bộ gõ hiện đại hiểu âm tiết và cả cụm câu."
+      ],
+      [
+        "Đọc ứng viên",
+        "Cửa sổ ứng viên xuất hiện. Mục đầu thường đúng, nhưng hãy kiểm tra từ gần giống."
+      ],
+      [
+        "Chọn",
+        "Space chọn ứng viên đang tô sáng, số chọn mục cụ thể, phím mũi tên để di chuyển."
+      ],
+      [
+        "Xác nhận hoặc giữ tiếng Anh",
+        "Enter thường giữ nguyên chữ cái, hữu ích cho tên, URL và từ tiếng Anh."
+      ]
+    ],
+    "demoTitle": "Try these keystrokes",
+    "demos": [
+      [
+        "nihao",
+        "你好",
+        "Gõ cả lời chào rồi nhấn Space."
+      ],
+      [
+        "wo xiang xue zhongwen",
+        "我想学中文",
+        "Gõ cả câu thường dễ hơn chọn từng chữ."
+      ],
+      [
+        "nv",
+        "女",
+        "Dùng v khi pinyin cần ü."
+      ],
+      [
+        "lü / lv",
+        "绿",
+        "Hầu hết bộ gõ hiểu lv là lü. Sau j/q/x, gõ u: ju, qu, xu."
+      ]
+    ],
+    "specialTitle": "The v = ü rule",
+    "specialBody": "Standard keyboards do not have a convenient ü key, and Mandarin pinyin does not use the letter v. That is why most pinyin input methods use v as the typing code for ü.",
+    "specialExamples": [
+      "nǚ → nv → 女",
+      "lǜ → lv → 绿",
+      "lüè → lve → 略"
+    ],
+    "skillsTitle": "Important habits",
+    "skills": [
+      [
+        "Gõ cụm từ, không gõ từng chữ rời",
+        "“wo yao he shui” cho bộ gõ nhiều ngữ cảnh hơn."
+      ],
+      [
+        "Bỏ qua dấu thanh khi gõ",
+        "Bộ gõ tiếng Trung bình thường chỉ cần chữ pinyin không dấu thanh."
+      ],
+      [
+        "Dùng apostrophe khi mơ hồ",
+        "Nếu âm tiết dễ bị tách sai, thêm apostrophe: xi'an cho 西安."
+      ],
+      [
+        "Học cách đổi dấu câu",
+        "Chế độ tiếng Trung thường tạo dấu câu tiếng Trung. Windows hỗ trợ Ctrl + ."
+      ],
+      [
+        "Chú ý chế độ full-width",
+        "Nếu chữ hoặc dấu câu bỗng rộng hơn, đổi về half-width."
+      ],
+      [
+        "Để bộ gõ học thói quen",
+        "Từ hay dùng sẽ dần lên cao trong danh sách."
+      ]
+    ],
+    "pitfallsTitle": "When something feels wrong",
+    "pitfalls": [
+      [
+        "Chỉ ra chữ cái",
+        "Có thể bạn đang ở chế độ tiếng Anh. Hãy đổi sang chế độ tiếng Trung hoặc bàn phím đang dùng."
+      ],
+      [
+        "Ra sai chữ Hán",
+        "Dùng số hoặc mũi tên để chọn ứng viên khác. Gõ cụm dài hơn sẽ chính xác hơn."
+      ],
+      [
+        "Từ có ü không ra",
+        "Dùng v: nv, lv, lve. Sau j/q/x, gõ u."
+      ],
+      [
+        "Dấu câu trông lạ",
+        "Có thể đang dùng dấu câu tiếng Trung hoặc chế độ full-width."
+      ]
+    ]
+  },
+  "pinyin_intro": {
+    "overview": "Tổng quan",
+    "nativeHint": "Gợi ý theo tiếng mẹ đẻ",
+    "articulation": "Cách tạo âm",
+    "introTitle": "Giới thiệu",
+    "introDesc": "Một âm tiết tiếng Trung có ba phần: thanh mẫu, vận mẫu và thanh điệu.",
+    "initial": "Thanh mẫu",
+    "final": "Vận mẫu",
+    "tone": "Thanh điệu",
+    "syllable": "Âm tiết",
+    "initials": "Thanh mẫu",
+    "finals": "Vận mẫu",
+    "exploreHint": "Chạm để nghe · mở nhóm để xem",
+    "detail": "Chi tiết",
+    "tonesTitle": "Thanh điệu",
+    "tonesDesc": "Tiếng Trung là ngôn ngữ thanh điệu: cùng một âm tiết nhưng đổi thanh có thể đổi hẳn nghĩa.",
+    "toneNames": [
+      "cao và ngang",
+      "đi lên",
+      "xuống rồi lên",
+      "đi xuống",
+      "nhẹ"
+    ],
+    "toneMeanings": [
+      "mẹ",
+      "cây gai",
+      "ngựa",
+      "mắng",
+      "trợ từ nghi vấn"
+    ],
+    "neutralNote": "Thanh nhẹ (5) ngắn và không nhấn; khi viết thường không ghi dấu thanh."
+  },
+  "hanzi_intro": {
+    "badge": "Nền tảng · Chữ Hán",
+    "title": "Chữ Hán được cấu tạo như thế nào",
+    "subtitle": "Bản đồ từ Basic trang 13-17: xem cấu trúc trước, rồi bộ thủ, nét và thứ tự nét.",
+    "readingOnly": "Xây mô hình nhận diện trước - không cần nhớ hết ngay",
+    "studyModel": {
+      "eyebrow": "Cách nhìn",
+      "title": "Gặp chữ mới, hỏi ba câu",
+      "body": "Nhìn theo thứ tự cố định: hình tổng thể, bộ phận, rồi phát âm.",
+      "steps": [
+        {
+          "title": "Hình dạng",
+          "body": "Chữ thuộc kiểu trái-phải, trên-dưới, bao quanh hay độc thể?"
+        },
+        {
+          "title": "Bộ thủ",
+          "body": "Phần nào có thể gợi nghĩa?"
+        },
+        {
+          "title": "Âm đọc",
+          "body": "Gợi ý âm có thể lệch; hãy xác nhận bằng pinyin."
+        }
+      ]
+    },
+    "formation": {
+      "eyebrow": "Hệ chữ viết",
+      "title": "Chữ Hán không chỉ là những hình vẽ nhỏ",
+      "body": "Một chữ thường tương ứng một âm tiết và một đơn vị nghĩa. Nhiều chữ kết hợp phần gợi nghĩa với gợi ý âm lịch sử.",
+      "note": "",
+      "priority": {
+        "title": "Hữu ích nhất: nghĩa + âm",
+        "body": "Với người mới học, nhận ra mô hình này quan trọng hơn học đều cả sáu loại lịch sử.",
+        "examples": [
+          {
+            "char": "河",
+            "parts": [
+              "氵 = water/liquid",
+              "可 = historical sound clue"
+            ],
+            "note": "Meaning relates to water; pinyin confirms hé."
+          },
+          {
+            "char": "饭",
+            "parts": [
+              "饣 = food",
+              "反 = historical sound clue"
+            ],
+            "note": "Meaning relates to eating; pronunciation is fàn."
+          },
+          {
+            "char": "妈",
+            "parts": [
+              "女 = person/identity",
+              "马 = historical sound clue"
+            ],
+            "note": "The sound clue is close, but the tone changes."
+          }
+        ]
+      },
+      "types": [
+        {
+          "key": "pictograph",
+          "pinyin": "xiàngxíng",
+          "glyph": "山",
+          "exampleKeys": [
+            "person",
+            "mountain",
+            "sun",
+            "moon",
+            "tree"
+          ],
+          "title": "Tượng hình",
+          "description": "Chữ phát triển từ đường nét của vật cụ thể.",
+          "glyphMeaning": "núi",
+          "examples": [
+            {
+              "char": "人",
+              "pinyin": "rén",
+              "meaning": "người"
+            },
+            {
+              "char": "山",
+              "pinyin": "shān",
+              "meaning": "núi"
+            },
+            {
+              "char": "日",
+              "pinyin": "rì",
+              "meaning": "mặt trời"
+            },
+            {
+              "char": "月",
+              "pinyin": "yuè",
+              "meaning": "mặt trăng"
+            },
+            {
+              "char": "木",
+              "pinyin": "mù",
+              "meaning": "cây"
+            }
+          ],
+          "breakdowns": []
+        },
+        {
+          "key": "ideogram",
+          "pinyin": "zhǐshì",
+          "glyph": "上",
+          "exampleKeys": [
+            "above",
+            "below"
+          ],
+          "title": "Chỉ sự",
+          "description": "Dấu đơn giản chỉ quan hệ hoặc vị trí.",
+          "glyphMeaning": "trên",
+          "examples": [
+            {
+              "char": "上",
+              "pinyin": "shàng",
+              "meaning": "trên"
+            },
+            {
+              "char": "下",
+              "pinyin": "xià",
+              "meaning": "dưới"
+            }
+          ],
+          "breakdowns": []
+        },
+        {
+          "key": "compound",
+          "pinyin": "huìyì",
+          "glyph": "明",
+          "exampleKeys": [
+            "bright",
+            "rest"
+          ],
+          "title": "Hội ý",
+          "description": "Các phần nghĩa kết hợp để tạo nghĩa mới.",
+          "glyphMeaning": "sáng",
+          "examples": [
+            {
+              "char": "明",
+              "pinyin": "míng",
+              "meaning": "sáng"
+            },
+            {
+              "char": "休",
+              "pinyin": "xiū",
+              "meaning": "nghỉ"
+            }
+          ],
+          "breakdowns": [
+            {
+              "parts": [
+                {
+                  "char": "日",
+                  "pinyin": "rì",
+                  "meaning": "mặt trời"
+                },
+                {
+                  "char": "月",
+                  "pinyin": "yuè",
+                  "meaning": "mặt trăng"
+                }
+              ],
+              "result": {
+                "char": "明",
+                "pinyin": "míng",
+                "meaning": "sáng"
+              }
+            },
+            {
+              "parts": [
+                {
+                  "char": "人",
+                  "pinyin": "rén",
+                  "meaning": "người"
+                },
+                {
+                  "char": "木",
+                  "pinyin": "mù",
+                  "meaning": "cây"
+                }
+              ],
+              "result": {
+                "char": "休",
+                "pinyin": "xiū",
+                "meaning": "nghỉ"
+              }
+            }
+          ]
+        },
+        {
+          "key": "semanticPhonetic",
+          "pinyin": "xíngshēng",
+          "glyph": "河",
+          "exampleKeys": [
+            "riverJiang",
+            "riverHe",
+            "meal",
+            "aunt"
+          ],
+          "title": "Hình thanh",
+          "description": "Một phần gợi nghĩa, phần kia gợi âm lịch sử.",
+          "glyphMeaning": "sông",
+          "examples": [
+            {
+              "char": "江",
+              "pinyin": "jiāng",
+              "meaning": "sông"
+            },
+            {
+              "char": "河",
+              "pinyin": "hé",
+              "meaning": "sông"
+            },
+            {
+              "char": "饭",
+              "pinyin": "fàn",
+              "meaning": "cơm"
+            },
+            {
+              "char": "姑",
+              "pinyin": "gū",
+              "meaning": "cô/dì"
+            }
+          ],
+          "breakdowns": []
+        },
+        {
+          "key": "mutual",
+          "pinyin": "zhuǎnzhù",
+          "glyph": "老",
+          "exampleKeys": [
+            "old",
+            "test"
+          ],
+          "title": "Chuyển chú",
+          "description": "Nhóm lịch sử của các chữ liên quan.",
+          "glyphMeaning": "già",
+          "examples": [
+            {
+              "char": "老",
+              "pinyin": "lǎo",
+              "meaning": "già"
+            },
+            {
+              "char": "考",
+              "pinyin": "kǎo",
+              "meaning": "thi"
+            }
+          ],
+          "breakdowns": []
+        },
+        {
+          "key": "loan",
+          "pinyin": "jiǎjiè",
+          "glyph": "来",
+          "exampleKeys": [
+            "come",
+            "me"
+          ],
+          "title": "Giả tá",
+          "description": "Mượn chữ có âm gần giống.",
+          "glyphMeaning": "đến",
+          "examples": [
+            {
+              "char": "来",
+              "pinyin": "lái",
+              "meaning": "đến"
+            },
+            {
+              "char": "我",
+              "pinyin": "wǒ",
+              "meaning": "tôi"
+            }
+          ],
+          "breakdowns": []
+        }
+      ]
+    },
+    "radicals": {
+      "eyebrow": "Bộ thủ",
+      "title": "Bộ thủ giúp tra cứu và ghi nhớ",
+      "body": "Bốn mươi bộ thủ nhập môn của sách được trình bày thành lưới nhỏ gọn.",
+      "tip": "",
+      "items": [
+        {
+          "no": 1,
+          "radical": "人/亻",
+          "pinyin": "rén",
+          "examples": "今 · 他",
+          "meaning": "người",
+          "hint": ""
+        },
+        {
+          "no": 2,
+          "radical": "刀/刂",
+          "pinyin": "dāo",
+          "examples": "分 · 到",
+          "meaning": "dao",
+          "hint": ""
+        },
+        {
+          "no": 3,
+          "radical": "力",
+          "pinyin": "lì",
+          "examples": "加 · 助",
+          "meaning": "sức mạnh",
+          "hint": ""
+        },
+        {
+          "no": 4,
+          "radical": "又",
+          "pinyin": "yòu",
+          "examples": "友 · 取",
+          "meaning": "tay/lại",
+          "hint": ""
+        },
+        {
+          "no": 5,
+          "radical": "口",
+          "pinyin": "kǒu",
+          "examples": "叫 · 可",
+          "meaning": "miệng",
+          "hint": ""
+        },
+        {
+          "no": 6,
+          "radical": "囗",
+          "pinyin": "wéi",
+          "examples": "回 · 因",
+          "meaning": "bao quanh",
+          "hint": ""
+        },
+        {
+          "no": 7,
+          "radical": "土",
+          "pinyin": "tǔ",
+          "examples": "在 · 坐",
+          "meaning": "đất",
+          "hint": ""
+        },
+        {
+          "no": 8,
+          "radical": "夕",
+          "pinyin": "xī",
+          "examples": "外 · 多",
+          "meaning": "hoàng hôn",
+          "hint": ""
+        },
+        {
+          "no": 9,
+          "radical": "大",
+          "pinyin": "dà",
+          "examples": "天 · 太",
+          "meaning": "lớn",
+          "hint": ""
+        },
+        {
+          "no": 10,
+          "radical": "女",
+          "pinyin": "nǚ",
+          "examples": "婆 · 好",
+          "meaning": "phụ nữ",
+          "hint": ""
+        },
+        {
+          "no": 11,
+          "radical": "子",
+          "pinyin": "zǐ",
+          "examples": "字 · 孩",
+          "meaning": "trẻ em",
+          "hint": ""
+        },
+        {
+          "no": 12,
+          "radical": "寸",
+          "pinyin": "cùn",
+          "examples": "寺 · 封",
+          "meaning": "tấc",
+          "hint": ""
+        },
+        {
+          "no": 13,
+          "radical": "小",
+          "pinyin": "xiǎo",
+          "examples": "少 · 尖",
+          "meaning": "nhỏ",
+          "hint": ""
+        },
+        {
+          "no": 14,
+          "radical": "工",
+          "pinyin": "gōng",
+          "examples": "左 · 差",
+          "meaning": "công việc",
+          "hint": ""
+        },
+        {
+          "no": 15,
+          "radical": "幺",
+          "pinyin": "yāo",
+          "examples": "幻 · 幼",
+          "meaning": "nhỏ xíu",
+          "hint": ""
+        },
+        {
+          "no": 16,
+          "radical": "弓",
+          "pinyin": "gōng",
+          "examples": "引 · 弟",
+          "meaning": "cung",
+          "hint": ""
+        },
+        {
+          "no": 17,
+          "radical": "心/忄",
+          "pinyin": "xīn",
+          "examples": "想 · 忙",
+          "meaning": "tim",
+          "hint": ""
+        },
+        {
+          "no": 18,
+          "radical": "戈",
+          "pinyin": "gē",
+          "examples": "我 · 或",
+          "meaning": "vũ khí",
+          "hint": ""
+        },
+        {
+          "no": 19,
+          "radical": "手/扌",
+          "pinyin": "shǒu",
+          "examples": "拿 · 打",
+          "meaning": "tay",
+          "hint": ""
+        },
+        {
+          "no": 20,
+          "radical": "日",
+          "pinyin": "rì",
+          "examples": "早 · 明",
+          "meaning": "mặt trời",
+          "hint": ""
+        },
+        {
+          "no": 21,
+          "radical": "月",
+          "pinyin": "yuè",
+          "examples": "期 · 朗",
+          "meaning": "trăng/thân thể",
+          "hint": ""
+        },
+        {
+          "no": 22,
+          "radical": "木",
+          "pinyin": "mù",
+          "examples": "李 · 杯",
+          "meaning": "gỗ",
+          "hint": ""
+        },
+        {
+          "no": 23,
+          "radical": "水/氵",
+          "pinyin": "shuǐ",
+          "examples": "河 · 洗",
+          "meaning": "nước",
+          "hint": ""
+        },
+        {
+          "no": 24,
+          "radical": "火/灬",
+          "pinyin": "huǒ",
+          "examples": "烧 · 热",
+          "meaning": "lửa",
+          "hint": ""
+        },
+        {
+          "no": 25,
+          "radical": "田",
+          "pinyin": "tián",
+          "examples": "男 · 留",
+          "meaning": "ruộng",
+          "hint": ""
+        },
+        {
+          "no": 26,
+          "radical": "目",
+          "pinyin": "mù",
+          "examples": "看 · 睡",
+          "meaning": "mắt",
+          "hint": ""
+        },
+        {
+          "no": 27,
+          "radical": "示/礻",
+          "pinyin": "shì",
+          "examples": "票 · 社",
+          "meaning": "chỉ ra",
+          "hint": ""
+        },
+        {
+          "no": 28,
+          "radical": "糸/纟",
+          "pinyin": "mì",
+          "examples": "素 · 红",
+          "meaning": "tơ",
+          "hint": ""
+        },
+        {
+          "no": 29,
+          "radical": "耳",
+          "pinyin": "ěr",
+          "examples": "聋 · 聊",
+          "meaning": "tai",
+          "hint": ""
+        },
+        {
+          "no": 30,
+          "radical": "衣/衤",
+          "pinyin": "yī",
+          "examples": "袋 · 衫",
+          "meaning": "áo",
+          "hint": ""
+        },
+        {
+          "no": 31,
+          "radical": "言/讠",
+          "pinyin": "yán",
+          "examples": "誓 · 话",
+          "meaning": "lời nói",
+          "hint": ""
+        },
+        {
+          "no": 32,
+          "radical": "贝",
+          "pinyin": "bèi",
+          "examples": "贵 · 财",
+          "meaning": "giá trị",
+          "hint": ""
+        },
+        {
+          "no": 33,
+          "radical": "走",
+          "pinyin": "zǒu",
+          "examples": "趣 · 起",
+          "meaning": "đi",
+          "hint": ""
+        },
+        {
+          "no": 34,
+          "radical": "足",
+          "pinyin": "zú",
+          "examples": "跳 · 跑",
+          "meaning": "chân",
+          "hint": ""
+        },
+        {
+          "no": 35,
+          "radical": "金/钅",
+          "pinyin": "jīn",
+          "examples": "鉴 · 银",
+          "meaning": "kim loại",
+          "hint": ""
+        },
+        {
+          "no": 36,
+          "radical": "门",
+          "pinyin": "mén",
+          "examples": "间 · 闷",
+          "meaning": "cửa",
+          "hint": ""
+        },
+        {
+          "no": 37,
+          "radical": "隹",
+          "pinyin": "zhuī",
+          "examples": "难 · 集",
+          "meaning": "chim",
+          "hint": ""
+        },
+        {
+          "no": 38,
+          "radical": "雨",
+          "pinyin": "yǔ",
+          "examples": "雪 · 雷",
+          "meaning": "mưa",
+          "hint": ""
+        },
+        {
+          "no": 39,
+          "radical": "食/饣",
+          "pinyin": "shí",
+          "examples": "餐 · 饭",
+          "meaning": "thức ăn",
+          "hint": ""
+        },
+        {
+          "no": 40,
+          "radical": "马",
+          "pinyin": "mǎ",
+          "examples": "骑 · 驾",
+          "meaning": "ngựa",
+          "hint": ""
+        }
+      ]
+    },
+    "structures": {
+      "eyebrow": "Cấu trúc",
+      "title": "Đọc bố cục trước",
+      "body": "Mục tiêu là thấy chữ được ghép từ các khối nào.",
+      "items": [
+        {
+          "label": "独体",
+          "sketch": "unitary",
+          "examples": "上 · 水 · 人 · 女 · 山",
+          "type": "Độc thể"
+        },
+        {
+          "label": "左右",
+          "sketch": "leftRight",
+          "examples": "忙 · 唱 · 便 · 汉 · 都",
+          "type": "Trái-phải"
+        },
+        {
+          "label": "上下",
+          "sketch": "topBottom",
+          "examples": "李 · 字 · 念 · 想 · 笔",
+          "type": "Trên-dưới"
+        },
+        {
+          "label": "半包围",
+          "sketch": "semiEnclosing",
+          "examples": "同 · 周 · 问 · 间 · 风",
+          "type": "Nửa bao quanh"
+        },
+        {
+          "label": "全包围",
+          "sketch": "enclosing",
+          "examples": "回 · 因 · 国 · 图 · 圆",
+          "type": "Bao quanh"
+        },
+        {
+          "label": "左中右",
+          "sketch": "horizontalTrisection",
+          "examples": "班 · 街 · 辩 · 粥",
+          "type": "Trái-giữa-phải"
+        },
+        {
+          "label": "上中下",
+          "sketch": "verticalTrisection",
+          "examples": "鼻 · 幕 · 曼",
+          "type": "Trên-giữa-dưới"
+        },
+        {
+          "label": "左下包围",
+          "sketch": "leftBottomEnclosing",
+          "examples": "这 · 起 · 过 · 道 · 造",
+          "type": "Bao trái-dưới"
+        },
+        {
+          "label": "左上包围",
+          "sketch": "leftTopEnclosing",
+          "examples": "床 · 麻 · 病 · 历 · 屋",
+          "type": "Bao trái-trên"
+        }
+      ]
+    },
+    "strokes": {
+      "eyebrow": "Nét cơ bản",
+      "title": "Nét là động tác viết nhỏ nhất",
+      "body": "Tên nét giúp nhận diện và tra chữ.",
+      "note": "",
+      "items": [
+        {
+          "mark": "丶",
+          "name": "点 diǎn",
+          "examples": "小 · 六",
+          "description": "chấm"
+        },
+        {
+          "mark": "一",
+          "name": "横 héng",
+          "examples": "一 · 六",
+          "description": "ngang"
+        },
+        {
+          "mark": "丨",
+          "name": "竖 shù",
+          "examples": "十 · 中",
+          "description": "dọc"
+        },
+        {
+          "mark": "丿",
+          "name": "撇 piě",
+          "examples": "人 · 大",
+          "description": "xuống trái"
+        },
+        {
+          "mark": "㇏",
+          "name": "捺 nà",
+          "examples": "八 · 人",
+          "description": "xuống phải"
+        },
+        {
+          "mark": "㇀",
+          "name": "提 tí",
+          "examples": "我 · 江",
+          "description": "hất lên phải"
+        },
+        {
+          "mark": "乛",
+          "name": "横钩 hénggōu",
+          "examples": "你 · 字",
+          "description": "móc ngang"
+        },
+        {
+          "mark": "亅",
+          "name": "竖钩 shùgōu",
+          "examples": "小 · 你",
+          "description": "móc dọc"
+        },
+        {
+          "mark": "㇂",
+          "name": "斜钩 xiégōu",
+          "examples": "我 · 戈",
+          "description": "móc xiên"
+        },
+        {
+          "mark": "𠃍",
+          "name": "横折 héngzhé",
+          "examples": "五 · 口",
+          "description": "ngang rồi gập"
+        },
+        {
+          "mark": "㇄",
+          "name": "竖折 shùzhé",
+          "examples": "七 · 亡",
+          "description": "dọc rồi gập"
+        }
+      ]
+    },
+    "strokeOrder": {
+      "eyebrow": "Thứ tự nét",
+      "title": "Thứ tự nét giữ hình chữ ổn định",
+      "body": "Nó giúp đếm nét, tra từ điển và hiểu cân bằng chữ.",
+      "note": "",
+      "rules": [
+        {
+          "title": "Từ trái sang phải",
+          "example": "Examples: 川, 人",
+          "steps": [
+            "left",
+            "middle",
+            "right"
+          ]
+        },
+        {
+          "title": "Từ trên xuống dưới",
+          "example": "Example: 三",
+          "steps": [
+            "一",
+            "二",
+            "三"
+          ]
+        },
+        {
+          "title": "Ngang trước dọc",
+          "example": "Example: 十",
+          "steps": [
+            "一",
+            "十"
+          ]
+        },
+        {
+          "title": "Ngoài trước trong",
+          "example": "Example: 月",
+          "steps": [
+            "outside",
+            "inside"
+          ]
+        },
+        {
+          "title": "Giữa trước hai bên",
+          "example": "Example: 小",
+          "steps": [
+            "亅",
+            "丿",
+            "丶"
+          ]
+        },
+        {
+          "title": "Trong trước khi đóng",
+          "example": "Examples: 日, 回",
+          "steps": [
+            "frame",
+            "inside",
+            "close"
+          ]
+        }
+      ]
+    },
+    "typing": {
+      "title": "Mục tiêu: nhận ra, đọc và gõ",
+      "p1": "Viết tay quan trọng, nhưng khóa học ưu tiên <strong>đọc, nghe, nói và gõ bằng pinyin</strong>.",
+      "p2": "Xây mô hình thị giác trước, rồi dùng pinyin cho phát âm và nhập liệu."
+    }
+  }
+}

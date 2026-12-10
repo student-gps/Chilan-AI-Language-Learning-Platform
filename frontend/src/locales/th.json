@@ -1,0 +1,1534 @@
+{
+  "nav_auth": "เข้าสู่ระบบ/สมัคร",
+  "auth_login": "เข้าสู่ระบบ",
+  "auth_register": "สมัคร",
+  "auth_email": "อีเมล",
+  "auth_password": "รหัสผ่าน",
+  "auth_confirm_password": "ยืนยันรหัสผ่าน",
+  "auth_submit_reg": "สมัคร",
+  "auth_submit_login": "เข้าสู่ระบบ",
+  "auth_submit_continue": "ต่อไป",
+  "auth_submit_verify": "ยืนยัน",
+  "auth_welcome": "ยินดีต้อนรับกลับ",
+  "auth_create": "สร้างบัญชี",
+  "auth_back_home": "กลับหน้าแรก",
+  "auth_login_subtitle": "เข้าสู่ระบบด้วยอีเมล",
+  "auth_register_subtitle": "เริ่มเรียนภาษาด้วย AI",
+  "auth_register_tip": "ตั้งรหัสผ่านให้ปลอดภัย",
+  "auth_verify_title": "ยืนยันอีเมล",
+  "auth_verify_subtitle": "ส่งรหัสไปที่ {{email}} แล้ว",
+  "auth_success_title": "ยืนยันสำเร็จ!",
+  "auth_success_subtitle": "เปิดใช้งานบัญชีแล้ว กำลังเปลี่ยนหน้า...",
+  "auth_change_email": "เปลี่ยนอีเมล",
+  "auth_or_use": "หรือใช้",
+  "auth_login_success_title": "เข้าสู่ระบบสำเร็จ!",
+  "auth_login_success_subtitle": "กำลังกลับหน้าแรก...",
+  "auth_pw_req_length": "8-32 ตัวอักษร",
+  "auth_pw_req_letter": "มีตัวอักษร",
+  "auth_pw_req_number": "มีตัวเลข",
+  "auth_pw_req_special": "มีอักขระพิเศษ",
+  "auth_pw_req_no_space": "ไม่มีช่องว่าง",
+  "auth_pw_match": "รหัสผ่านตรงกัน",
+  "hero_badge": "✨ ติวเตอร์ภาษา AI ที่ใช้ LLM",
+  "hero_title_1": "คิดและพูดเหมือนเจ้าของภาษา",
+  "hero_title_2": "เรียนภาษาด้วย AI",
+  "hero_desc": "เลิกท่องจำแบบเดิม Chilan ใช้ LLM และ FSRS เพื่อช่วยให้คุณเรียนได้มีประสิทธิภาพขึ้น",
+  "hero_btn_classroom": "เข้าห้องเรียน",
+  "hero_btn_more": "ดูฟีเจอร์",
+  "feat_1_title": "Semantic Grading",
+  "feat_1_desc": "Advanced LLM understanding allows for flexible expression instead of rigid matching.",
+  "feat_2_title": "FSRS Scheduling",
+  "feat_2_desc": "FSRS algorithm calculates memory stability to optimize your review intervals.",
+  "feat_3_title": "AI Progress Report",
+  "feat_3_desc": "Built-in AI Agents analyze history to generate deep insights and targeted advice.",
+  "feat_4_title": "Classic Textbooks",
+  "feat_4_desc": "Support for multiple languages and world-class textbooks for structured learning.",
+  "feat_5_title": "Unbeatable Value",
+  "feat_5_desc": "Only €3/month. Non-profit pricing designed to cover server costs.",
+  "feat_6_title": "Global Community",
+  "feat_6_desc": "Join language-specific groups and practice with global learners and AI.",
+  "nav_profile": "โปรไฟล์",
+  "nav_overview": "ภาพรวม",
+  "nav_settings": "ตั้งค่า",
+  "nav_account_title": "บัญชี",
+  "nav_logout": "ออกจากระบบ",
+  "settings_title": "ตั้งค่า",
+  "overview_title": "ภาพรวมการเรียน",
+  "classroom_title": "ห้องเรียน",
+  "classroom_subtitle": "เลือกคอร์สและเริ่มวันนี้",
+  "classroom_remaining_today": "ต้องทบทวนวันนี้",
+  "classroom_reviewed_today": "ทบทวนแล้ววันนี้",
+  "classroom_new_learned_today": "เรียนใหม่วันนี้",
+  "classroom_my_courses": "คอร์สของฉัน",
+  "classroom_all_courses": "ทุกคอร์ส",
+  "classroom_mastered": "เชี่ยวชาญ",
+  "classroom_start": "เริ่ม",
+  "classroom_add_course": "Add New Course",
+  "classroom_filter_learning": "ภาษาที่เรียน",
+  "classroom_filter_native": "ภาษาแม่",
+  "classroom_filter_all": "ทั้งหมด",
+  "classroom_join_course": "เข้าร่วมคอร์ส",
+  "classroom_in_learning": "กำลังเรียน",
+  "classroom_added": "เพิ่มแล้ว",
+  "classroom_active_limit": "In progress {{count}}/{{max}}. You can study up to {{max}} courses at once.",
+  "classroom_no_courses": "ไม่พบคอร์สที่ตรงเงื่อนไข",
+  "classroom_course_lessons": "{{count}} บทเรียน",
+  "classroom_course_items": "{{count}} คำศัพท์",
+  "btn_add": "เพิ่ม",
+  "course_en_zh": "English (CN)",
+  "course_fr_zh": "French (CN)",
+  "course_jp_zh": "Japanese (CN)",
+  "practice_title_lesson": "ฝึกเข้ม",
+  "practice_title_review": "ทบทวนอัจฉริยะ",
+  "practice_compact_lesson": "Practice",
+  "practice_compact_review": "Review",
+  "practice_prompt_cn_to_en": "แปลเป็นอังกฤษ",
+  "practice_prompt_en_to_cn": "แปลเป็นจีน",
+  "practice_prompt_cn_listen_write": "ฟังแล้วเขียนจีน",
+  "practice_input_placeholder": "พิมพ์คำตอบที่นี่...",
+  "practice_submit": "ส่งคำตอบ",
+  "practice_evaluating": "ติวเตอร์ AI กำลังตรวจ...",
+  "practice_retry": "ลองอีกครั้ง",
+  "practice_skip": "ข้าม",
+  "practice_next": "ถัดไป",
+  "practice_finish": "เสร็จสิ้น",
+  "practice_feedback_excellent": "ยอดเยี่ยม!",
+  "practice_feedback_good": "ดีแล้ว แต่ยังพัฒนาได้",
+  "practice_feedback_retry": "ฝึกต่ออีกนิด!",
+  "practice_eval_failed": "เชื่อมต่อบริการตรวจไม่ได้ ลองอีกครั้ง",
+  "practice_ai_feedback_title": "ข้อเสนอแนะจาก AI",
+  "practice_ai_analyzing": "ติวเตอร์ AI กำลังวิเคราะห์คำตอบ...",
+  "word_pinyin_btn": "พินอิน",
+  "word_translation_btn": "แปล",
+  "practice_badge_cn_to_en": "แปล · จีน→อังกฤษ",
+  "practice_badge_en_to_cn": "แปล · อังกฤษ→จีน",
+  "practice_badge_speak": "พูด · จีน",
+  "practice_badge_dictation": "เขียนตามคำบอก",
+  "practice_audio_play": "เล่น",
+  "practice_audio_replay": "เล่นซ้ำ",
+  "practice_audio_played_times": "เล่นแล้ว {{count}} ครั้ง · เล่นซ้ำได้",
+  "practice_dictation_instruction": "เขียนประโยคที่ได้ยินเป็นอักษรจีน",
+  "practice_replay_hint": "กด ↑ เพื่อเล่นซ้ำ",
+  "practice_forfeit": "ดูคำตอบ",
+  "practice_retry_show_answer": "ดูคำตอบอีกครั้ง",
+  "practice_std_answer": "คำตอบมาตรฐาน",
+  "practice_ai_thinking": "ติวเตอร์ AI กำลังสร้างข้อเสนอแนะ",
+  "practice_asr_recognized": "ข้อความที่จำได้",
+  "practice_retry_text": "ตอบใหม่",
+  "practice_retry_speech": "อัดเสียงใหม่",
+  "practice_skip_question": "ข้ามข้อนี้",
+  "practice_next_question": "คำถามถัดไป",
+  "practice_finish_round": "จบรอบฝึก",
+  "knowledge_title": "รายละเอียดความรู้",
+  "knowledge_current_sense": "ความหมายปัจจุบัน",
+  "knowledge_other_senses": "ความหมายอื่น",
+  "knowledge_show": "แสดง",
+  "knowledge_hide": "ซ่อน",
+  "study_error_load": "โหลดข้อมูลคอร์สไม่ได้ โปรดตรวจสอบการซิงก์ backend",
+  "study_not_enrolled_title": "This course is not in your learning list",
+  "study_not_enrolled_desc": "You can still preview the course. Join it first when you want learning, practice, and progress tracking.",
+  "study_not_enrolled_action": "View Course",
+  "study_retry": "ลองอีกครั้ง",
+  "teaching_new_unit": "หน่วยใหม่",
+  "teaching_video_label": "เครื่องมือบริบทภาพ",
+  "teaching_diary_original": "ต้นฉบับ",
+  "teaching_reading": "อ่านบทเรียน",
+  "teaching_content": "เนื้อหา",
+  "teaching_dialogue": "บทสนทนา",
+  "teaching_pinyin_on": "เปิดพินอิน",
+  "teaching_pinyin_off": "ปิดพินอิน",
+  "teaching_translation_on": "เปิดคำแปล",
+  "teaching_translation_off": "ปิดคำแปล",
+  "teaching_vocab_title": "คำศัพท์บทนี้",
+  "teaching_example": "ตัวอย่าง",
+  "teaching_generating_quiz": "กำลังสร้างแบบทดสอบ...",
+  "teaching_start_quiz": "เรียนจบแล้ว เริ่มแบบทดสอบ",
+  "auth_forgot_password": "ลืมรหัสผ่าน?",
+  "auth_forgot_title": "รีเซ็ตรหัสผ่าน",
+  "auth_forgot_subtitle": "กรอกอีเมลเพื่อรับรหัส",
+  "auth_reset_title": "ตั้งรหัสผ่านใหม่",
+  "auth_reset_subtitle": "กรอกรหัสและตั้งรหัสผ่านใหม่",
+  "auth_submit_send_code": "ส่งรหัส",
+  "auth_submit_reset": "รีเซ็ต",
+  "auth_back_to_login": "กลับไปเข้าสู่ระบบ",
+  "course_back": "กลับไปเลือกคอร์ส",
+  "course_foundations": "พื้นฐาน",
+  "course_all_lessons": "บทเรียนทั้งหมด",
+  "course_no_lessons": "ยังไม่มีบทเรียน",
+  "course_start_learning": "เริ่มเรียน",
+  "course_progress_label": "ความคืบหน้าคอร์ส",
+  "course_progress_completed_count": "เรียนจบแล้ว {{completed}} / {{total}} บท",
+  "course_progress_next_lesson": "บทเรียนถัดไป",
+  "course_progress_start_practice": "ดูคำอธิบายแล้ว เริ่มฝึก",
+  "course_progress_resume_practice": "ทำต่อที่ข้อ {{number}}",
+  "course_progress_completed": "จบคอร์สแล้ว",
+  "course_progress_all_done": "จบบทเรียนทั้งหมดแล้ว",
+  "course_untitled_lesson": "บทเรียนไม่มีชื่อ",
+  "course_lesson_completed": "เสร็จแล้ว",
+  "course_lesson_current": "บทปัจจุบัน",
+  "course_lesson_not_started": "ยังไม่เริ่ม",
+  "course_adding_learning": "Adding...",
+  "course_remove_learning": "Pause",
+  "course_remove_failed": "Failed to pause the course. Please try again.",
+  "course_pause_confirm_eyebrow": "Pause confirmation",
+  "course_pause_confirm_title": "Pause this course?",
+  "course_pause_confirm_desc": "After pausing, {{course}} will be removed from My Courses. Your progress will be kept, and you can add it again from All Courses later.",
+  "course_pause_confirm_action": "Confirm pause",
+  "course_remove_confirm_eyebrow": "Course management",
+  "course_remove_confirm_title": "Pause or clear this course?",
+  "course_remove_confirm_desc": "Pause keeps your progress for {{course}}. Clear removes learning records, review logs, and lesson progress, so adding it again starts from the beginning.",
+  "course_clear_confirm_action": "Clear records",
+  "course_limit_reached": "You can study up to 2 courses at once. Please complete or pause one first.",
+  "course_enroll_failed": "Failed to add the course. Please try again.",
+  "course_preview_before_join": "You can preview the course structure and lessons first. Add it to your learning list when you want practice and progress tracking.",
+  "course_intro_card_title": "แนะนำคอร์ส",
+  "course_intro_card_sub": "แนวคิด · วิธีเรียน · เส้นทาง",
+  "course_hanzi_card_title": "พื้นฐานฮั่นจื้อ",
+  "course_hanzi_card_sub": "เส้นขีด · หมวดนำ · โครงสร้าง",
+  "course_pinyin_card_title": "พื้นฐานพินอิน",
+  "course_pinyin_card_sub": "พยัญชนะต้น · สระ · วรรณยุกต์",
+  "course_typing_card_title": "การพิมพ์",
+  "course_typing_card_sub": "IME · พิมพ์พินอิน · ฝึก",
+  "course_japanese_intro_card_title": "คู่มือคอร์สภาษาญี่ปุ่น",
+  "course_japanese_intro_card_sub": "ระบบอักษร · วิธีเรียน · เส้นทาง",
+  "course_japanese_kana_card_title": "พื้นฐานคานะ",
+  "course_japanese_kana_card_sub": "ฮิรางานะ · คาตากานะ · เสียงผสม",
+  "course_japanese_pronunciation_card_title": "การออกเสียง",
+  "course_japanese_pronunciation_card_sub": "สระ · mora · เสียงพิเศษ",
+  "course_japanese_kanji_card_title": "คันจิภาษาญี่ปุ่น",
+  "course_japanese_kanji_card_sub": "คำอ่าน · ส่วนประกอบ · บริบท",
+  "course_japanese_typing_card_title": "การพิมพ์ภาษาญี่ปุ่น",
+  "course_japanese_typing_card_sub": "IME · romaji · คานะเป็นคันจิ",
+  "teaching_back_to_course": "กลับไปคอร์ส",
+  "ci_back": "กลับ",
+  "ci_badge": "Chilan · ภาษาจีน",
+  "ci_h1_line1": "เรียนภาษาจีน",
+  "ci_h1_line2": "แบบที่ใช้จริง",
+  "ci_subtitle": "คอร์สที่ใช้ AI เพื่อสร้างทักษะสื่อสารจริง: ฟัง พูด และพิมพ์",
+  "ci_diff_heading": "จุดที่แตกต่าง",
+  "ci_feat0_title": "ฟีดแบ็ก AI",
+  "ci_feat0_desc": "ตรวจคำตอบที่ตรงกันทันที แล้วให้ AI ประเมินความหมายและอธิบายคำตอบอื่น",
+  "ci_feat1_title": "ฟังก่อน",
+  "ci_feat1_desc": "มีเสียงทุกคำและประโยค",
+  "ci_feat2_title": "ฝึกพูด",
+  "ci_feat2_desc": "พูดคำตอบแล้ว AI ตรวจความหมาย",
+  "ci_feat3_title": "เน้นคีย์บอร์ด",
+  "ci_feat3_desc": "พิมพ์จีนด้วย IME พินอิน",
+  "ci_feat4_title": "ทบทวนแบบเว้นระยะ",
+  "ci_feat4_desc": "FSRS จัดเวลาทบทวน",
+  "ci_feat5_title": "เห็นความก้าวหน้า",
+  "ci_feat5_desc": "ห้องเรียนแสดงสิ่งที่ทบทวน คงเหลือ และเชี่ยวชาญ",
+  "ci_no_hw_title": "เราไม่สอนเขียนมือ",
+  "ci_no_hw_body": "การเขียนมือสำคัญ แต่เป็นอีกทักษะหนึ่ง คอร์สนี้เน้น <strong>อ่าน ฟัง พูด และพิมพ์ด้วย IME พินอิน</strong>",
+  "ci_how_heading": "แต่ละบทเรียนทำงานอย่างไร",
+  "ci_step0_title": "ช่วงเรียน",
+  "ci_step0_desc": "คำใหม่พร้อมพินอิน แปล เสียง และวิดีโอเสริม",
+  "ci_step1_title": "ช่วงฝึก",
+  "ci_step1_desc": "แปล พูด หรือเขียนตามเสียง",
+  "ci_step2_title": "ประเมินด้วย AI",
+  "ci_step2_desc": "ตรวจคำตอบที่ตรงกันทันที แล้วให้ AI ประเมินความหมายและอธิบายคำตอบอื่น",
+  "ci_step3_title": "ตาราง FSRS",
+  "ci_step3_desc": "คำนวณเวลาทบทวนครั้งถัดไป",
+  "ci_cta_text": "พร้อมแล้วหรือยัง เริ่มจากโมดูลพื้นฐาน",
+  "ci_cta_hanzi": "ตัวอักษรจีน →",
+  "ci_cta_pinyin": "Pinyin",
+  "hi_back": "Back",
+  "hi_badge": "Foundation · 基础",
+  "hi_h1": "Chinese Characters",
+  "hi_subtitle": "Before diving into vocabulary, it helps to understand what Chinese characters are and how they're built. This is a conceptual overview — no memorisation required.",
+  "hi_reading_only": "Reading only — no practice questions here",
+  "hi_what_h2": "What is a Chinese character?",
+  "hi_what_p1": "Each Chinese character is a <strong>logogram</strong> — a written symbol that represents a morpheme (a unit of meaning and sound), not just a sound. The character 山 means <em>mountain</em> and is pronounced <em>shān</em>. Both the meaning and the sound are tied to that single symbol.",
+  "hi_what_p2": "Modern Mandarin uses roughly <strong>3,000–4,000 characters</strong> for everyday literacy. HSK 6 (advanced) covers around 5,000. The good news: most characters are made of smaller recurring pieces, so patterns emerge quickly.",
+  "hi_what_p3": "Unlike alphabetic scripts, Chinese has no uppercase or lowercase, no spaces between words, and characters don't tell you their pronunciation directly — that's what <strong>pinyin</strong> is for.",
+  "hi_strokes_h2": "Basic strokes",
+  "hi_strokes_intro": "Every character is built from a small set of fundamental brush strokes. There are about 6–8 basic types; everything else is a variant or combination.",
+  "hi_strokes_note": "We don't teach stroke order in this course, but knowing these names helps when you look characters up in a dictionary.",
+  "hi_stroke0_desc": "Horizontal — left to right",
+  "hi_stroke1_desc": "Vertical — top to bottom",
+  "hi_stroke2_desc": "Left-falling sweep",
+  "hi_stroke3_desc": "Right-falling press",
+  "hi_stroke4_desc": "Dot",
+  "hi_stroke5_desc": "Turn / bend (includes hooks)",
+  "hi_radicals_h2": "Radicals (部首 bùshǒu)",
+  "hi_radicals_intro": "Radicals are recurring components that often hint at a character's <strong>category of meaning</strong>. Dictionaries are traditionally organized by radical. Recognizing them makes new characters easier to guess and remember.",
+  "hi_rad0_meaning": "water",
+  "hi_rad0_hint": "three dots on the left",
+  "hi_rad0_ex": "河 river · 海 sea · 洗 wash",
+  "hi_rad1_meaning": "wood / tree",
+  "hi_rad1_hint": "standalone or as 木 on left",
+  "hi_rad1_ex": "树 tree · 林 forest · 桌 table",
+  "hi_rad2_meaning": "mouth",
+  "hi_rad2_hint": "small box shape",
+  "hi_rad2_ex": "吃 eat · 喝 drink · 说 speak",
+  "hi_rad3_meaning": "person",
+  "hi_rad3_hint": "standing figure or side radical",
+  "hi_rad3_ex": "他 he · 你 you · 做 do",
+  "hi_rad4_meaning": "heart / mind",
+  "hi_rad4_hint": "standalone or three dots on left",
+  "hi_rad4_ex": "想 think · 忘 forget · 情 emotion",
+  "hi_rad5_meaning": "speech / words",
+  "hi_rad5_hint": "simplified to two dots + stroke on left",
+  "hi_rad5_ex": "说 speak · 话 words · 读 read",
+  "hi_radicals_tip": "<strong>Tip:</strong> Radicals don't always predict pronunciation, and one character can have multiple components. Think of them as rough semantic hints, not strict rules.",
+  "hi_struct_h2": "How characters are structured",
+  "hi_struct_intro": "Characters combine components in predictable spatial arrangements. Once you see the pattern, you start to \"read\" the shape of new characters at a glance.",
+  "hi_struct0_type": "Left–right  左右",
+  "hi_struct0_desc": "Two or more components placed side by side. The most common structure in Chinese.",
+  "hi_struct0_ex0_m": "good",
+  "hi_struct0_ex0_b": "女 (woman) + 子 (child)",
+  "hi_struct0_ex1_m": "bright",
+  "hi_struct0_ex1_b": "日 (sun) + 月 (moon)",
+  "hi_struct0_ex2_m": "please / invite",
+  "hi_struct0_ex2_b": "讠(speech) + 青 (blue/clear)",
+  "hi_struct1_type": "Top–bottom  上下",
+  "hi_struct1_desc": "One component stacked on top of another.",
+  "hi_struct1_ex0_m": "character / word",
+  "hi_struct1_ex0_b": "宀 (roof) + 子 (child)",
+  "hi_struct1_ex1_m": "to think",
+  "hi_struct1_ex1_b": "田 (field) + 心 (heart)",
+  "hi_struct1_ex2_m": "male",
+  "hi_struct1_ex2_b": "田 (field) + 力 (strength)",
+  "hi_struct2_type": "Enclosure  包围",
+  "hi_struct2_desc": "One component wraps around another — fully or on three sides.",
+  "hi_struct2_ex0_m": "country",
+  "hi_struct2_ex0_b": "囗 (border) + 玉 (jade)",
+  "hi_struct2_ex1_m": "to ask",
+  "hi_struct2_ex1_b": "门 (door) + 口 (mouth)",
+  "hi_struct2_ex2_m": "garden",
+  "hi_struct2_ex2_b": "囗 (border) + 元",
+  "hi_struct3_type": "Single unit  独体",
+  "hi_struct3_desc": "A single, indivisible character — often a pictograph from ancient Chinese.",
+  "hi_struct3_ex0_m": "mountain",
+  "hi_struct3_ex0_b": "Three peaks — mountain shape",
+  "hi_struct3_ex1_m": "sun / day",
+  "hi_struct3_ex1_b": "Circle with a line — the sun",
+  "hi_struct3_ex2_m": "wood / tree",
+  "hi_struct3_ex2_b": "Tree with roots and branches",
+  "hi_typing_h2": "Typing Chinese characters",
+  "hi_typing_p1": "In this course, you type Chinese using a <strong>pinyin IME</strong> (Input Method Editor) — the same method virtually all native speakers use on phones and computers. You type the romanised pronunciation, and the IME offers matching characters to pick from.",
+  "hi_typing_p2": "For example, typing <code>hao</code> and selecting the right character gives you 好. You don't need to know how to draw the character to produce it digitally.",
+  "hi_typing_p3": "This is why <strong>pinyin mastery comes first</strong>: accurate typing depends on knowing how each character is pronounced.",
+  "hi_cta_text": "Now that you have a mental model of Chinese characters, you're ready for the sound system.",
+  "hi_cta_btn": "Continue to Pinyin",
+  "civ_welcome_h1": "เรียนภาษาจีน",
+  "civ_welcome_accent": "แบบที่ใช้จริง",
+  "civ_welcome_sub": "ขับเคลื่อนด้วย AI · เน้นการสื่อสาร · สำหรับยุคดิจิทัล",
+  "civ_sounds_label": "พื้นฐาน — ขั้นที่ 1",
+  "civ_sounds_h2_pre": "เริ่มจาก",
+  "civ_sounds_h2_accent": "เสียง",
+  "civ_sounds_sub": "ก่อนคำศัพท์และไวยากรณ์: 4 วรรณยุกต์ที่เปลี่ยนความหมาย",
+  "civ_sounds_tone0_label": "เสียง 1",
+  "civ_sounds_tone0_name": "สูงเรียบ",
+  "civ_sounds_tone1_label": "เสียง 2",
+  "civ_sounds_tone1_name": "ขึ้น",
+  "civ_sounds_tone2_label": "เสียง 3",
+  "civ_sounds_tone2_name": "ตกแล้วขึ้น",
+  "civ_sounds_tone3_label": "เสียง 4",
+  "civ_sounds_tone3_name": "ตก",
+  "civ_sounds_example": "妈 · 麻 · 马 · 骂 — พยางค์เดียว สี่ความหมาย",
+  "civ_skills_label": "สิ่งที่จะฝึก",
+  "civ_skills_h2_pre": "สามทักษะ ",
+  "civ_skills_h2_accent": "ในคอร์สเดียว",
+  "civ_skills_sk0_label": "ฟัง",
+  "civ_skills_sk0_sub": "เสียงทุกคำและประโยค",
+  "civ_skills_sk1_label": "พูด",
+  "civ_skills_sk1_sub": "อัดเสียง แล้ว AI ตรวจความหมาย",
+  "civ_skills_sk2_label": "พิมพ์",
+  "civ_skills_sk2_sub": "IME พินอินแบบที่ใช้จริงทุกวัน",
+  "civ_skills_no_hw": "การเขียนมือเป็นอีกทักษะหนึ่ง คอร์สนี้เน้นอ่าน ฟัง พูด และพิมพ์",
+  "civ_ai_label": "วิธีตรวจคำตอบ",
+  "civ_ai_h2_pre": "AI ตรวจ",
+  "civ_ai_h2_accent": "ทุกคำตอบ",
+  "civ_ai_sub": "ตรวจคำตอบที่ตรงกันทันที แล้วให้ AI ประเมินความหมายและอธิบายคำตอบอื่น",
+  "civ_ai_example_label": "ตัวอย่าง",
+  "civ_ai_example_ans1": "คุณมักทำอะไร?",
+  "civ_ai_example_ans2": "ปกติคุณทำอะไร?",
+  "civ_ai_example_note": "ยอมรับทั้งคู่: ความหมายเดียวกัน",
+  "civ_ai_tier0_label": "ตรง",
+  "civ_ai_tier0_desc": "รูปแบบ",
+  "civ_ai_tier1_label": "AI",
+  "civ_ai_tier1_desc": "ตัดสิน+อธิบาย",
+  "civ_fsrs_label": "วิทยาศาสตร์ความจำ",
+  "civ_fsrs_h2_pre": "ไม่มีสิ่งใด",
+  "civ_fsrs_h2_accent": "หล่นหาย",
+  "civ_fsrs_sub": "FSRS คำนวณเวลาทบทวนแต่ละคำ",
+  "civ_fsrs_chart_label": "ตัวอย่างตารางทบทวน",
+  "civ_fsrs_leg0": "ทบทวนถี่ช่วงแรก",
+  "civ_fsrs_leg1": "ระยะห่างเพิ่ม",
+  "civ_fsrs_leg2": "จำระยะยาว",
+  "civ_start_label": "เส้นทางของคุณ",
+  "civ_start_h2_pre": "พร้อม",
+  "civ_start_h2_accent": "เริ่มไหม?",
+  "civ_start_sub": "เริ่มจากพื้นฐาน",
+  "civ_start_step0_label": "Pinyin",
+  "civ_start_step0_sub": "เสียงและวรรณยุกต์",
+  "civ_start_step1_label": "ตัวอักษร",
+  "civ_start_step1_sub": "โครงสร้าง",
+  "civ_start_step2_label": "คำศัพท์",
+  "civ_start_step2_sub": "คำในบริบท",
+  "civ_start_step3_label": "ประโยค",
+  "civ_start_step3_sub": "รูปแบบไวยากรณ์",
+  "civ_start_note": "เริ่มจากโมดูลพื้นฐานในห้องเรียน",
+  "civ_narration_welcome": "ยินดีต้อนรับสู่ Chilan แพลตฟอร์มเรียนภาษาจีนที่ขับเคลื่อนด้วย AI คอร์สนี้สร้างทักษะการสื่อสารจริง ได้แก่ การฟัง การพูด และการพิมพ์ เราเริ่มจากหลักพื้นฐาน โดยเริ่มที่ระบบเสียงก่อน",
+  "civ_narration_sounds": "พยางค์ภาษาจีนทุกพยางค์มีวรรณยุกต์ และเมื่อเปลี่ยนวรรณยุกต์ ความหมายก็อาจเปลี่ยนไปทั้งหมด วรรณยุกต์ทั้งสี่คือ เสียงสูงเรียบ เสียงขึ้น เสียงตกแล้วขึ้น และเสียงตก การเข้าใจวรรณยุกต์คือพื้นฐานที่สำคัญที่สุดของภาษาจีน",
+  "civ_narration_skills": "คอร์สนี้ฝึกทักษะหลักสามอย่าง คือ การฟัง การพูด และการพิมพ์ด้วยระบบป้อนพินอิน เราเน้นวิธีใช้ภาษาจีนจริงในชีวิตดิจิทัลประจำวัน ไม่ใช่การเขียนด้วยมือ อีกไม่นานคุณจะอ่าน ฟัง พูด และพิมพ์ภาษาจีนได้",
+  "civ_narration_ai": "ตรวจคำตอบด้วยการจับคู่รูปแบบก่อน คำตอบที่ไม่ตรงจะให้โมเดลภาษาขนาดใหญ่ประเมินความหมายและอธิบายผล คำตอบที่ใช้คำต่างกันแต่มีความหมายเดียวกันก็อาจยอมรับได้",
+  "civ_narration_fsrs": "ตารางทบทวนของคุณขับเคลื่อนด้วย FSRS หรือระบบจัดตารางทบทวนแบบเว้นระยะฟรี สิ่งที่คุณจำได้ดีจะกลับมาน้อยลง สิ่งที่ยากจะกลับมาเร็วขึ้น วิธีนี้ช่วยให้คุณใช้เวลาเรียนกับส่วนที่จำเป็นที่สุด",
+  "civ_narration_start": "คุณพร้อมเริ่มแล้ว เริ่มจากโมดูลพื้นฐานก่อน พินอินสำหรับระบบเสียง จากนั้นตัวอักษรจีนสำหรับโครงสร้าง ทุกบทเรียนในคอร์สนี้จะต่อยอดจากพื้นฐานเหล่านี้",
+  "common_back": "Back",
+  "common_cancel": "Cancel",
+  "common_save": "Save",
+  "common_edit": "Edit",
+  "typing_intro_title": "บทเรียนพิมพ์",
+  "typing_intro_subtitle": "IME · พิมพ์พินอิน · ฝึก",
+  "typing_intro_coming_soon": "Coming soon",
+  "typing_intro_body": "This section will cover Chinese input method setup, pinyin typing, and typing drills.",
+  "overview_subtitle": "แผนเรียนวันนี้ด้วย FSRS",
+  "overview_due_review": "Due Review",
+  "overview_tasks_unit": "Tasks",
+  "overview_stability": "Stability",
+  "overview_stability_unit": "Stability",
+  "overview_learning_stage": "Learning Stage",
+  "overview_level_unit": "Level",
+  "overview_today_list": "Today's List",
+  "overview_all_done": "All tasks are done for today!",
+  "finish_all_title": "All Clear!",
+  "finish_lesson_title": "ทำได้ดีมาก!",
+  "finish_all_desc": "You cleared every due review and completed all course content. Take a well-earned moment.",
+  "finish_lesson_desc": "You finished the current learning task. Ready to keep the momentum going?",
+  "finish_back_classroom": "Back to Classroom",
+  "finish_continue_next": "Continue",
+  "speech_panel_label": "Speech Practice",
+  "speech_panel_title": "อัดเสียง ตรวจสอบ แล้วส่ง",
+  "speech_panel_attempts": "{{count}} recording(s)",
+  "speech_panel_max_seconds": "Up to {{count}} seconds",
+  "speech_status_recording": "Recording",
+  "speech_status_transcribing": "Transcribing",
+  "speech_status_idle": "Ready",
+  "speech_submit_answer": "Submit answer",
+  "speech_preview_recording": "Listening. Start speaking when ready.",
+  "speech_preview_transcribing": "Recording ended. Generating the transcript.",
+  "speech_preview_idle": "No transcript yet. Start recording below.",
+  "speech_hint_transcribing": "Audio received. Converting it to text.",
+  "speech_start_recording": "Start recording",
+  "speech_stop_recording": "Stop recording",
+  "practice_answer_language_warning": "Please answer in {{language}}",
+  "speech_error_no_valid_input": "ไม่พบเสียงที่ใช้ได้ กรุณาอัดใหม่",
+  "speech_error_low_confidence": "Speech recognition confidence is low ({{confidence}}). Recording again is recommended.",
+  "speech_error_transcribe_failed": "ถอดเสียงไม่สำเร็จ ลองอีกครั้ง",
+  "speech_error_unsupported_browser": "This browser does not support recording. Please try a modern browser.",
+  "speech_error_no_audio": "No usable audio was recorded. Please record again.",
+  "speech_error_max_duration": "Maximum recording time reached. Recording stopped and transcription has started.",
+  "speech_error_mic_unavailable": "Microphone permission is unavailable, or this device cannot record audio.",
+  "speech_error_unstable_result": "ผลรู้จำเสียงยังไม่เสถียรพอ กรุณาอัดใหม่",
+  "practice_prompt_pattern_replace": "แทนรูปประโยค",
+  "practice_prompt_understand_english": "เข้าใจอังกฤษ",
+  "practice_prompt_en_listen_write": "เขียนตามคำบอกอังกฤษ",
+  "practice_prompt_speak_english": "พูดอังกฤษ",
+  "practice_badge_pattern_drill": "ฝึกรูปประโยค",
+  "practice_badge_english_dictation": "เขียนตามคำบอกอังกฤษ",
+  "practice_badge_speak_english": "พูดอังกฤษ",
+  "practice_pattern_label": "Pattern",
+  "practice_play_prompt_audio": "Play prompt audio",
+  "teaching_full_lesson_audio": "เสียงทั้งบทเรียน",
+  "teaching_play_lesson_audio": "Play lesson audio",
+  "teaching_pause_lesson_audio": "Pause lesson audio",
+  "teaching_adjust_volume": "Adjust volume",
+  "teaching_set_playback_speed": "Set playback speed",
+  "teaching_lesson_audio": "เสียงบทอ่าน",
+  "teaching_set_floating_speed": "Set floating audio speed",
+  "teaching_speed_value": "ความเร็ว {{rate}}x",
+  "teaching_collapse_audio_bar": "Collapse audio bar",
+  "teaching_expand_audio_bar": "Expand audio bar",
+  "teaching_play_line_audio": "เล่นเสียง",
+  "settings_loading": "Loading...",
+  "settings_loading_profile": "Reading profile...",
+  "settings_no_email": "No email",
+  "settings_change_avatar": "Change Avatar",
+  "settings_nickname_hint": "2-24 characters. Letters, numbers, spaces, and `_ - .` are supported. Nicknames must be unique.",
+  "settings_password_title": "Change Password",
+  "settings_password_desc": "Verify with your current password, then set a new login password.",
+  "settings_current_password": "Current Password",
+  "settings_new_password": "New Password",
+  "settings_confirm_new_password": "Confirm New Password",
+  "settings_pw_req_length": "8 to 32 characters",
+  "settings_pw_req_letter": "At least one letter",
+  "settings_pw_req_number": "At least one number",
+  "settings_pw_req_special": "At least one special character",
+  "settings_pw_req_no_space": "No spaces",
+  "settings_pw_req_match": "Passwords match",
+  "settings_pw_req_different": "New password differs from current",
+  "settings_save_new_password": "Save New Password",
+  "settings_provider_password_desc": "This account signs in with {{provider}}. Passwords are managed by {{provider}}.",
+  "settings_provider_password": "Email password",
+  "settings_unknown_time": "Unknown time",
+  "settings_status_success": "Success",
+  "settings_device_label": "Device",
+  "settings_unknown_device": "Unknown device",
+  "settings_unknown_ip": "Unknown IP",
+  "settings_security_log_title": "Account Security Log",
+  "settings_view": "View",
+  "settings_refresh_logs": "Refresh",
+  "settings_no_login_logs": "No login records yet",
+  "settings_delete_account_title": "Delete Account",
+  "settings_delete": "Delete",
+  "settings_delete_confirm_desc_prefix": "Type",
+  "settings_delete_confirm_desc_suffix": "to confirm deletion. Your learning data and login history cannot be recovered.",
+  "settings_confirm_text": "Confirmation Text",
+  "settings_confirm_delete": "Confirm Delete",
+  "settings_user_missing": "Current user not found",
+  "settings_password_requirements_first": "Please satisfy all password requirements first",
+  "settings_password_updated": "Password updated",
+  "settings_password_update_failed": "Password update failed",
+  "settings_nickname_length_error": "Nickname must be 2 to 24 characters",
+  "settings_nickname_format_error": "Nickname only supports letters, numbers, spaces, and _-.",
+  "settings_nickname_save_failed": "Failed to save nickname",
+  "settings_login_history_failed": "Failed to load login history",
+  "settings_delete_success": "Account deleted. Returning home...",
+  "settings_delete_failed": "Account deletion failed",
+  "settings_account_security": "Account & Security",
+  "settings_nickname": "Nickname",
+  "settings_email": "Email",
+  "settings_language_eyebrow": "Language",
+  "settings_language_title": "Interface Language / Native Language",
+  "settings_language_desc": "Manage the app language and your learning native language.",
+  "settings_interface_language": "Interface Language",
+  "settings_native_language": "Native Language",
+  "settings_feedback_eyebrow": "Feedback",
+  "settings_feedback_title": "Answer & Feedback Settings",
+  "settings_feedback_desc": "Control grading strictness, hints, and audio behavior.",
+  "settings_strictness_label": "Grading strictness",
+  "settings_strictness_strict": "Strict",
+  "settings_strictness_balanced": "Balanced",
+  "settings_strictness_friendly": "Friendly",
+  "settings_default_hints": "Default Hints",
+  "settings_show_pinyin": "Show pinyin by default",
+  "settings_show_meaning": "Show meanings by default",
+  "settings_show_grammar": "Show grammar hints by default",
+  "settings_ai_explanation": "Show AI explanation after mistakes",
+  "settings_ai_explanation_desc": "When an answer is wrong, immediately show explanation, error analysis, and more natural alternatives.",
+  "settings_auto_play_audio": "Auto-play audio",
+  "settings_auto_play_audio_desc": "Automatically play audio when entering questions or lesson content.",
+  "settings_playback_speed": "Pronunciation Speed",
+  "settings_speed_slow": "0.8x Slow",
+  "settings_speed_normal": "1.0x Standard",
+  "settings_speed_fast": "1.2x Faster",
+  "settings_notifications_eyebrow": "Notifications",
+  "settings_notifications_title": "Notifications & Reminders",
+  "settings_notifications_desc": "Manage study reminders, course updates, and account notifications.",
+  "settings_email_notifications": "Email notifications",
+  "settings_email_notifications_desc": "Control all email notifications.",
+  "settings_daily_reminder": "Daily study reminder",
+  "settings_daily_reminder_desc": "Remind you to study at a fixed time each day.",
+  "settings_review_time": "Review Reminder Time",
+  "settings_course_updates": "Course update reminders",
+  "settings_course_updates_desc": "Send reminders when new lessons or course changes are available.",
+  "settings_security_alerts": "Account security alerts",
+  "settings_security_alerts_desc": "Notify you about password changes, unusual logins, and security events.",
+  "settings_support_eyebrow": "Support",
+  "settings_support_title": "Help & Support",
+  "settings_support_desc": "Find help, feedback channels, and version information.",
+  "settings_faq": "FAQ",
+  "settings_faq_desc": "Help for accounts, learning flow, AI grading, and reminders.",
+  "settings_feedback_link": "Feedback",
+  "settings_feedback_link_desc": "Submit bugs, experience suggestions, and course content corrections.",
+  "settings_contact": "Contact",
+  "settings_contact_desc": "Support email, collaboration, and course communication.",
+  "settings_version": "Version & Release Notes",
+  "settings_version_desc": "View the current version and recent updates.",
+  "typing_intro": {
+    "back": "Back",
+    "finish": "Finish",
+    "badge": "Foundation · Typing",
+    "title": "Typing Chinese with pinyin",
+    "subtitle": "Set up an input method, type pronunciation, choose the right characters, and handle the small traps that beginners meet first.",
+    "expandLabel": "Show full steps",
+    "collapseLabel": "Show less",
+    "moreTipsLabel": "More tips",
+    "hideMoreTipsLabel": "Hide extra tips",
+    "enterHint": "Enter keeps raw letters for names, URLs, and English words.",
+    "typingFlowNotes": [
+      "ไม่ต้องใส่วรรณยุกต์",
+      "Space ยืนยันตัวเลือก",
+      "พิมพ์ทั้งวลีจะแม่นยำกว่า"
+    ],
+    "typingFlowSummary": "Pinyin → ตัวเลือก → อักษรจีน",
+    "noToneLabel": "ไม่ต้องใส่วรรณยุกต์",
+    "setupTitle": "Set up the Chinese keyboard once",
+    "setupLead": "You do not need a special physical keyboard. Add a Simplified Chinese Pinyin input method to your operating system, then switch to it when you want to type Chinese.",
+    "platforms": [
+      [
+        "Windows",
+        [
+          "เปิด Settings",
+          "ไปที่ Time & language",
+          "เปิด Language & region",
+          "เพิ่ม Chinese (Simplified)",
+          "ในตัวเลือกคีย์บอร์ด เลือก Microsoft Pinyin",
+          "สลับไปคีย์บอร์ดจีนจากปุ่มภาษาบนแถบงาน",
+          "ใน Microsoft Pinyin กด Shift เพื่อสลับโหมดจีน/อังกฤษ"
+        ]
+      ],
+      [
+        "macOS",
+        [
+          "เปิด System Settings",
+          "ไปที่ Keyboard",
+          "เปิด Input Sources",
+          "กด + แล้วเพิ่ม Chinese, Simplified Pinyin",
+          "ใช้ไอคอน input บนแถบเมนูหรือ Control + Space",
+          "พิมพ์ pinyin ในช่องข้อความ แล้วหน้าต่างคำ候補จะปรากฏ"
+        ]
+      ],
+      [
+        "โทรศัพท์",
+        [
+          "เปิดการตั้งค่าแป้นพิมพ์",
+          "เพิ่มแป้นพิมพ์ภาษาจีน",
+          "เลือก Pinyin หรือ Chinese Simplified Pinyin",
+          "เปิดแอปที่มีช่องพิมพ์ข้อความ",
+          "กดค้างปุ่มรูปโลกหรือปุ่มสลับแป้นพิมพ์",
+          "เลือกแป้นพิมพ์ Chinese Pinyin แล้วเริ่มพิมพ์"
+        ]
+      ]
+    ],
+    "flowTitle": "The everyday typing flow",
+    "flow": [
+      [
+        "พิมพ์ pinyin",
+        "พิมพ์เสียงโดยไม่ใส่วรรณยุกต์: nihao, xiexie, zhongwen. IME สมัยใหม่เข้าใจพยางค์และวลีทั้งชุด"
+      ],
+      [
+        "อ่านตัวเลือก",
+        "หน้าต่างตัวเลือกจะปรากฏ ตัวแรกมักถูก แต่ควรตรวจคำที่คล้ายกัน"
+      ],
+      [
+        "เลือก",
+        "Space เลือกตัวที่ไฮไลต์ ตัวเลขเลือกตัวเฉพาะ ปุ่มลูกศรเลื่อนตัวเลือก"
+      ],
+      [
+        "ยืนยันหรือเก็บอังกฤษไว้",
+        "Enter มักเก็บตัวอักษรเดิม เหมาะกับชื่อ URL และคำอังกฤษ"
+      ]
+    ],
+    "demoTitle": "Try these keystrokes",
+    "demos": [
+      [
+        "nihao",
+        "你好",
+        "พิมพ์คำทักทายทั้งหมด แล้วกด Space"
+      ],
+      [
+        "wo xiang xue zhongwen",
+        "我想学中文",
+        "พิมพ์ทั้งประโยคมักง่ายกว่าทีละตัวอักษรจีน"
+      ],
+      [
+        "nv",
+        "女",
+        "ใช้ v เมื่อ pinyin ต้องใช้ ü"
+      ],
+      [
+        "lü / lv",
+        "绿",
+        "ใน IME ส่วนใหญ่ lv จะได้ lü หลัง j/q/x ให้พิมพ์ u: ju, qu, xu"
+      ]
+    ],
+    "specialTitle": "The v = ü rule",
+    "specialBody": "Standard keyboards do not have a convenient ü key, and Mandarin pinyin does not use the letter v. That is why most pinyin input methods use v as the typing code for ü.",
+    "specialExamples": [
+      "nǚ → nv → 女",
+      "lǜ → lv → 绿",
+      "lüè → lve → 略"
+    ],
+    "skillsTitle": "Important habits",
+    "skills": [
+      [
+        "พิมพ์เป็นวลี ไม่ใช่ตัวเดี่ยว",
+        "“wo yao he shui” ให้บริบทมากกว่า “wo / yao / he / shui”"
+      ],
+      [
+        "ไม่ต้องใส่วรรณยุกต์ตอนพิมพ์",
+        "IME จีนทั่วไปใช้ตัวอักษร pinyin โดยไม่มีเครื่องหมายวรรณยุกต์"
+      ],
+      [
+        "ใช้อะพอสทรอฟีเมื่อกำกวม",
+        "ถ้าแบ่งพยางค์ผิดได้ ให้ใช้ xi'an สำหรับ 西安"
+      ],
+      [
+        "เรียนรู้การสลับเครื่องหมายวรรคตอน",
+        "โหมดจีนมักให้วรรคตอนจีน Windows ยังใช้ Ctrl + . ได้"
+      ],
+      [
+        "ระวังโหมด full-width",
+        "ถ้าตัวอักษรหรือวรรคตอนกว้างผิดปกติ ให้กลับเป็น half-width"
+      ],
+      [
+        "ให้ IME เรียนรู้",
+        "คำที่ใช้บ่อยจะค่อย ๆ ขยับขึ้นในรายการ"
+      ]
+    ],
+    "pitfallsTitle": "When something feels wrong",
+    "pitfalls": [
+      [
+        "ขึ้นแต่ตัวอักษร",
+        "อาจอยู่ในโหมดอังกฤษ ให้สลับเป็นโหมดจีนหรือคีย์บอร์ดที่ถูกต้อง"
+      ],
+      [
+        "ตัวอักษรจีนไม่ถูก",
+        "ใช้ตัวเลขหรือลูกศรเลือก候補อื่น พิมพ์วลียาวขึ้นจะช่วยได้"
+      ],
+      [
+        "คำที่มี ü ใช้ไม่ได้",
+        "ใช้ v: nv, lv, lve หลัง j/q/x ใช้ u"
+      ],
+      [
+        "วรรคตอนดูแปลก",
+        "อาจเป็นวรรคตอนจีนหรือโหมด full-width"
+      ]
+    ]
+  },
+  "pinyin_intro": {
+    "overview": "ภาพรวม",
+    "nativeHint": "คำแนะนำภาษาแม่",
+    "articulation": "วิธีออกเสียง",
+    "introTitle": "บทนำ",
+    "introDesc": "พยางค์ภาษาจีนมี 3 ส่วน: พยัญชนะต้น สระท้าย และวรรณยุกต์",
+    "initial": "พยัญชนะต้น",
+    "final": "สระท้าย",
+    "tone": "วรรณยุกต์",
+    "syllable": "พยางค์",
+    "initials": "พยัญชนะต้น",
+    "finals": "สระท้าย",
+    "exploreHint": "แตะเพื่อฟัง · เปิดกลุ่มเพื่อดู",
+    "detail": "รายละเอียด",
+    "tonesTitle": "วรรณยุกต์",
+    "tonesDesc": "ภาษาจีนเป็นภาษาวรรณยุกต์: พยางค์เดียวกันเมื่อเสียงต่างกัน ความหมายอาจต่างกันโดยสิ้นเชิง",
+    "toneNames": [
+      "สูงและเรียบ",
+      "เสียงขึ้น",
+      "ลงแล้วขึ้น",
+      "เสียงลง",
+      "เสียงเบา"
+    ],
+    "toneMeanings": [
+      "แม่",
+      "ป่าน",
+      "ม้า",
+      "ด่า",
+      "คำช่วยคำถาม"
+    ],
+    "neutralNote": "เสียงเบา (5) สั้นและไม่เน้น ปกติไม่เขียนเครื่องหมายวรรณยุกต์"
+  },
+  "hanzi_intro": {
+    "badge": "พื้นฐาน · ตัวอักษร",
+    "title": "อักษรจีนประกอบขึ้นอย่างไร",
+    "subtitle": "แผนที่จาก Basic หน้า 13-17: ดูรูปก่อน แล้วค่อยดูหมวดนำ นับเส้น และลำดับเส้น",
+    "readingOnly": "สร้างแบบจำการจำก่อน - ยังไม่ต้องท่องทั้งหมด",
+    "studyModel": {
+      "eyebrow": "วิธีมอง",
+      "title": "เจอตัวใหม่ ให้ถามสามข้อ",
+      "body": "มองตามลำดับ: รูปรวม ส่วนประกอบ แล้วเสียงอ่าน",
+      "steps": [
+        {
+          "title": "รูปร่าง",
+          "body": "ซ้าย-ขวา บน-ล่าง ล้อมรอบ หรือเดี่ยว?"
+        },
+        {
+          "title": "หมวดนำ",
+          "body": "ส่วนไหนอาจบอกความหมาย?"
+        },
+        {
+          "title": "เสียง",
+          "body": "เบาะแสเสียงอาจเปลี่ยนไป ตรวจด้วยพินอิน"
+        }
+      ]
+    },
+    "formation": {
+      "eyebrow": "ระบบตัวเขียน",
+      "title": "อักษรจีนไม่ใช่แค่รูปภาพเล็กๆ",
+      "body": "ตัวอักษรมักแทนหนึ่งพยางค์และหนึ่งหน่วยความหมาย หลายตัวรวมส่วนบอกความหมายกับเบาะแสเสียง",
+      "note": "",
+      "priority": {
+        "title": "สำคัญที่สุด: ความหมาย + เสียง",
+        "body": "สำหรับผู้เริ่มต้น แบบนี้มีประโยชน์กว่าการท่องหกหมวดเท่าๆ กัน",
+        "examples": [
+          {
+            "char": "河",
+            "parts": [
+              "氵 = water/liquid",
+              "可 = historical sound clue"
+            ],
+            "note": "Meaning relates to water; pinyin confirms hé."
+          },
+          {
+            "char": "饭",
+            "parts": [
+              "饣 = food",
+              "反 = historical sound clue"
+            ],
+            "note": "Meaning relates to eating; pronunciation is fàn."
+          },
+          {
+            "char": "妈",
+            "parts": [
+              "女 = person/identity",
+              "马 = historical sound clue"
+            ],
+            "note": "The sound clue is close, but the tone changes."
+          }
+        ]
+      },
+      "types": [
+        {
+          "key": "pictograph",
+          "pinyin": "xiàngxíng",
+          "glyph": "山",
+          "exampleKeys": [
+            "person",
+            "mountain",
+            "sun",
+            "moon",
+            "tree"
+          ],
+          "title": "รูปภาพ",
+          "description": "ตัวที่พัฒนาจากรูปสิ่งของจริง",
+          "glyphMeaning": "ภูเขา",
+          "examples": [
+            {
+              "char": "人",
+              "pinyin": "rén",
+              "meaning": "คน"
+            },
+            {
+              "char": "山",
+              "pinyin": "shān",
+              "meaning": "ภูเขา"
+            },
+            {
+              "char": "日",
+              "pinyin": "rì",
+              "meaning": "ดวงอาทิตย์"
+            },
+            {
+              "char": "月",
+              "pinyin": "yuè",
+              "meaning": "ดวงจันทร์"
+            },
+            {
+              "char": "木",
+              "pinyin": "mù",
+              "meaning": "ต้นไม้"
+            }
+          ],
+          "breakdowns": []
+        },
+        {
+          "key": "ideogram",
+          "pinyin": "zhǐshì",
+          "glyph": "上",
+          "exampleKeys": [
+            "above",
+            "below"
+          ],
+          "title": "สัญลักษณ์ง่าย",
+          "description": "เครื่องหมายง่ายๆ บอกตำแหน่งหรือความสัมพันธ์",
+          "glyphMeaning": "บน",
+          "examples": [
+            {
+              "char": "上",
+              "pinyin": "shàng",
+              "meaning": "บน"
+            },
+            {
+              "char": "下",
+              "pinyin": "xià",
+              "meaning": "ล่าง"
+            }
+          ],
+          "breakdowns": []
+        },
+        {
+          "key": "compound",
+          "pinyin": "huìyì",
+          "glyph": "明",
+          "exampleKeys": [
+            "bright",
+            "rest"
+          ],
+          "title": "รวมความหมาย",
+          "description": "ส่วนที่มีความหมายรวมกันเป็นความหมายใหม่",
+          "glyphMeaning": "สว่าง",
+          "examples": [
+            {
+              "char": "明",
+              "pinyin": "míng",
+              "meaning": "สว่าง"
+            },
+            {
+              "char": "休",
+              "pinyin": "xiū",
+              "meaning": "พัก"
+            }
+          ],
+          "breakdowns": [
+            {
+              "parts": [
+                {
+                  "char": "日",
+                  "pinyin": "rì",
+                  "meaning": "ดวงอาทิตย์"
+                },
+                {
+                  "char": "月",
+                  "pinyin": "yuè",
+                  "meaning": "ดวงจันทร์"
+                }
+              ],
+              "result": {
+                "char": "明",
+                "pinyin": "míng",
+                "meaning": "สว่าง"
+              }
+            },
+            {
+              "parts": [
+                {
+                  "char": "人",
+                  "pinyin": "rén",
+                  "meaning": "คน"
+                },
+                {
+                  "char": "木",
+                  "pinyin": "mù",
+                  "meaning": "ต้นไม้"
+                }
+              ],
+              "result": {
+                "char": "休",
+                "pinyin": "xiū",
+                "meaning": "พัก"
+              }
+            }
+          ]
+        },
+        {
+          "key": "semanticPhonetic",
+          "pinyin": "xíngshēng",
+          "glyph": "河",
+          "exampleKeys": [
+            "riverJiang",
+            "riverHe",
+            "meal",
+            "aunt"
+          ],
+          "title": "ความหมาย-เสียง",
+          "description": "ส่วนหนึ่งบอกความหมาย อีกส่วนบอกเสียงเก่า",
+          "glyphMeaning": "แม่น้ำ",
+          "examples": [
+            {
+              "char": "江",
+              "pinyin": "jiāng",
+              "meaning": "แม่น้ำ"
+            },
+            {
+              "char": "河",
+              "pinyin": "hé",
+              "meaning": "แม่น้ำ"
+            },
+            {
+              "char": "饭",
+              "pinyin": "fàn",
+              "meaning": "อาหาร"
+            },
+            {
+              "char": "姑",
+              "pinyin": "gū",
+              "meaning": "ป้า/น้า"
+            }
+          ],
+          "breakdowns": []
+        },
+        {
+          "key": "mutual",
+          "pinyin": "zhuǎnzhù",
+          "glyph": "老",
+          "exampleKeys": [
+            "old",
+            "test"
+          ],
+          "title": "อธิบายร่วม",
+          "description": "หมวดประวัติศาสตร์ของตัวที่เกี่ยวข้องกัน",
+          "glyphMeaning": "แก่",
+          "examples": [
+            {
+              "char": "老",
+              "pinyin": "lǎo",
+              "meaning": "แก่"
+            },
+            {
+              "char": "考",
+              "pinyin": "kǎo",
+              "meaning": "สอบ"
+            }
+          ],
+          "breakdowns": []
+        },
+        {
+          "key": "loan",
+          "pinyin": "jiǎjiè",
+          "glyph": "来",
+          "exampleKeys": [
+            "come",
+            "me"
+          ],
+          "title": "ยืมเสียง",
+          "description": "ยืมตัวที่เสียงคล้ายกันมาใช้",
+          "glyphMeaning": "มา",
+          "examples": [
+            {
+              "char": "来",
+              "pinyin": "lái",
+              "meaning": "มา"
+            },
+            {
+              "char": "我",
+              "pinyin": "wǒ",
+              "meaning": "ฉัน"
+            }
+          ],
+          "breakdowns": []
+        }
+      ]
+    },
+    "radicals": {
+      "eyebrow": "หมวดนำ",
+      "title": "หมวดนำช่วยค้นและจำ",
+      "body": "หมวดนำพื้นฐาน 40 ตัวจากหนังสือจัดเป็นการ์ดสั้นๆ",
+      "tip": "",
+      "items": [
+        {
+          "no": 1,
+          "radical": "人/亻",
+          "pinyin": "rén",
+          "examples": "今 · 他",
+          "meaning": "คน",
+          "hint": ""
+        },
+        {
+          "no": 2,
+          "radical": "刀/刂",
+          "pinyin": "dāo",
+          "examples": "分 · 到",
+          "meaning": "มีด",
+          "hint": ""
+        },
+        {
+          "no": 3,
+          "radical": "力",
+          "pinyin": "lì",
+          "examples": "加 · 助",
+          "meaning": "แรง",
+          "hint": ""
+        },
+        {
+          "no": 4,
+          "radical": "又",
+          "pinyin": "yòu",
+          "examples": "友 · 取",
+          "meaning": "มือ/อีกครั้ง",
+          "hint": ""
+        },
+        {
+          "no": 5,
+          "radical": "口",
+          "pinyin": "kǒu",
+          "examples": "叫 · 可",
+          "meaning": "ปาก",
+          "hint": ""
+        },
+        {
+          "no": 6,
+          "radical": "囗",
+          "pinyin": "wéi",
+          "examples": "回 · 因",
+          "meaning": "ล้อม",
+          "hint": ""
+        },
+        {
+          "no": 7,
+          "radical": "土",
+          "pinyin": "tǔ",
+          "examples": "在 · 坐",
+          "meaning": "ดิน",
+          "hint": ""
+        },
+        {
+          "no": 8,
+          "radical": "夕",
+          "pinyin": "xī",
+          "examples": "外 · 多",
+          "meaning": "ยามเย็น",
+          "hint": ""
+        },
+        {
+          "no": 9,
+          "radical": "大",
+          "pinyin": "dà",
+          "examples": "天 · 太",
+          "meaning": "ใหญ่",
+          "hint": ""
+        },
+        {
+          "no": 10,
+          "radical": "女",
+          "pinyin": "nǚ",
+          "examples": "婆 · 好",
+          "meaning": "ผู้หญิง",
+          "hint": ""
+        },
+        {
+          "no": 11,
+          "radical": "子",
+          "pinyin": "zǐ",
+          "examples": "字 · 孩",
+          "meaning": "เด็ก",
+          "hint": ""
+        },
+        {
+          "no": 12,
+          "radical": "寸",
+          "pinyin": "cùn",
+          "examples": "寺 · 封",
+          "meaning": "หน่วยวัด",
+          "hint": ""
+        },
+        {
+          "no": 13,
+          "radical": "小",
+          "pinyin": "xiǎo",
+          "examples": "少 · 尖",
+          "meaning": "เล็ก",
+          "hint": ""
+        },
+        {
+          "no": 14,
+          "radical": "工",
+          "pinyin": "gōng",
+          "examples": "左 · 差",
+          "meaning": "งาน",
+          "hint": ""
+        },
+        {
+          "no": 15,
+          "radical": "幺",
+          "pinyin": "yāo",
+          "examples": "幻 · 幼",
+          "meaning": "เล็กมาก",
+          "hint": ""
+        },
+        {
+          "no": 16,
+          "radical": "弓",
+          "pinyin": "gōng",
+          "examples": "引 · 弟",
+          "meaning": "ธนู",
+          "hint": ""
+        },
+        {
+          "no": 17,
+          "radical": "心/忄",
+          "pinyin": "xīn",
+          "examples": "想 · 忙",
+          "meaning": "ใจ",
+          "hint": ""
+        },
+        {
+          "no": 18,
+          "radical": "戈",
+          "pinyin": "gē",
+          "examples": "我 · 或",
+          "meaning": "อาวุธ",
+          "hint": ""
+        },
+        {
+          "no": 19,
+          "radical": "手/扌",
+          "pinyin": "shǒu",
+          "examples": "拿 · 打",
+          "meaning": "มือ",
+          "hint": ""
+        },
+        {
+          "no": 20,
+          "radical": "日",
+          "pinyin": "rì",
+          "examples": "早 · 明",
+          "meaning": "ดวงอาทิตย์",
+          "hint": ""
+        },
+        {
+          "no": 21,
+          "radical": "月",
+          "pinyin": "yuè",
+          "examples": "期 · 朗",
+          "meaning": "ดวงจันทร์/ร่างกาย",
+          "hint": ""
+        },
+        {
+          "no": 22,
+          "radical": "木",
+          "pinyin": "mù",
+          "examples": "李 · 杯",
+          "meaning": "ไม้",
+          "hint": ""
+        },
+        {
+          "no": 23,
+          "radical": "水/氵",
+          "pinyin": "shuǐ",
+          "examples": "河 · 洗",
+          "meaning": "น้ำ",
+          "hint": ""
+        },
+        {
+          "no": 24,
+          "radical": "火/灬",
+          "pinyin": "huǒ",
+          "examples": "烧 · 热",
+          "meaning": "ไฟ",
+          "hint": ""
+        },
+        {
+          "no": 25,
+          "radical": "田",
+          "pinyin": "tián",
+          "examples": "男 · 留",
+          "meaning": "นา",
+          "hint": ""
+        },
+        {
+          "no": 26,
+          "radical": "目",
+          "pinyin": "mù",
+          "examples": "看 · 睡",
+          "meaning": "ตา",
+          "hint": ""
+        },
+        {
+          "no": 27,
+          "radical": "示/礻",
+          "pinyin": "shì",
+          "examples": "票 · 社",
+          "meaning": "แสดง",
+          "hint": ""
+        },
+        {
+          "no": 28,
+          "radical": "糸/纟",
+          "pinyin": "mì",
+          "examples": "素 · 红",
+          "meaning": "ไหม",
+          "hint": ""
+        },
+        {
+          "no": 29,
+          "radical": "耳",
+          "pinyin": "ěr",
+          "examples": "聋 · 聊",
+          "meaning": "หู",
+          "hint": ""
+        },
+        {
+          "no": 30,
+          "radical": "衣/衤",
+          "pinyin": "yī",
+          "examples": "袋 · 衫",
+          "meaning": "เสื้อผ้า",
+          "hint": ""
+        },
+        {
+          "no": 31,
+          "radical": "言/讠",
+          "pinyin": "yán",
+          "examples": "誓 · 话",
+          "meaning": "คำพูด",
+          "hint": ""
+        },
+        {
+          "no": 32,
+          "radical": "贝",
+          "pinyin": "bèi",
+          "examples": "贵 · 财",
+          "meaning": "มูลค่า",
+          "hint": ""
+        },
+        {
+          "no": 33,
+          "radical": "走",
+          "pinyin": "zǒu",
+          "examples": "趣 · 起",
+          "meaning": "เดิน",
+          "hint": ""
+        },
+        {
+          "no": 34,
+          "radical": "足",
+          "pinyin": "zú",
+          "examples": "跳 · 跑",
+          "meaning": "เท้า",
+          "hint": ""
+        },
+        {
+          "no": 35,
+          "radical": "金/钅",
+          "pinyin": "jīn",
+          "examples": "鉴 · 银",
+          "meaning": "โลหะ",
+          "hint": ""
+        },
+        {
+          "no": 36,
+          "radical": "门",
+          "pinyin": "mén",
+          "examples": "间 · 闷",
+          "meaning": "ประตู",
+          "hint": ""
+        },
+        {
+          "no": 37,
+          "radical": "隹",
+          "pinyin": "zhuī",
+          "examples": "难 · 集",
+          "meaning": "นก",
+          "hint": ""
+        },
+        {
+          "no": 38,
+          "radical": "雨",
+          "pinyin": "yǔ",
+          "examples": "雪 · 雷",
+          "meaning": "ฝน",
+          "hint": ""
+        },
+        {
+          "no": 39,
+          "radical": "食/饣",
+          "pinyin": "shí",
+          "examples": "餐 · 饭",
+          "meaning": "อาหาร",
+          "hint": ""
+        },
+        {
+          "no": 40,
+          "radical": "马",
+          "pinyin": "mǎ",
+          "examples": "骑 · 驾",
+          "meaning": "ม้า",
+          "hint": ""
+        }
+      ]
+    },
+    "structures": {
+      "eyebrow": "โครงสร้าง",
+      "title": "อ่านผังตัวก่อน",
+      "body": "เป้าหมายคือเห็นว่าตัวอักษรมาจากบล็อกใดบ้าง",
+      "items": [
+        {
+          "label": "独体",
+          "sketch": "unitary",
+          "examples": "上 · 水 · 人 · 女 · 山",
+          "type": "เดี่ยว"
+        },
+        {
+          "label": "左右",
+          "sketch": "leftRight",
+          "examples": "忙 · 唱 · 便 · 汉 · 都",
+          "type": "ซ้าย-ขวา"
+        },
+        {
+          "label": "上下",
+          "sketch": "topBottom",
+          "examples": "李 · 字 · 念 · 想 · 笔",
+          "type": "บน-ล่าง"
+        },
+        {
+          "label": "半包围",
+          "sketch": "semiEnclosing",
+          "examples": "同 · 周 · 问 · 间 · 风",
+          "type": "ล้อมบางส่วน"
+        },
+        {
+          "label": "全包围",
+          "sketch": "enclosing",
+          "examples": "回 · 因 · 国 · 图 · 圆",
+          "type": "ล้อมรอบ"
+        },
+        {
+          "label": "左中右",
+          "sketch": "horizontalTrisection",
+          "examples": "班 · 街 · 辩 · 粥",
+          "type": "ซ้าย-กลาง-ขวา"
+        },
+        {
+          "label": "上中下",
+          "sketch": "verticalTrisection",
+          "examples": "鼻 · 幕 · 曼",
+          "type": "บน-กลาง-ล่าง"
+        },
+        {
+          "label": "左下包围",
+          "sketch": "leftBottomEnclosing",
+          "examples": "这 · 起 · 过 · 道 · 造",
+          "type": "ล้อมซ้ายล่าง"
+        },
+        {
+          "label": "左上包围",
+          "sketch": "leftTopEnclosing",
+          "examples": "床 · 麻 · 病 · 历 · 屋",
+          "type": "ล้อมซ้ายบน"
+        }
+      ]
+    },
+    "strokes": {
+      "eyebrow": "เส้นพื้นฐาน",
+      "title": "เส้นคือการเคลื่อนไหวเล็กที่สุด",
+      "body": "ชื่อเส้นช่วยจำแนกและค้นตัวอักษร",
+      "note": "",
+      "items": [
+        {
+          "mark": "丶",
+          "name": "点 diǎn",
+          "examples": "小 · 六",
+          "description": "จุด"
+        },
+        {
+          "mark": "一",
+          "name": "横 héng",
+          "examples": "一 · 六",
+          "description": "แนวนอน"
+        },
+        {
+          "mark": "丨",
+          "name": "竖 shù",
+          "examples": "十 · 中",
+          "description": "แนวตั้ง"
+        },
+        {
+          "mark": "丿",
+          "name": "撇 piě",
+          "examples": "人 · 大",
+          "description": "ลงซ้าย"
+        },
+        {
+          "mark": "㇏",
+          "name": "捺 nà",
+          "examples": "八 · 人",
+          "description": "ลงขวา"
+        },
+        {
+          "mark": "㇀",
+          "name": "提 tí",
+          "examples": "我 · 江",
+          "description": "ยกขึ้นขวา"
+        },
+        {
+          "mark": "乛",
+          "name": "横钩 hénggōu",
+          "examples": "你 · 字",
+          "description": "ขีดนอนมีตะขอ"
+        },
+        {
+          "mark": "亅",
+          "name": "竖钩 shùgōu",
+          "examples": "小 · 你",
+          "description": "ขีดตั้งมีตะขอ"
+        },
+        {
+          "mark": "㇂",
+          "name": "斜钩 xiégōu",
+          "examples": "我 · 戈",
+          "description": "ตะขอเฉียง"
+        },
+        {
+          "mark": "𠃍",
+          "name": "横折 héngzhé",
+          "examples": "五 · 口",
+          "description": "ขีดนอนแล้วหัก"
+        },
+        {
+          "mark": "㇄",
+          "name": "竖折 shùzhé",
+          "examples": "七 · 亡",
+          "description": "ขีดตั้งแล้วหัก"
+        }
+      ]
+    },
+    "strokeOrder": {
+      "eyebrow": "ลำดับเส้น",
+      "title": "ลำดับเส้นทำให้รูปมั่นคง",
+      "body": "ช่วยนับเส้น ค้นพจนานุกรม และเข้าใจสมดุล",
+      "note": "",
+      "rules": [
+        {
+          "title": "ซ้ายไปขวา",
+          "example": "Examples: 川, 人",
+          "steps": [
+            "left",
+            "middle",
+            "right"
+          ]
+        },
+        {
+          "title": "บนลงล่าง",
+          "example": "Example: 三",
+          "steps": [
+            "一",
+            "二",
+            "三"
+          ]
+        },
+        {
+          "title": "แนวนอนก่อนแนวตั้ง",
+          "example": "Example: 十",
+          "steps": [
+            "一",
+            "十"
+          ]
+        },
+        {
+          "title": "ด้านนอกก่อนด้านใน",
+          "example": "Example: 月",
+          "steps": [
+            "outside",
+            "inside"
+          ]
+        },
+        {
+          "title": "กลางก่อนสองข้าง",
+          "example": "Example: 小",
+          "steps": [
+            "亅",
+            "丿",
+            "丶"
+          ]
+        },
+        {
+          "title": "ด้านในก่อนปิด",
+          "example": "Examples: 日, 回",
+          "steps": [
+            "frame",
+            "inside",
+            "close"
+          ]
+        }
+      ]
+    },
+    "typing": {
+      "title": "เป้าหมาย: จำ อ่าน และพิมพ์",
+      "p1": "การเขียนมือสำคัญ แต่คอร์สนี้เน้น <strong>อ่าน ฟัง พูด และพิมพ์ด้วยพินอิน</strong>",
+      "p2": "สร้างภาพจำก่อน แล้วใช้พินอินกับเสียงอ่านและการพิมพ์"
+    }
+  }
+}
