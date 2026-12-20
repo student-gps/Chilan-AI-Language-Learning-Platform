@@ -485,17 +485,18 @@ def sync_lesson_data(
 
     course_id, lesson_id, lesson_metadata = _normalize_db_ids(data, lesson_metadata, sync_context)
     title = lesson_metadata.get("title")
+    sync_pipeline = str((sync_context or {}).get("pipeline") or data.get("pipeline_id") or "").strip().lower()
+    localization = data.get("localization", {}) if isinstance(data.get("localization"), dict) else {}
+    sync_lang = str((sync_context or {}).get("lang") or localization.get("target_lang") or lesson_metadata.get("target_lang") or "").strip().lower()
+    is_integrated_chinese = _is_integrated_chinese_pipeline(sync_pipeline) or (course_id == INTEGRATED_CHINESE_DEFAULT_COURSE_ID and not sync_pipeline)
+    default_target_lang = "zh" if is_integrated_chinese else "en"
+    default_support_lang = (sync_lang or "en") if is_integrated_chinese else "zh"
+
     practice_defaults = {
-        "course_target_language": data.get("target_language") or lesson_metadata.get("target_language"),
-        "course_support_language": data.get("support_language") or lesson_metadata.get("support_language") or lesson_metadata.get("source_language"),
-        "feedback_language": data.get("support_language") or lesson_metadata.get("support_language") or lesson_metadata.get("source_language"),
+        "course_target_language": data.get("target_language") or lesson_metadata.get("target_language") or default_target_lang,
+        "course_support_language": data.get("support_language") or lesson_metadata.get("support_language") or lesson_metadata.get("source_language") or default_support_lang,
+        "feedback_language": data.get("support_language") or lesson_metadata.get("support_language") or lesson_metadata.get("source_language") or default_support_lang,
     }
-    if not practice_defaults["course_target_language"]:
-        practice_defaults["course_target_language"] = "en"
-    if not practice_defaults["course_support_language"]:
-        practice_defaults["course_support_language"] = "zh"
-    if not practice_defaults["feedback_language"]:
-        practice_defaults["feedback_language"] = practice_defaults["course_support_language"]
 
     conn = None
     cur = None

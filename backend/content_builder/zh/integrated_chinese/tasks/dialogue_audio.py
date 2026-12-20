@@ -104,13 +104,30 @@ class Task4BLessonAudioRenderer:
         sentence_gap_ms: int = 300,
         poll_interval_seconds: int = 3,
         request_timeout_seconds: int = 60,
+        provider: str | None = None,
     ):
+        raw_provider = (
+            provider
+            or get_env("TTS_FORCE_PROVIDER")
+            or get_env("TTS_DIALOGUE_PROVIDER")
+            or get_env("TTS_LESSON_AUDIO_PROVIDER_ZH")
+            or get_env("TTS_LESSON_AUDIO_PROVIDER")
+            or "tencent_tts"
+        ).strip().lower()
+        if raw_provider in {"voicestudio", "omnivoice"}:
+            self.provider = "voicestudio"
+        elif raw_provider in {"tencent", "tencent_tts"}:
+            self.provider = "tencent_tts"
+        else:
+            self.provider = raw_provider or "tencent_tts"
+
         self.secret_id = (secret_id or get_env("TTS_TENCENT_SECRET_ID", default="") or "").strip()
         self.secret_key = (secret_key or get_env("TTS_TENCENT_SECRET_KEY", default="") or "").strip()
         self.voice_type = voice_type or get_env_int("TTS_TENCENT_DEFAULT_VOICE_TYPE", default=301001)
         self.role_voice_map = self._load_role_voice_map()
+        self.voicestudio_role_map = self._load_voicestudio_role_map()
         self.codec = codec
-        self.sample_rate = sample_rate
+        self.sample_rate = 24000 if (self.provider == "voicestudio" and sample_rate == 16000) else sample_rate
         self.speed = speed if speed is not None else get_env_float("TTS_TENCENT_SPEED", default=-0.2)
         self.volume = volume
         self.model_type = model_type
@@ -119,6 +136,7 @@ class Task4BLessonAudioRenderer:
         self.sentence_gap_ms = get_env_int("TTS_TENCENT_SENTENCE_GAP_MS", default=sentence_gap_ms)
         self.poll_interval_seconds = poll_interval_seconds
         self.request_timeout_seconds = request_timeout_seconds
+        self._voicestudio_client = None
 
     def _require_credentials(self):
         if not self.secret_id or not self.secret_key:
@@ -144,6 +162,32 @@ class Task4BLessonAudioRenderer:
             except (TypeError, ValueError):
                 continue
         return role_map
+
+    def _load_voicestudio_role_map(self) -> dict[str, str]:
+        raw = (get_env("TTS_VOICESTUDIO_IC_ROLE_MAP_JSON", default="") or "").strip()
+        if not raw:
+            return {}
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError:
+            return {}
+        if not isinstance(parsed, dict):
+            return {}
+        return {str(k).strip(): str(v).strip() for k, v in parsed.items() if str(k).strip() and str(v).strip()}
+
+    def _get_voicestudio_client(self):
+        if self._voicestudio_client is None:
+            from content_builder.core.voicestudio_client import VoiceStudioClient
+            self._voicestudio_client = VoiceStudioClient()
+        return self._voicestudio_client
+
+    def _resolve_voicestudio_profile(self, role: str, voice_type: int) -> str:
+        cleaned_role = (role or "").strip()
+        if cleaned_role and cleaned_role in self.voicestudio_role_map:
+            return self.voicestudio_role_map[cleaned_role]
+        from content_builder.core.voicestudio_client import VoiceProfileRegistry
+        registry = VoiceProfileRegistry()
+        return registry.ic_profile_for_tencent_voice(voice_type).profile_key
 
     def _sha256_hex(self, value: str) -> str:
         return hashlib.sha256(value.encode("utf-8")).hexdigest()
@@ -301,7 +345,7 @@ class Task4BLessonAudioRenderer:
                 "lesson_id": lesson_metadata.get("lesson_id"),
                 "course_id": lesson_metadata.get("course_id"),
                 "lesson_title": lesson_metadata.get("title", ""),
-                "provider": "tencent_tts",
+                "provider": self.provider,
                 "mode": "full_dialogue_audio",
                 "voice_type": self.voice_type,
                 "codec": self.codec,
@@ -381,20 +425,23 @@ class Task4BLessonAudioRenderer:
 
             concat_manifest.write_text("\n".join(lines), encoding="utf-8")
 
+            concat_cmd = [
+                "ffmpeg",
+                "-y",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                str(concat_manifest),
+            ]
+            if self.provider == "voicestudio":
+                concat_cmd.extend(["-ar", str(self.sample_rate), "-ac", "1", "-c:a", "libmp3lame", "-b:a", "128k"])
+            else:
+                concat_cmd.extend(["-c", "copy"])
+            concat_cmd.append(str(output_path))
             subprocess.run(
-                [
-                    "ffmpeg",
-                    "-y",
-                    "-f",
-                    "concat",
-                    "-safe",
-                    "0",
-                    "-i",
-                    str(concat_manifest),
-                    "-c",
-                    "copy",
-                    str(output_path),
-                ],
+                concat_cmd,
                 check=True,
                 capture_output=True,
                 text=True,
@@ -495,30 +542,69 @@ class Task4BLessonAudioRenderer:
             source_text = item["source_text"]
             role = item.get("role", "")
             voice_type = self._resolve_voice_type(role)
-            signature = fingerprint({"text": source_text, "voice": voice_type, "codec": self.codec,
-                "sample_rate": self.sample_rate, "speed": self.speed, "volume": self.volume,
-                "model": self.model_type, "primary_language": self.primary_language})[:16]
+            voice_profile = (
+                self._resolve_voicestudio_profile(role, voice_type)
+                if self.provider == "voicestudio"
+                else ""
+            )
+            if self.provider == "voicestudio":
+                vs_client = self._get_voicestudio_client()
+                from content_builder.core.voicestudio_client import tencent_speed_to_speed
+                vs_speed = tencent_speed_to_speed(self.speed)
+                signature = fingerprint({
+                    "provider": "voicestudio",
+                    "text": source_text,
+                    "voice_profile": voice_profile,
+                    "codec": self.codec,
+                    "sample_rate": self.sample_rate,
+                    "speed": vs_speed,
+                    "recipe": vs_client.recipe_metadata(),
+                })[:16]
+            else:
+                signature = fingerprint({"text": source_text, "voice": voice_type, "codec": self.codec,
+                    "sample_rate": self.sample_rate, "speed": self.speed, "volume": self.volume,
+                    "model": self.model_type, "primary_language": self.primary_language})[:16]
             filename = f"lesson{lesson_metadata.get('lesson_id')}_line{line_ref}_{signature}.{self.codec}"
             audio_file = output_dir / filename
             response = {}
             sentence_duration_seconds = self._probe_audio_duration_seconds(audio_file) if audio_file.is_file() else 0
             if sentence_duration_seconds <= 0:
-                print(f"  [Tencent TTS] line {line_ref} | role={role or 'N/A'} | voice={voice_type}: {source_text}")
-                response = self._text_to_voice(text=source_text,
-                    session_id=f"lesson-{lesson_metadata.get('lesson_id', 'unknown')}-line-{line_ref}",
-                    enable_subtitle=enable_subtitle, voice_type=voice_type)
-                audio_base64 = response.get("Audio", "") if isinstance(response.get("Audio"), str) else ""
-                if not audio_base64:
-                    raise RuntimeError(f"Tencent TextToVoice returned no audio for line {line_ref}")
-                temporary = audio_file.with_suffix(".tmp." + self.codec)
-                try:
-                    temporary.write_bytes(base64.b64decode(audio_base64, validate=True))
-                    sentence_duration_seconds = self._probe_audio_duration_seconds(temporary)
-                    if sentence_duration_seconds <= 0:
-                        raise ValueError(f"Unreadable TTS audio for line {line_ref}")
-                    temporary.replace(audio_file)
-                finally:
-                    temporary.unlink(missing_ok=True)
+                if self.provider == "voicestudio":
+                    print(f"  [VoiceStudio ZH TTS] line {line_ref} | role={role or 'N/A'} | voice={voice_profile}: {source_text}")
+                    temporary = audio_file.with_suffix(".tmp." + self.codec)
+                    try:
+                        vs_client.synthesize(
+                            source_text,
+                            temporary,
+                            voice=voice_profile,
+                            language="zh",
+                            speed=vs_speed,
+                            response_format=self.codec,
+                            sample_rate=self.sample_rate,
+                        )
+                        sentence_duration_seconds = self._probe_audio_duration_seconds(temporary)
+                        if sentence_duration_seconds <= 0:
+                            raise ValueError(f"Unreadable VoiceStudio audio for line {line_ref}")
+                        temporary.replace(audio_file)
+                    finally:
+                        temporary.unlink(missing_ok=True)
+                else:
+                    print(f"  [Tencent TTS] line {line_ref} | role={role or 'N/A'} | voice={voice_type}: {source_text}")
+                    response = self._text_to_voice(text=source_text,
+                        session_id=f"lesson-{lesson_metadata.get('lesson_id', 'unknown')}-line-{line_ref}",
+                        enable_subtitle=enable_subtitle, voice_type=voice_type)
+                    audio_base64 = response.get("Audio", "") if isinstance(response.get("Audio"), str) else ""
+                    if not audio_base64:
+                        raise RuntimeError(f"Tencent TextToVoice returned no audio for line {line_ref}")
+                    temporary = audio_file.with_suffix(".tmp." + self.codec)
+                    try:
+                        temporary.write_bytes(base64.b64decode(audio_base64, validate=True))
+                        sentence_duration_seconds = self._probe_audio_duration_seconds(temporary)
+                        if sentence_duration_seconds <= 0:
+                            raise ValueError(f"Unreadable TTS audio for line {line_ref}")
+                        temporary.replace(audio_file)
+                    finally:
+                        temporary.unlink(missing_ok=True)
             sentence_audio_files.append(audio_file)
             start_time_seconds = round(timeline_cursor_seconds, 3)
             end_time_seconds = round(start_time_seconds + sentence_duration_seconds, 3)
@@ -526,12 +612,12 @@ class Task4BLessonAudioRenderer:
             object_key = f"zh/audio/{lesson_folder}/sentences/{filename}"
             audio_url = ""
 
-            rendered_items.append({
+            rendered_item = {
                 "line_ref": line_ref,
                 "role": item.get("role", ""),
                 "hanzi": item.get("hanzi", ""),
                 "source_text": source_text,
-                "provider": "tencent_tts",
+                "provider": self.provider,
                 "mode": "sentence_audio",
                 "voice_type": voice_type,
                 "codec": self.codec,
@@ -547,7 +633,10 @@ class Task4BLessonAudioRenderer:
                 "object_key": object_key,
                 "local_audio_file": str(audio_file),
                 "subtitles": response.get("Subtitles", []) if isinstance(response.get("Subtitles"), list) else [],
-            })
+            }
+            if voice_profile:
+                rendered_item["voice_profile"] = voice_profile
+            rendered_items.append(rendered_item)
             timeline_cursor_seconds = end_time_seconds
             if self.sentence_gap_ms > 0 and item != items[-1]:
                 timeline_cursor_seconds = round(timeline_cursor_seconds + (self.sentence_gap_ms / 1000), 3)
@@ -587,7 +676,7 @@ class Task4BLessonAudioRenderer:
                 "lesson_id": lesson_metadata.get("lesson_id"),
                 "course_id": lesson_metadata.get("course_id"),
                 "lesson_title": lesson_metadata.get("title", ""),
-                "provider": "tencent_tts",
+                "provider": self.provider,
                 "mode": "sentence_audio",
                 "default_voice_type": self.voice_type,
                 "role_voice_map": self.role_voice_map,

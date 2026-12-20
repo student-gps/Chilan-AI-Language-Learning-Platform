@@ -26,23 +26,37 @@ flowchart LR
 
 简繁双版只保留一份简体正文。忽略目录、页码、页眉页脚、注脚上标、版权信息和重复的繁体版本。正确保留正文里的真实数字与标点。输入采用明确的单课 PDF；不猜测扫描版本的页码。`source_manifest` 保存原文件位置与 SHA-256，原始 PDF 保留在原位置，便于复查和重跑。
 
-## 教学与题目
+## 教学与题目（定型规范 v2）
 
-- 顺序为课文理解、词语与用法、教材语法、总结。每页围绕一个可解释的教学点；长句由讲稿阶段按自然停顿拆分，各有独立旁白，渲染器不复制整段旁白来凑页数。
-- 正文覆盖依据原句与可见教学内容，不能靠旁白提到一句话或填写一个行号替代。
-- 新内容必须带语法与 Language Notes 的来源引用。旧 JSON 没有引用时报告“未核实”，不会自动补造已覆盖记录。
-- 屏幕文字只放句子、拼音、翻译、结构、对比或简短教学提示。`visual_notes` 是制作备注，不进入教学图片。
-- 使用现有题型：识义、中文表达、中文口语、听写。题目需有唯一课号和题号、明确提示、非空参考答案；完全重复题报告复查。
-- 听写答案和 `line_ref` 从原始课文素材确定。LLM 提供的错误行号会被纠正；教材中不存在的答案会被拒绝。
-- 内容检查通过后才更新词汇记忆和生成媒体。空题库、缺例句拼音、空语法说明、漏正文、未知模板均阻止流程继续。
-- 默认不生成当前静态课程未使用的情景演绎分镜。需要演绎资产时，在 `Task3LessonVideoPlanner.run()` 中显式启用 `include_dramatization`。
+- **讲解结构（`narration_beats`）**：每页旁白统一采用原子节拍数组 `narration_beats`（`explain` / `target` / `prompt`），编译期自动生成兼容 `narration_track.subtitle_<lang>`。**严禁**在 `explain` / `prompt` 中混入裸汉字、带声调拼音、圆括号、破折号、省略号或 `[zh:...]` 内联标记，彻底消除句中硬切（兼容英文及日/韩等 SOV 学习者语序）。
+- **讲解风格（细致课堂）**：
+  - **首现拆词，复现免拆**：本课首次出现的核心新词/合成词每页挑 1 个拆读 2–3 个组成字/部件（单字 `rate: "normal"`），说明构词逻辑；复现词、回应句及同批相邻页不再重复拆读。
+  - **防结尾孤立复读**：每个 `target` 必须由前一句 `explain` 或 `prompt` 引出，普通页以自然收束的 `explain` 句结尾（`trailing_orphan_target` 与 `duplicate_target_without_prompt` 自动拦截）。
+  - **互动克制**：`prompt` 节拍每课控制在 3–5 页（仅核心高频句/易错对比），禁止每页结尾机械重复 `"Try saying..."`。
+  - **时长校准**：按 VoiceStudio / OmniVoice 实测语速估算（EN `3.20` 词/秒、ZH `3.8` slow / `4.4` normal 字/秒），实测均长约 **20–28 秒/页**。
+  - **跨批/跨课记忆**：通过 `Teaching Brief` 单一归属规划 + 接入 `prior_memory`（区分 `new` / `recycled`）+ 跨批滚动 `already_explained_summary` + 整课 `glossary` 术语表。
+- **默认 LLM**：内容文案与题库重写默认使用 **DeepSeek**（`LLM_CONTENT_PROVIDER=deepseek`，`LLM_CONTENT_DEEPSEEK_MODEL_ID=deepseek-chat`，[llm_providers.py](file:///d:/Chilan/backend/content_builder/core/llm_providers.py)）；PDF 多模态抽取仍需支持文件的模型。
+- **题库范围（精简定型）**：
+  - **永久下线**：语法练习素材提取（Task 2.2b）、语法句翻译题（旧 Task 2.3b）和语音口语题（`EN_TO_CN_SPEAK` / ASR）。
+  - **正式保留 3 类**：
+    1. 词汇双向题（`CN_TO_EN` + `EN_TO_CN`，**`EN_TO_CN` 题干不带拼音前缀**）
+    2. **课文原文核心表达双向翻译**（`metadata.source = "dialogue_key_line"`，每课从原文对话精选 3–5 条完整高价值短句，双向生成 `CN_TO_EN` + `EN_TO_CN`）
+    3. 课文原句听写题（`CN_LISTEN_WRITE`，绑定真实课文音频 `line_ref`）
+- **覆盖与门禁**：
+  - 顺序为课文理解、词语与用法、教材语法、总结；语法页（`teaching_materials.grammar_sections`）独立于题库保留。
+  - 正文覆盖依据原句与可见教学内容，不能靠旁白提到一句话或填写一个行号替代。
+  - 屏幕文字只放句子、拼音、翻译、结构、对比或简短教学提示。`visual_notes` 是制作备注，不进入教学图片。
+  - 听写答案和 `line_ref` 从原始课文素材确定。LLM 提供的错误行号会被纠正；教材中不存在的答案会被拒绝。
+  - 内容检查通过后才更新词汇记忆和生成媒体。空题库、缺例句拼音、空语法说明、漏正文、未知模板均阻止流程继续。
+  - 默认不生成当前静态课程未使用的情景演绎分镜。需要演绎资产时，在 `Task3LessonVideoPlanner.run()` 中显式启用 `include_dramatization`。
 
-## 语音、字幕与画面
+## 语音、字幕与画面（VoiceStudio / OmniVoice 定型）
 
+- **旁白引擎**：统一使用 **VoiceStudio / OmniVoice**（`TTS_FORCE_PROVIDER=voicestudio`，`TTS_VOICESTUDIO_MODEL=omnivoice`），按 `narration_beats` 逐拍独立合成，支持语义化 `pause_after_ms` 停顿与 12–15ms 边缘淡入淡出。
+- **中文示范音色与响度对齐**：`target` 示范默认统一使用柔和自然的 **`chilan_narrator_zh`**（`slow=0.88x` / `normal=0.96x`，弃用偏播音慢读腔的 `chilan_narrator_zh_slow`）；拼接阶段按 `ffmpeg volumedetect` 逐条对齐至 **`-20.0 dB`**（带 `alimiter` 限幅器），消除中英文音量跳变。
+- **共享缓存与容错**：`target` 节拍缓存提升至跨语言/跨课共享目录 `artifacts/tts_target_cache/<lang>/`（键含 `voice` / `rate` / `text` / `model`）；本地 HTTP 合成内置 `_call_voicestudio_with_retry`（`3s/8s/15s/30s` 退避重试，防 Windows `ConnectionResetError 10054`）。
 - 课文使用固定角色音色；同一人保持同一音色。语音文件指纹包含文本、音色、语速、编码等设置，可以复用同一请求的有效录音。
-- 英文讲解中的中文发音采用 `[zh:汉字]`。拼音用于视觉阅读，不能用带声调拼音替代中文 TTS。多语版本保留中文发音片段，翻译缺字段会失败。
-- 旁白按句生成，记录实测时间。页面时长使用实际语音时长加短尾停顿。字幕起止不得越界、倒序或重叠，文本条数必须与实测时间一致。
-- TTS 保留按文本和声音设置缓存的逐句录音。中断后复用成功句子，再完成剩余请求。主音轨成功合成后才原子替换旧文件。
+- 旁白按拍生成，记录实测时间。页面时长使用实际语音时长加短尾停顿。字幕起止不得越界、倒序或重叠，文本条数必须与实测时间一致。
 - 幻灯片使用独立静态组件，不从视频动画的某一帧截图。导出边界剔除旁白、字幕和制作备注，模板外层也禁用字幕。字幕留在 JSON，由播放器按时间轴显示。
 - 每课只打包一次 Remotion，并复用一个浏览器导出全部页面。正式渲染失败会报错；`--renderer svg` 仅供显式诊断，不通过正式媒体验收。
 - 图片输出 1920×1080、WebP q85；交付分页音频为 MP3、单声道、24 kHz、40 kbps。生成时直接编码，避免对同一 MP3 反复有损压缩。
@@ -98,6 +112,9 @@ python -m content_builder.zh.integrated_chinese.workflow check --lesson 101 --me
 
 # 内容和媒体已经核对，显式执行发布
 python -m content_builder.zh.integrated_chinese.workflow run --lesson 101 --from-stage publish --through publish
+
+# 按 v2 定型规范升级已有课程的讲解文案（narration_beats）与题库（写入 pilot_beats/en/，不覆盖 synced_json/）
+python content_builder/zh/integrated_chinese/scripts/rewrite_narration_beats.py --lessons 101 1001 --with-quizzes
 ```
 
 `--force content` 重做内容任务，`--force narration` 重做旁白主音轨，`--force slides` 重渲图片；文本和声音设置相同的有效逐句 TTS 缓存仍可复用。改变发音策略应修改对应设置，而不是只删除输出 JSON。

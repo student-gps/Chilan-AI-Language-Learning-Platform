@@ -23,11 +23,6 @@ class Task2QuizGenerator:
         self.global_vocab = self._load_memory()
         self.example_batch_size = max(1, get_env_int("CONTENT_TASK2_EXAMPLE_BATCH_SIZE", default=3))
         self.word_quiz_batch_size = max(1, get_env_int("CONTENT_TASK2_WORD_QUIZ_BATCH_SIZE", default=4))
-        self.speech_quiz_min = max(1, get_env_int("PRACTICE_SPEECH_QUIZ_MIN", default=3))
-        self.speech_quiz_max = max(self.speech_quiz_min, get_env_int("PRACTICE_SPEECH_QUIZ_MAX", default=5))
-        target_default = min(self.speech_quiz_max, 4)
-        self.speech_quiz_target = get_env_int("PRACTICE_SPEECH_QUIZ_TARGET", default=target_default)
-        self.speech_quiz_target = max(self.speech_quiz_min, min(self.speech_quiz_target, self.speech_quiz_max))
         self.non_quiz_function_words = {
             "呢", "吗", "吧", "啊", "呀", "啦", "了", "的", "地", "得", "着", "过",
             "嘛", "罢了", "而已", "哇", "哎", "喂"
@@ -778,23 +773,7 @@ class Task2QuizGenerator:
     def _normalize_word_quiz_item(self, item: dict, vocab_lookup: dict) -> dict:
         if not isinstance(item, dict):
             return item
-
-        question_type = item.get("question_type")
-        standard_answers = item.get("standard_answers") or []
-        answer_word = standard_answers[0] if standard_answers else ""
-        vocab_item = vocab_lookup.get(answer_word)
-
-        if question_type == "EN_TO_CN" and vocab_item:
-            original_text = (item.get("original_text") or "").strip()
-            answer_display = self._build_answer_display_text(vocab_item)
-
-            if answer_display and (
-                original_text.startswith("(")
-                or "personal name" in original_text.lower()
-                or "family name" in original_text.lower()
-            ):
-                item["original_text"] = f"{answer_display}, {original_text}".strip()
-
+        # Keep EN_TO_CN prompts clean English without prepending pinyin.
         return item
 
     def _filter_word_quiz_items(self, items: list, vocab_lookup: dict) -> list:
@@ -814,7 +793,103 @@ class Task2QuizGenerator:
 
         return filtered_items
 
-    # --- Task 2.3b: 专门生成句子题 (精选生成) ---
+    # --- Task 2.3b: 精选课文原文核心表达双向翻译题（CN_TO_EN + EN_TO_CN） ---
+    def _build_dialogue_key_quiz_system_prompt(self) -> str:
+        return """
+        你是一名资深的对外汉语教学专家。请从用户提供的【本课课文原文】中挑选最核心、最值得反复练习的表达（如高频问候、自我介绍、核心交际短句），生成双向翻译题。
+        只输出合法 JSON，不要包含 Markdown。
+
+        【核心规则】
+        1. **只选课文原文中的高价值表达**：
+           - 挑选 **3–5 条** 最核心、日常生活中最常用的课文原句或完整短句（例如「你好！」「请问，你贵姓？」「我姓李。」「你叫什么名字？」「我叫王朋。」）。
+           - 必须是**完整、可独立使用的交际表达**；不要挑选孤立的普通名词（如只出“名字”），但如果像「你好！」这种属于核心问候短句，**一定要优先入选**。
+           - 若原句含长串称呼或过多信息，可精简为最核心的独立短句（例如「我姓王。李小姐，你叫什么名字？」可精简为「你叫什么名字？」），但严禁编造课文里没有的新词或新句型。
+        2. **双向成对生成**：
+           - 每挑选 1 条核心表达，同时生成 **1 道 `CN_TO_EN`（中译英）** 和 **1 道 `EN_TO_CN`（英译中）**。
+           - `CN_TO_EN`：`original_text` 填中文原句，**必须填写准确的 `original_pinyin`**，`standard_answers` 填自然地道的英文翻译（可给 1–2 个等价表达）。
+           - `EN_TO_CN`：`original_text` 填纯英文提示（**严禁带拼音**），`standard_answers` 填中文原句。
+        3. **不要**生成 `context_examples` 字段。
+        4. **必须**带上 `"metadata": {"source": "dialogue_key_line"}`。
+        5. **禁止重复**：选出的 3–5 条中文核心表达之间不得重复，且保持简洁（每句一般 ≤ 12 个汉字）。
+        6. `lesson_id` 与 `course_id` 必须严格使用用户消息中给出的数值。
+
+        【强制输出结构】
+        {
+            "database_items": [
+                {
+                    "lesson_id": 101,
+                    "question_id": 0,
+                    "course_id": 1,
+                    "question_type": "CN_TO_EN",
+                    "original_text": "你好！",
+                    "original_pinyin": "Nǐ hǎo!",
+                    "standard_answers": ["Hello!", "Hi!"],
+                    "metadata": {"source": "dialogue_key_line"}
+                },
+                {
+                    "lesson_id": 101,
+                    "question_id": 0,
+                    "course_id": 1,
+                    "question_type": "EN_TO_CN",
+                    "original_text": "Hello!",
+                    "standard_answers": ["你好！"],
+                    "metadata": {"source": "dialogue_key_line"}
+                }
+            ]
+        }
+        """.strip()
+
+    def _build_dialogue_key_quiz_prompt(
+        self,
+        lesson_id: int,
+        course_id: int,
+        dialogue_sentences: list,
+        vocab_words: list[str] | None = None,
+    ) -> str:
+        dialogue_str = json.dumps(dialogue_sentences, ensure_ascii=False)
+        vocab_str = json.dumps(sorted(set(vocab_words or [])), ensure_ascii=False)
+
+        return (
+            f"lesson_id: {lesson_id}\n"
+            f"course_id: {course_id}\n\n"
+            f"【本课课文原文】\n{dialogue_str}\n\n"
+            f"【本课已单独出过词汇题的单词（避免完全重复单词）】\n{vocab_str}"
+        )
+
+    def _normalize_dialogue_key_items(self, items: list, lesson_id: int, course_id: int) -> list:
+        cleaned = []
+        seen = set()
+        for item in items or []:
+            if not isinstance(item, dict):
+                continue
+            qtype = (item.get("question_type") or "").strip()
+            if qtype not in {"CN_TO_EN", "EN_TO_CN"}:
+                continue
+            prompt_text = (item.get("original_text") or "").strip()
+            answers = [str(a).strip() for a in (item.get("standard_answers") or []) if str(a).strip()]
+            if not prompt_text or not answers:
+                continue
+            key = (qtype, prompt_text.lower(), answers[0].lower())
+            if key in seen:
+                continue
+            seen.add(key)
+            meta = dict(item.get("metadata") or {})
+            meta["source"] = "dialogue_key_line"
+            normalized = {
+                "lesson_id": lesson_id,
+                "question_id": 0,
+                "course_id": course_id,
+                "question_type": qtype,
+                "original_text": prompt_text,
+                "standard_answers": answers,
+                "metadata": meta,
+            }
+            if qtype == "CN_TO_EN":
+                normalized["original_pinyin"] = (item.get("original_pinyin") or "").strip()
+            cleaned.append(normalized)
+        return cleaned
+
+    # --- Task 2.3b (legacy grammar quiz prompt kept unused for reference only) ---
     def _build_sentence_quiz_prompt(self, lesson_id: int, course_id: int, combined_practice: list) -> str:
         grammar_str = json.dumps(combined_practice, ensure_ascii=False)
 
@@ -1233,24 +1308,12 @@ class Task2QuizGenerator:
 
         time.sleep(2)
 
-        # --- [Task 2.2a/b] 提取素材 ---
-        print(f"  ▶️ [Task 2.2a/b] 提取课文原文句与语法练习...")
-        dialogue_sentences = self._extract_dialogue_sentence_fallback(source_dialogues)
-        g_result = self.llm.generate_structured_json(self._build_grammar_extract_prompt(), file_path=file_path, file_obj=file_obj)
-        grammar_exercises = g_result.get("grammar_practice", []) if isinstance(g_result, dict) and isinstance(g_result.get("grammar_practice"), list) else []
-
-        # EN_TO_CN sentence questions use grammar exercises only (dialogue lines go to
-        # CN_LISTEN_WRITE and EN_TO_CN_SPEAK) to avoid question-content overlap.
-        grammar_practice_deduped = self._dedupe_sentence_materials(grammar_exercises)
-        # Speech materials come from dialogue lines only
-        dialogue_sentences_deduped = self._dedupe_sentence_materials(dialogue_sentences)
-
-        print(f"     📊 课文原文句提取: {len(dialogue_sentences)} 条")
-        print(f"     📊 语法练习提取: {len(grammar_exercises)} 条")
-        print(f"     📊 EN_TO_CN 句子素材池 (语法): {len(grammar_practice_deduped)} 条")
-        print(f"     📊 CN_LISTEN_WRITE / 语音素材池 (课文): {len(dialogue_sentences_deduped)} 条")
-
-        # Build line_ref mapping for CN_LISTEN_WRITE audio lookup
+        # --- [Task 2.2] 构建课文原文素材（已永久移除语法练习提取与口语题素材）---
+        print("  ▶️ [Task 2.2] 构建课文原文翻译与听写素材...")
+        dialogue_sentences_deduped = self._dedupe_sentence_materials(
+            self._extract_dialogue_sentence_fallback(source_dialogues)
+        )
+        print(f"     📊 课文原文核心表达素材池: {len(dialogue_sentences_deduped)} 条")
         line_ref_map = self._build_dialogue_line_refs(raw_dialogues) if raw_dialogues else {}
         listen_write_materials = self._build_listen_write_materials(source_dialogues, line_ref_map)
         print(f"     📊 CN_LISTEN_WRITE 素材池: {len(listen_write_materials)} 条 (含 line_ref)")
@@ -1295,63 +1358,26 @@ class Task2QuizGenerator:
 
                 time.sleep(2)
 
-        # 🚀 2.3b 句子翻译题（仅使用语法练习素材，避免与 CN_LISTEN_WRITE 重复）
-        sent_items = []
-        if grammar_practice_deduped:
-            print(f"  ▶️ [Task 2.3b] 正在生成精选句子题库 (语法练习素材)...")
-            sent_q_prompt = self._build_sentence_quiz_prompt(lesson_id, course_id, grammar_practice_deduped)
-            sent_q_res = self.llm.generate_structured_json(sent_q_prompt, file_path=None, file_obj=None)
-            sent_items = sent_q_res.get("database_items", []) if isinstance(sent_q_res, dict) else []
-        else:
-            print(f"  ⏭️ [Task 2.3b] 无语法练习素材，跳过 EN_TO_CN 句子题生成。")
-
-        # 🚀 2.3c 语音句子题（仅使用课文对话句），用来替代句子层 CN_TO_EN
-        speech_items = []
-        speech_eval_config = self._get_speech_eval_config()
-        speech_materials = self._select_speech_materials(
-            dialogue_sentences_deduped,
-            max_items=max(self.speech_quiz_max * 2, 10)
-        )
-
-        if speech_materials:
-            print(f"  ▶️ [Task 2.3c] 正在生成语音句子题库...")
-            speech_prompt = self._build_speech_quiz_prompt(lesson_id, course_id, speech_materials)
-            speech_res = self.llm.generate_structured_json(speech_prompt, file_path=None, file_obj=None)
-            raw_speech_items = speech_res.get("database_items", []) if isinstance(speech_res, dict) else []
-
-            if isinstance(raw_speech_items, list):
-                for raw_item in raw_speech_items:
-                    normalized = self._normalize_speech_quiz_item(raw_item, speech_eval_config)
-                    if normalized:
-                        speech_items.append(normalized)
-
-            seen_en = set()
-            deduped_speech_items = []
-            for item in speech_items:
-                key = (item.get("original_text") or "").strip().lower()
-                if not key or key in seen_en:
-                    continue
-                seen_en.add(key)
-                deduped_speech_items.append(item)
-            speech_items = deduped_speech_items[:self.speech_quiz_max]
-
-            if len(speech_items) < self.speech_quiz_min:
-                existing = {(i.get("original_text") or "").strip().lower() for i in speech_items}
-                fallback_items = self._build_speech_fallback_items(
-                    lesson_id=lesson_id,
-                    course_id=course_id,
-                    speech_materials=speech_materials,
-                    speech_eval_config=speech_eval_config,
-                )
-                for fb in fallback_items:
-                    key = (fb.get("original_text") or "").strip().lower()
-                    if key and key not in existing:
-                        speech_items.append(fb)
-                        existing.add(key)
-                    if len(speech_items) >= self.speech_quiz_min:
-                        break
-
-        print(f"     📊 语音题生成: {len(speech_items)} 条")
+        # 🚀 2.3b 课文原文核心表达双向翻译题（CN_TO_EN + EN_TO_CN，不包含语法练习题或语音口语题）
+        dialogue_key_items = []
+        if dialogue_sentences_deduped:
+            print("  ▶️ [Task 2.3b] 正在生成课文原文核心表达双向翻译题 (CN_TO_EN + EN_TO_CN)...")
+            dk_system_prompt = self._build_dialogue_key_quiz_system_prompt()
+            dk_prompt = self._build_dialogue_key_quiz_prompt(
+                lesson_id=lesson_id,
+                course_id=course_id,
+                dialogue_sentences=dialogue_sentences_deduped,
+                vocab_words=list(vocab_lookup.keys()),
+            )
+            dk_res = self.llm.generate_structured_json(
+                dk_prompt,
+                file_path=None,
+                file_obj=None,
+                system_prompt=dk_system_prompt,
+            )
+            raw_dk = dk_res.get("database_items", []) if isinstance(dk_res, dict) else []
+            dialogue_key_items = self._normalize_dialogue_key_items(raw_dk, lesson_id, course_id)
+        print(f"     📊 课文核心表达双向题生成: {len(dialogue_key_items)} 条")
 
         # 🚀 2.3d 听音写汉字题（CN_LISTEN_WRITE）
         listen_write_items = []
@@ -1382,17 +1408,16 @@ class Task2QuizGenerator:
         print(f"     📊 CN_LISTEN_WRITE 题生成: {len(listen_write_items)} 条")
 
         # 🚀 【按类型强制排序，减少用户切换输入法次数】
-        # 1. 汇总所有题目
-        all_raw_items = all_word_items + sent_items + speech_items + listen_write_items
+        # 1. 汇总所有题目（词汇双向题 + 课文原文核心表达双向题 + 听写题）
+        all_raw_items = all_word_items + dialogue_key_items + listen_write_items
 
-        # 2. 按照题型分桶
-        cn_to_en_pool       = [i for i in all_raw_items if i.get("question_type") == "CN_TO_EN"]
-        en_to_cn_pool       = [i for i in all_raw_items if i.get("question_type") == "EN_TO_CN"]
+        # 2. 按照题型分桶（保持词汇在前、课文核心表达紧随其后）
+        cn_to_en_pool        = [i for i in all_raw_items if i.get("question_type") == "CN_TO_EN"]
+        en_to_cn_pool        = [i for i in all_raw_items if i.get("question_type") == "EN_TO_CN"]
         cn_listen_write_pool = [i for i in all_raw_items if i.get("question_type") == "CN_LISTEN_WRITE"]
-        en_to_cn_speak_pool  = [i for i in all_raw_items if i.get("question_type") == "EN_TO_CN_SPEAK"]
 
-        # 3. 排序：英文输入 → 中文输入（词汇 + 语法句 + 听写）→ 口语
-        sorted_items = cn_to_en_pool + en_to_cn_pool + cn_listen_write_pool + en_to_cn_speak_pool
+        # 3. 排序：英文输入 → 中文输入（词汇 + 课文核心表达 + 听写）
+        sorted_items = cn_to_en_pool + en_to_cn_pool + cn_listen_write_pool
 
         # 🚀 【结果清理与重排 ID】
         valid_items = []
@@ -1409,5 +1434,5 @@ class Task2QuizGenerator:
         return {
             "vocabulary": new_vocab,
             "database_items": valid_items,
-            "grammar_practice": dialogue_sentences_deduped + grammar_practice_deduped
+            "grammar_practice": [],
         }

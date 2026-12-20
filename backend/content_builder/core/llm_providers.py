@@ -34,8 +34,8 @@ class BaseLLMProvider(ABC):
         self._usage_log = []
 
     @abstractmethod
-    def generate_structured_json(self, prompt: str, file_path: str = None, file_obj=None) -> dict:
-        """支持直接传入路径或已上传的文件对象"""
+    def generate_structured_json(self, prompt: str, file_path: str = None, file_obj=None, system_prompt: str = None) -> dict:
+        """支持直接传入路径或已上传的文件对象，可选独立的 system_prompt 以提升前缀缓存命中率"""
         pass
 
     def upload_pdf(self, file_path: str):
@@ -278,7 +278,7 @@ class GeminiProvider(BaseLLMProvider):
         print("✅ 文件处理就绪。")
         return sample_file
 
-    def generate_structured_json(self, prompt: str, file_path: str = None, file_obj=None) -> dict:
+    def generate_structured_json(self, prompt: str, file_path: str = None, file_obj=None, system_prompt: str = None) -> dict:
         from google.genai import types
         contents = [prompt]
 
@@ -305,15 +305,18 @@ class GeminiProvider(BaseLLMProvider):
         num_regions = max(1, len(self._vertex_locations))
         for attempt in range(max_retries):
             try:
+                config = {
+                    'response_mime_type': 'application/json',
+                    'temperature': 0.0,
+                    'max_output_tokens': 32768,
+                    'safety_settings': safety_settings
+                }
+                if system_prompt:
+                    config['system_instruction'] = system_prompt
                 response = self.client.models.generate_content(
                     model=self.model_id,
                     contents=contents,
-                    config={
-                        'response_mime_type': 'application/json',
-                        'temperature': 0.0,
-                        'max_output_tokens': 32768,
-                        'safety_settings': safety_settings
-                    }
+                    config=config
                 )
                 break  # 成功则退出重试循环
             except Exception as e:
@@ -386,7 +389,7 @@ class ClaudeProvider(BaseLLMProvider):
         self.client = Anthropic(api_key=api_key)
         self.model_id = model_id
 
-    def generate_structured_json(self, prompt: str, file_path: str = None, file_obj=None) -> dict:
+    def generate_structured_json(self, prompt: str, file_path: str = None, file_obj=None, system_prompt: str = None) -> dict:
         import base64
         content_array = []
         if file_path:
@@ -406,12 +409,15 @@ class ClaudeProvider(BaseLLMProvider):
             "text": f"{prompt}\n\n请严格且仅输出 JSON 格式。"
         })
 
-        response = self.client.messages.create(
-            model=self.model_id,
-            max_tokens=8192,
-            temperature=0.0,
-            messages=[{"role": "user", "content": content_array}]
-        )
+        create_kwargs = {
+            "model": self.model_id,
+            "max_tokens": 8192,
+            "temperature": 0.0,
+            "messages": [{"role": "user", "content": content_array}],
+        }
+        if system_prompt:
+            create_kwargs["system"] = system_prompt
+        response = self.client.messages.create(**create_kwargs)
         usage = getattr(response, "usage", None)
         input_tokens = getattr(usage, "input_tokens", 0) if usage else 0
         output_tokens = getattr(usage, "output_tokens", 0) if usage else 0
@@ -431,7 +437,7 @@ class DoubaoProvider(BaseLLMProvider):
         self.client = Ark(api_key=api_key)
         self.endpoint_id = endpoint_id
 
-    def generate_structured_json(self, prompt: str, file_path: str = None, file_obj=None) -> dict:
+    def generate_structured_json(self, prompt: str, file_path: str = None, file_obj=None, system_prompt: str = None) -> dict:
         content_list = []
         if file_path:
             import fitz
@@ -452,9 +458,14 @@ class DoubaoProvider(BaseLLMProvider):
 
         content_list.append({"type": "text", "text": prompt})
 
+        messages = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": content_list})
+
         response = self.client.chat.completions.create(
             model=self.endpoint_id,
-            messages=[{"role": "user", "content": content_list}],
+            messages=messages,
             temperature=0.0,
             max_tokens=8192
         )
@@ -470,6 +481,75 @@ class DoubaoProvider(BaseLLMProvider):
             meta={"model": self.endpoint_id}
         )
         return self._safe_parse_json(response.choices[0].message.content)
+
+class DeepSeekProvider(BaseLLMProvider):
+    """OpenAI-compatible DeepSeek provider for text-only structured JSON generation."""
+
+    def __init__(
+        self,
+        api_key: str,
+        model_id: str = "deepseek-chat",
+        base_url: str = "https://api.deepseek.com",
+        timeout_seconds: float = 120.0,
+        max_tokens: int = 8192,
+        temperature: float = 0.2,
+    ):
+        super().__init__()
+        from openai import OpenAI
+
+        self.api_key = api_key
+        self.model_id = model_id
+        self.base_url = base_url.rstrip("/")
+        self.timeout_seconds = float(timeout_seconds)
+        self.max_tokens = int(max_tokens)
+        self.temperature = float(temperature)
+        self.client = OpenAI(
+            api_key=self.api_key,
+            base_url=self.base_url,
+            timeout=self.timeout_seconds,
+        )
+
+    def generate_structured_json(self, prompt: str, file_path: str = None, file_obj=None, system_prompt: str = None) -> dict:
+        if file_path or file_obj is not None:
+            raise ValueError(
+                "DeepSeekProvider only supports text prompts (no PDF/file input). "
+                "Use it for narration rewriting, localization, or text-only tasks."
+            )
+
+        messages = []
+        if system_prompt:
+            messages.append({"role": "system", "content": system_prompt})
+        messages.append({"role": "user", "content": prompt})
+
+        kwargs = {
+            "model": self.model_id,
+            "messages": messages,
+            "temperature": self.temperature,
+            "max_tokens": self.max_tokens,
+            "response_format": {"type": "json_object"},
+        }
+        response = self.client.chat.completions.create(**kwargs)
+        usage = getattr(response, "usage", None)
+        prompt_tokens = getattr(usage, "prompt_tokens", 0) if usage else 0
+        completion_tokens = getattr(usage, "completion_tokens", 0) if usage else 0
+        total_tokens = getattr(usage, "total_tokens", 0) if usage else (prompt_tokens + completion_tokens)
+        cache_hit = int(getattr(usage, "prompt_cache_hit_tokens", 0) or 0) if usage else 0
+        raw_cache_miss = getattr(usage, "prompt_cache_miss_tokens", None) if usage else None
+        cache_miss = int(raw_cache_miss) if raw_cache_miss is not None else max(0, int(prompt_tokens or 0) - cache_hit)
+        self._record_usage(
+            input_tokens=prompt_tokens,
+            output_tokens=completion_tokens,
+            total_tokens=total_tokens,
+            estimated_cost_usd=0.0,
+            meta={
+                "model": self.model_id,
+                "prompt_cache_hit_tokens": cache_hit,
+                "prompt_cache_miss_tokens": cache_miss,
+            },
+        )
+        content = response.choices[0].message.content if response.choices else ""
+        return self._safe_parse_json(content)
+
 
 class LLMFactory:
     """根据配置文件分发具体的模型 Provider"""
@@ -511,6 +591,24 @@ class LLMFactory:
             if not api_key or not endpoint_id: raise ValueError("❌ 未找到 Doubao 配置")
             return DoubaoProvider(api_key, endpoint_id)
 
+        elif provider_type == "deepseek":
+            api_key = get_env("LLM_CONTENT_DEEPSEEK_API_KEY", "LLM_DEEPSEEK_API_KEY")
+            if not api_key:
+                raise ValueError("❌ 未找到 DeepSeek API Key（请设置 LLM_DEEPSEEK_API_KEY 或 LLM_CONTENT_DEEPSEEK_API_KEY）")
+            model_id = get_env("LLM_CONTENT_DEEPSEEK_MODEL_ID", default="deepseek-chat")
+            base_url = get_env("LLM_CONTENT_DEEPSEEK_BASE_URL", default="https://api.deepseek.com")
+            timeout_seconds = float(get_env("LLM_CONTENT_DEEPSEEK_TIMEOUT_SECONDS", default="120"))
+            max_tokens = int(get_env("LLM_CONTENT_DEEPSEEK_MAX_TOKENS", default="8192"))
+            temperature = float(get_env("LLM_CONTENT_DEEPSEEK_TEMPERATURE", default="0.2"))
+            return DeepSeekProvider(
+                api_key=api_key,
+                model_id=model_id,
+                base_url=base_url,
+                timeout_seconds=timeout_seconds,
+                max_tokens=max_tokens,
+                temperature=temperature,
+            )
+
         else:
             raise ValueError(f"❌ 不支持的模型类型: {provider_type}")
 
@@ -523,6 +621,13 @@ class LLMFactory:
         目前仅支持 Gemini provider 的 model 切换。
         """
         provider_type = get_env("LLM_CONTENT_PROVIDER", default="gemini").lower()
+        if provider_type == "deepseek":
+            fallback_model = get_env("LLM_CONTENT_DEEPSEEK_FALLBACK_MODEL_ID", default="")
+            api_key = get_env("LLM_CONTENT_DEEPSEEK_API_KEY", "LLM_DEEPSEEK_API_KEY")
+            if not fallback_model or not api_key:
+                return None
+            base_url = get_env("LLM_CONTENT_DEEPSEEK_BASE_URL", default="https://api.deepseek.com")
+            return DeepSeekProvider(api_key=api_key, model_id=fallback_model, base_url=base_url)
         if provider_type != "gemini":
             return None
 

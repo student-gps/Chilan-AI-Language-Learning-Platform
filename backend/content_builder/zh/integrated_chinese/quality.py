@@ -141,6 +141,17 @@ def audit_lesson(data: dict, *, artifact_root: Path, lang: str = "en", media: bo
             issue("slide_density", path, "Vocabulary page exceeds six words; split before composing the visual blocks")
         track = segment.get("narration_track") or {}
         text = track.get(f"subtitle_{lang}") or track.get("script") or track.get("subtitle_en") or ""
+        beats = segment.get("narration_beats") or track.get("beats")
+        if isinstance(beats, list) and beats:
+            from content_builder.core.narration_beats import lint_beats
+            for finding in lint_beats(
+                beats,
+                base_lang=lang,
+                target_lang="zh",
+                segment_type=str(segment.get("segment_type") or "line_walkthrough"),
+                max_duration_seconds=75.0,
+            ):
+                issue(finding["code"], f"{path}.narration_beats", finding["message"], finding["severity"])
         if not text.strip():
             issue("empty_narration", path, "Every teaching page requires narration")
         if lang == "en":

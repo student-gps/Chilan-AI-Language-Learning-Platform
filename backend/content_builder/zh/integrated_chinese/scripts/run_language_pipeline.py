@@ -207,8 +207,23 @@ def _ensure_tts_env(args: argparse.Namespace) -> None:
     lang_up = args.lang.upper()
     provider_key = f"TTS_EXPLANATION_PROVIDER_{lang_up}"
     voice_key = f"TTS_EXPLANATION_VOICE_{lang_up}"
-    provider = (get_env(provider_key) or get_env("TTS_EXPLANATION_PROVIDER") or "").strip().lower()
-    voice = (get_env(voice_key) or get_env("TTS_EXPLANATION_VOICE") or "").strip()
+    provider = (
+        get_env("TTS_FORCE_PROVIDER")
+        or get_env(provider_key)
+        or get_env("TTS_EXPLANATION_PROVIDER")
+        or ""
+    ).strip().lower()
+    if provider == "omnivoice":
+        provider = "voicestudio"
+    voice = (get_env(f"TTS_VOICESTUDIO_VOICE_{lang_up}") or get_env(voice_key) or get_env("TTS_EXPLANATION_VOICE") or "").strip()
+    if provider == "voicestudio" and voice.endswith("Neural"):
+        voice = ""
+
+    if provider == "voicestudio":
+        mode = (get_env("TTS_VOICESTUDIO_MODE", default="http") or "http").strip().lower()
+        model = (get_env("TTS_VOICESTUDIO_MODEL", default="omnivoice") or "omnivoice").strip()
+        print(f"ℹ️ 使用 VoiceStudio 旁白引擎 [lang={args.lang}, mode={mode}, model={model}, voice={voice or f'chilan_narrator_{args.lang}'}]")
+        return
 
     if provider == "ali" and args.lang != "zh":
         default_voice = DEFAULT_AZURE_EXPLANATION_VOICES.get(args.lang)

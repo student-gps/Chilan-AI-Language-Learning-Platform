@@ -194,12 +194,13 @@ class ContentCreatorAgent:
 
             # [Task 3] 生成教学视频脚本
             metadata = base_data.get("lesson_metadata", {})
-            video_data = cached("teaching", {"metadata": metadata, "dialogues": dialogues_flat, "materials": teaching_materials, "vocab": vocab_data, "grammar": grammar_data}, lambda: self.task3.run(
+            video_data = cached("teaching", {"metadata": metadata, "dialogues": dialogues_flat, "materials": teaching_materials, "vocab": vocab_data, "grammar": grammar_data, "prior_words": sorted(prior_memory.keys())}, lambda: self.task3.run(
                 metadata=metadata,
                 dialogues=dialogues_flat,
                 teaching_materials=teaching_materials,
                 vocabulary=vocab_data,
-                grammar=grammar_data
+                grammar=grammar_data,
+                prior_memory=prior_memory,
             ))
 
             if video_data and isinstance(video_data, dict):
@@ -293,11 +294,12 @@ class ContentCreatorAgent:
             usage_summary = self.provider.get_usage_summary() if hasattr(self.provider, "get_usage_summary") else {}
             base_data["llm_usage"] = usage_summary
 
-            tencent_tts_chars = sum(
+            dialogue_provider = base_data.get("lesson_audio_assets", {}).get("provider", getattr(self.task4b, "provider", "tencent_tts"))
+            dialogue_tts_chars = sum(
                 len(item.get("source_text", ""))
                 for item in base_data.get("lesson_audio_assets", {}).get("items", [])
             )
-            tencent_cost_cny = tencent_tts_chars * 0.0002
+            tencent_cost_cny = 0.0 if dialogue_provider == "voicestudio" else dialogue_tts_chars * 0.0002
             tencent_cost_usd = tencent_cost_cny / 7.2
             llm_cost_usd = usage_summary.get("estimated_cost_usd", 0.0) if usage_summary else 0.0
 
@@ -307,8 +309,11 @@ class ContentCreatorAgent:
                   f"调用 {usage_summary.get('calls', 0)} 次 | "
                   f"{usage_summary.get('total_tokens', 0):,} tokens | "
                   f"≈ ${llm_cost_usd:.4f}")
-            print(f"   腾讯云 TTS  "
-                  f"{tencent_tts_chars:,} 字符 | ≈ ¥{tencent_cost_cny:.3f} (≈ ${tencent_cost_usd:.4f})")
+            if dialogue_provider == "voicestudio":
+                print(f"   VoiceStudio TTS  {dialogue_tts_chars:,} 字符 | ≈ $0.0000 (本地/Colab)")
+            else:
+                print(f"   腾讯云 TTS  "
+                      f"{dialogue_tts_chars:,} 字符 | ≈ ¥{tencent_cost_cny:.3f} (≈ ${tencent_cost_usd:.4f})")
             print(f"   {'─' * 40}")
             print(f"   合计估算  ≈ ${llm_cost_usd + tencent_cost_usd:.4f}")
             print("=" * 55)
@@ -397,9 +402,14 @@ class ContentCreatorAgent:
 
         tts_provider = getattr(self.task4d, "provider", "openai")
         tts_model = getattr(self.task4d, "model", "")
-        if tts_provider == "ali":
+        if tts_provider == "voicestudio":
+            print(f"💰 Stage 2 旁白 TTS: VoiceStudio ({tts_model})  {narration_chars:,} 字符 | ≈ $0.0000 (本地/Colab)")
+        elif tts_provider == "ali":
             cost_usd = narration_chars * 0.000115 / 7.2
             print(f"💰 Stage 2 旁白 TTS: CosyVoice ({tts_model})  {narration_chars:,} 字符 | ≈ ¥{narration_chars * 0.000115:.3f} (≈ ${cost_usd:.4f})")
+        elif tts_provider == "azure":
+            cost_usd = narration_chars / 1_000_000.0 * 15.0
+            print(f"💰 Stage 2 旁白 TTS: Azure Neural  {narration_chars:,} 字符 | ≈ ${cost_usd:.4f}")
         else:
             cost_per_1k = 0.030 if tts_model == "tts-1-hd" else 0.015
             cost_usd = narration_chars / 1000.0 * cost_per_1k

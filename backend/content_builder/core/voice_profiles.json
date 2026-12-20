@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "description": "Chilan VoiceStudio / OmniVoice voice registry shared across local VoiceStudio Desktop (HTTP) and Google Colab (in-process). Drop 5-10s clean reference WAVs into backend/content_builder/core/voice_profiles/ and fill ref_audio + ref_text to lock cloned voices.",
+  "defaults": {
+    "model": "omnivoice",
+    "num_step": 32,
+    "guidance_scale": 2.0,
+    "denoise": true,
+    "preprocess_prompt": false,
+    "speed": 0.9,
+    "seed": 42
+  },
+  "narration_by_lang": {
+    "en": "chilan_narrator_en",
+    "zh": "chilan_narrator_zh",
+    "ja": "chilan_narrator_ja",
+    "ko": "chilan_narrator_ko",
+    "fr": "chilan_narrator_fr",
+    "de": "chilan_narrator_de",
+    "es": "chilan_narrator_es",
+    "it": "chilan_narrator_it",
+    "pt": "chilan_narrator_pt",
+    "ru": "chilan_narrator_ru",
+    "ar": "chilan_narrator_ar",
+    "th": "chilan_narrator_th",
+    "vi": "chilan_narrator_vi",
+    "id": "chilan_narrator_id",
+    "ms": "chilan_narrator_ms"
+  },
+  "mnn_azure_voice_to_profile": {
+    "ja-JP-KeitaNeural": "chilan_ja_keita",
+    "ja-JP-NanamiNeural": "chilan_ja_nanami",
+    "ja-JP-DaichiNeural": "chilan_ja_daichi",
+    "ja-JP-ShioriNeural": "chilan_ja_shiori",
+    "ja-JP-AoiNeural": "chilan_ja_aoi",
+    "ja-JP-NaokiNeural": "chilan_ja_naoki",
+    "ja-JP-MayuNeural": "chilan_ja_mayu"
+  },
+  "ic_tencent_voice_to_profile": {
+    "601011": "chilan_zh_wangpeng",
+    "601009": "chilan_zh_liyou",
+    "601008": "chilan_zh_gaowenzhong",
+    "601013": "chilan_zh_gaoxiaoyin",
+    "601010": "chilan_zh_baiyingai",
+    "501004": "chilan_zh_foreign_f",
+    "501005": "chilan_zh_foreign_m",
+    "501002": "chilan_zh_default",
+    "301001": "chilan_zh_default"
+  },
+  "profiles": {
+    "chilan_narrator_en": {
+      "voice": "chilan_narrator_en",
+      "language": "en",
+      "instruct": "male, young adult, moderate pitch, american accent",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 101,
+      "notes": "English explanation & intro narrator"
+    },
+    "chilan_narrator_zh": {
+      "voice": "chilan_narrator_zh",
+      "language": "zh",
+      "instruct": "male, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 102,
+      "notes": "Calm native Chinese explanation & intro narrator (MNN / NCE / Chinese Intro)"
+    },
+    "chilan_narrator_zh_slow": {
+      "voice": "chilan_narrator_zh_slow",
+      "language": "zh",
+      "instruct": "male, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 116,
+      "notes": "Same teacher voice recorded at slow 0.78x teaching cadence for embedded [zh:...] spans (natural comma phrasing at ~0.72x effective pace)"
+    },
+    "chilan_narrator_ja": {
+      "voice": "chilan_narrator_ja",
+      "language": "ja",
+      "instruct": "male, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 103,
+      "notes": "Japanese explanation, intro, and embedded [ja:...] teaching voice"
+    },
+    "chilan_narrator_ko": {
+      "voice": "chilan_narrator_ko",
+      "language": "ko",
+      "instruct": "male, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 104,
+      "notes": "Korean explanation & intro narrator"
+    },
+    "chilan_narrator_fr": {
+      "voice": "chilan_narrator_fr",
+      "language": "fr",
+      "instruct": "male, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 105,
+      "notes": "French explanation & intro narrator"
+    },
+    "chilan_narrator_de": {
+      "voice": "chilan_narrator_de",
+      "language": "de",
+      "instruct": "male, middle-aged, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 106,
+      "notes": "German explanation & intro narrator"
+    },
+    "chilan_narrator_es": {
+      "voice": "chilan_narrator_es",
+      "language": "es",
+      "instruct": "male, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 107,
+      "notes": "Spanish explanation & intro narrator"
+    },
+    "chilan_narrator_it": {
+      "voice": "chilan_narrator_it",
+      "language": "it",
+      "instruct": "male, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 108,
+      "notes": "Italian explanation & intro narrator"
+    },
+    "chilan_narrator_pt": {
+      "voice": "chilan_narrator_pt",
+      "language": "pt",
+      "instruct": "male, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 109,
+      "notes": "Portuguese explanation & intro narrator"
+    },
+    "chilan_narrator_ru": {
+      "voice": "chilan_narrator_ru",
+      "language": "ru",
+      "instruct": "male, middle-aged, low pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 110,
+      "notes": "Russian explanation & intro narrator"
+    },
+    "chilan_narrator_ar": {
+      "voice": "chilan_narrator_ar",
+      "language": "ar",
+      "instruct": "male, middle-aged, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 111,
+      "notes": "Arabic explanation & intro narrator"
+    },
+    "chilan_narrator_th": {
+      "voice": "chilan_narrator_th",
+      "language": "th",
+      "instruct": "male, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 112,
+      "notes": "Thai explanation & intro narrator"
+    },
+    "chilan_narrator_vi": {
+      "voice": "chilan_narrator_vi",
+      "language": "vi",
+      "instruct": "male, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 113,
+      "notes": "Vietnamese explanation & intro narrator"
+    },
+    "chilan_narrator_id": {
+      "voice": "chilan_narrator_id",
+      "language": "id",
+      "instruct": "male, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 114,
+      "notes": "Indonesian explanation & intro narrator"
+    },
+    "chilan_narrator_ms": {
+      "voice": "chilan_narrator_ms",
+      "language": "ms",
+      "instruct": "male, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 115,
+      "notes": "Malay explanation & intro narrator"
+    },
+    "chilan_ja_keita": {
+      "voice": "chilan_ja_keita",
+      "language": "ja",
+      "instruct": "male, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 201,
+      "notes": "MNN young male lead (Miller / Schmidt / Taro)"
+    },
+    "chilan_ja_nanami": {
+      "voice": "chilan_ja_nanami",
+      "language": "ja",
+      "instruct": "female, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 202,
+      "notes": "MNN narrator & young female lead (Sato / Kimura)"
+    },
+    "chilan_ja_daichi": {
+      "voice": "chilan_ja_daichi",
+      "language": "ja",
+      "instruct": "male, middle-aged, low pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 203,
+      "notes": "MNN mature male (Santos / Matsumoto / Doctor / Manager)"
+    },
+    "chilan_ja_shiori": {
+      "voice": "chilan_ja_shiori",
+      "language": "ja",
+      "instruct": "female, young adult, low pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 204,
+      "notes": "MNN calm female (Maria / Lee / Staff)"
+    },
+    "chilan_ja_aoi": {
+      "voice": "chilan_ja_aoi",
+      "language": "ja",
+      "instruct": "female, teenager, high pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 205,
+      "notes": "MNN bright student female (Karina / Teresa / Student)"
+    },
+    "chilan_ja_naoki": {
+      "voice": "chilan_ja_naoki",
+      "language": "ja",
+      "instruct": "male, middle-aged, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 206,
+      "notes": "MNN teacher / senior male (Yamada / Watt / Wang / Teacher)"
+    },
+    "chilan_ja_mayu": {
+      "voice": "chilan_ja_mayu",
+      "language": "ja",
+      "instruct": "female, middle-aged, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 207,
+      "notes": "MNN warm mature female (Tomoko / Yoshiko / Nakamura)"
+    },
+    "chilan_zh_wangpeng": {
+      "voice": "chilan_zh_wangpeng",
+      "language": "zh",
+      "instruct": "male, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.94,
+      "seed": 301,
+      "notes": "IC male university student (Wang Peng / Zhang Tianming / Li Zhe)"
+    },
+    "chilan_zh_liyou": {
+      "voice": "chilan_zh_liyou",
+      "language": "zh",
+      "instruct": "female, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.94,
+      "seed": 302,
+      "notes": "IC female university student (Li You)"
+    },
+    "chilan_zh_gaowenzhong": {
+      "voice": "chilan_zh_gaowenzhong",
+      "language": "zh",
+      "instruct": "male, middle-aged, low pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.94,
+      "seed": 303,
+      "notes": "IC mature male / narrator (Gao Wenzhong / Ke Lin / Dad / Doctor)"
+    },
+    "chilan_zh_gaoxiaoyin": {
+      "voice": "chilan_zh_gaoxiaoyin",
+      "language": "zh",
+      "instruct": "female, middle-aged, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.94,
+      "seed": 304,
+      "notes": "IC female teacher / mature female (Gao Xiaoyin / Teacher Chang / Mom)"
+    },
+    "chilan_zh_baiyingai": {
+      "voice": "chilan_zh_baiyingai",
+      "language": "zh",
+      "instruct": "female, young adult, high pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.94,
+      "seed": 305,
+      "notes": "IC bright young female (Bai Yingai / Lin Xuemei / Salesperson)"
+    },
+    "chilan_zh_foreign_f": {
+      "voice": "chilan_zh_foreign_f",
+      "language": "zh",
+      "instruct": "female, young adult, low pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.94,
+      "seed": 306,
+      "notes": "IC international female student (Helen / Lisa)"
+    },
+    "chilan_zh_foreign_m": {
+      "voice": "chilan_zh_foreign_m",
+      "language": "zh",
+      "instruct": "male, middle-aged, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.94,
+      "seed": 307,
+      "notes": "IC international / parent male (Mr. Fei / Mark / Parents)"
+    },
+    "chilan_zh_default": {
+      "voice": "chilan_zh_default",
+      "language": "zh",
+      "instruct": "male, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.94,
+      "seed": 308,
+      "notes": "IC default Chinese fallback voice"
+    }
+  }
+}

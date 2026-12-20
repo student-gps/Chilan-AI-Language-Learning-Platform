@@ -14,7 +14,7 @@ class Task3LessonVideoPlanner:
         self.dramatization_generator = Task3DramatizationGenerator(llm_provider)
         self.explanation_generator = Task3ExplanationGenerator(llm_provider)
 
-    def run(self, metadata: dict, dialogues: list, teaching_materials: dict = None, vocabulary: list = None, grammar: list = None, include_dramatization: bool = False):
+    def run(self, metadata: dict, dialogues: list, teaching_materials: dict = None, vocabulary: list = None, grammar: list = None, include_dramatization: bool = False, prior_memory: dict = None):
         print("  ▶️ [Task 3/3] 正在拆分生成“情景演绎 + 教学讲解”双段式视频脚本...")
 
         teaching_materials = teaching_materials if isinstance(teaching_materials, dict) else {}
@@ -37,6 +37,7 @@ class Task3LessonVideoPlanner:
             teaching_materials=teaching_materials,
             vocabulary=vocabulary,
             grammar=grammar,
+            prior_memory=prior_memory,
         )
         if not _has_min_explanation_shape(explanation):
             print("  ⚠️ Task 3B 输出结构不完整，已回退为空讲解结果。")

@@ -69,7 +69,11 @@ def narration_fingerprint(data: dict, lang: str) -> str:
     for segment in segments:
         track = segment.get("narration_track") or {}
         text = track.get(f"subtitle_{lang}") or track.get("script") or track.get("subtitle_en") or track.get("subtitle_zh") or ""
-        texts.append({"id": segment.get("segment_id"), "text": text})
+        beats = segment.get("narration_beats") or track.get("beats")
+        entry = {"id": segment.get("segment_id"), "text": text}
+        if isinstance(beats, list) and beats:
+            entry["beats"] = beats
+        texts.append(entry)
     # Persist only a digest; credentials never enter a manifest or log.
     settings = {key: value for key, value in os.environ.items() if key.startswith("TTS_") and not any(token in key for token in ("KEY", "SECRET", "TOKEN", "PASSWORD"))}
     narrator_code = Path(__file__).resolve().parents[1] / "zh/integrated_chinese/tasks/narration_audio.py"

@@ -198,10 +198,19 @@ def output_suffix(ui_lang: str) -> str:
 
 
 def configure_intro_tts_defaults(tts_lang: str) -> None:
-    """Prefer Azure for intro languages that otherwise fall back to global ali."""
+    """Prefer Azure for intro languages that otherwise fall back to global ali.
+    Respects VoiceStudio when TTS_FORCE_PROVIDER or TTS_EXPLANATION_PROVIDER(_<LANG>) selects voicestudio/omnivoice."""
     lang_up = tts_lang.upper()
     provider_key = f"TTS_EXPLANATION_PROVIDER_{lang_up}"
     voice_key = f"TTS_EXPLANATION_VOICE_{lang_up}"
+    explicit_provider = (
+        os.environ.get("TTS_FORCE_PROVIDER")
+        or os.environ.get(provider_key)
+        or os.environ.get("TTS_EXPLANATION_PROVIDER")
+        or ""
+    ).strip().lower()
+    if explicit_provider in {"voicestudio", "omnivoice"}:
+        return
     default_voice = DEFAULT_AZURE_VOICE_BY_TTS_LANG.get(tts_lang)
     if default_voice and not os.environ.get(provider_key):
         os.environ[provider_key] = "azure"

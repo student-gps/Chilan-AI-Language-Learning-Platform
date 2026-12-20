@@ -12,12 +12,20 @@ Output:
   segment_timings: {seg_id: [t0, t1, t2, ...]}  (sentence start times in seconds)
 
 .env switches:
-  TTS_EXPLANATION_PROVIDER = openai        # openai (default) | azure | edge | ali | siliconflow
+  TTS_EXPLANATION_PROVIDER = openai        # openai (default) | azure | voicestudio | edge | ali | siliconflow
   TTS_EXPLANATION_VOICE    = nova          # openai: alloy/echo/fable/onyx/nova/shimmer
                                            # azure:  fr-FR-DeniseNeural / ja-JP-NanamiNeural / etc.
+                                           # voicestudio: chilan_narrator_en / profile name or ID
                                            # edge:   en-US-JennyNeural / fr-FR-DeniseNeural / etc.
-  TTS_EXPLANATION_MODEL    = tts-1         # openai only: tts-1 | tts-1-hd
+  TTS_EXPLANATION_MODEL    = tts-1         # openai: tts-1 | tts-1-hd; voicestudio: omnivoice | voxcpm2
   TTS_EDGE_RATE            = +0%           # edge only
+
+  VoiceStudio / OmniVoice (local desktop or Colab GPU):
+  TTS_VOICESTUDIO_MODE       = http        # http (local VoiceStudio) | inprocess (Colab GPU)
+  TTS_VOICESTUDIO_BASE_URL   = http://127.0.0.1:3900
+  TTS_VOICESTUDIO_MODEL      = omnivoice   # omnivoice | voxcpm2 | cosyvoice | omnivoice-gguf
+  TTS_VOICESTUDIO_MIXED_MODE = chunk_concat # chunk_concat | single_pass
+  TTS_VOICESTUDIO_NUM_STEP   = 32          # 16 (fast) | 32 (quality)
 
   Azure TTS (recommended for non-English with Chinese code-switching):
   TTS_AZURE_KEY            = <key>         # Azure Cognitive Services key
@@ -305,33 +313,100 @@ class Task4DExplanationNarrator:
         Per-language env vars (TTS_EXPLANATION_PROVIDER_FR, TTS_EXPLANATION_VOICE_FR, etc.)
         take precedence over the global TTS_EXPLANATION_PROVIDER / TTS_EXPLANATION_VOICE.
         """
+        lang_low = lang.lower()
         lang_up = lang.upper()
-        default_azure_voice = self._AZURE_DEFAULT_VOICES.get(lang.lower())
-        self.provider = (
-            get_env(f"TTS_EXPLANATION_PROVIDER_{lang_up}") or
-            ("azure" if default_azure_voice else None) or
-            get_env("TTS_EXPLANATION_PROVIDER") or
-            "openai"
-        ).strip().lower()
+        default_azure_voice = self._AZURE_DEFAULT_VOICES.get(lang_low)
+        force_provider = (get_env("TTS_FORCE_PROVIDER") or "").strip().lower()
+        lang_provider = (get_env(f"TTS_EXPLANATION_PROVIDER_{lang_up}") or "").strip().lower()
+        global_provider = (get_env("TTS_EXPLANATION_PROVIDER") or "").strip().lower()
+        if force_provider == "omnivoice":
+            force_provider = "voicestudio"
+        if lang_provider == "omnivoice":
+            lang_provider = "voicestudio"
+        if global_provider == "omnivoice":
+            global_provider = "voicestudio"
+
+        if force_provider:
+            self.provider = force_provider
+        elif lang_provider:
+            self.provider = lang_provider
+        elif global_provider == "voicestudio":
+            # Global VoiceStudio switch takes precedence over legacy Azure defaults
+            # so a single env toggle migrates all 15 explanation languages cleanly.
+            self.provider = "voicestudio"
+        else:
+            self.provider = (
+                ("azure" if default_azure_voice else None)
+                or global_provider
+                or "openai"
+            )
 
         _provider_default_voices = {
             "edge":        self._EDGE_DEFAULT_VOICE,
             "ali":         self._ALI_DEFAULT_VOICE,
             "siliconflow": "FunAudioLLM/CosyVoice2-0.5B:bella",
+            "voicestudio": f"chilan_narrator_{'ja' if lang_low == 'jp' else lang_low}",
         }
-        self.voice = (
-            get_env(f"TTS_EXPLANATION_VOICE_{lang_up}") or
-            default_azure_voice or
-            get_env("TTS_EXPLANATION_VOICE") or
-            _provider_default_voices.get(self.provider, self._OPENAI_DEFAULT_VOICE)
-        ).strip()
-
-        if self.provider == "siliconflow":
-            self.model = get_env("TTS_EXPLANATION_MODEL") or "FunAudioLLM/CosyVoice2-0.5B"
-        elif self.provider == "ali":
-            self.model = get_env("TTS_ALI_TTS_MODEL") or self._ALI_DEFAULT_MODEL
+        if self.provider == "voicestudio":
+            from content_builder.core.voicestudio_client import VoiceProfileRegistry
+            registry = VoiceProfileRegistry()
+            default_vs_voice = registry.narration_profile_for_lang(lang_low).profile_key
+            raw_lang_voice = (get_env(f"TTS_EXPLANATION_VOICE_{lang_up}") or "").strip()
+            # Ignore legacy Azure Neural voice names when forced into VoiceStudio mode.
+            if raw_lang_voice.endswith("Neural"):
+                raw_lang_voice = ""
+            raw_vs_voice = (get_env(f"TTS_VOICESTUDIO_VOICE_{lang_up}") or "").strip()
+            self.voice = (
+                raw_vs_voice
+                or raw_lang_voice
+                or default_vs_voice
+                or get_env("TTS_VOICESTUDIO_VOICE")
+                or _provider_default_voices["voicestudio"]
+            ).strip()
+            self.model = (
+                get_env("TTS_VOICESTUDIO_MODEL")
+                or get_env("TTS_EXPLANATION_MODEL")
+                or str(registry.defaults.get("model") or "omnivoice")
+            ).strip()
+            self.voicestudio_mixed_mode = (
+                get_env(f"TTS_VOICESTUDIO_MIXED_MODE_{lang_up}")
+                or get_env("TTS_VOICESTUDIO_MIXED_MODE")
+                or "chunk_concat"
+            ).strip().lower()
+            self.voicestudio_base_speed = _float_env(
+                f"TTS_VOICESTUDIO_BASE_SPEED_{lang_up}",
+                _float_env("TTS_VOICESTUDIO_BASE_SPEED", 0.90),
+            )
+            # Embedded [zh:...] teaching spans use the native 0.78x slow Mandarin anchor
+            # (`chilan_narrator_zh_slow`), so speed=0.90 gives an effective ~0.72x pace
+            # with natural Chinese syntactic phrasing (no over-stretched pause distortion).
+            self.voicestudio_target_speed_zh = _float_env("TTS_VOICESTUDIO_TARGET_SPEED_ZH", 0.90)
+            self.voicestudio_target_speed_ja = _float_env("TTS_VOICESTUDIO_TARGET_SPEED_JA", 0.80)
+            try:
+                # Short breath (280ms, user-approved) at every learner-language <-> Chinese switch.
+                raw_gap = str(get_env("TTS_VOICESTUDIO_CHUNK_GAP_MS", default="280") or "280").strip()
+                self.voicestudio_chunk_gap_ms = max(0, int(raw_gap))
+            except ValueError:
+                self.voicestudio_chunk_gap_ms = 280
         else:
-            self.model = get_env("TTS_EXPLANATION_MODEL") or self._OPENAI_DEFAULT_MODEL
+            self.voice = (
+                get_env(f"TTS_EXPLANATION_VOICE_{lang_up}")
+                or default_azure_voice
+                or get_env("TTS_EXPLANATION_VOICE")
+                or _provider_default_voices.get(self.provider, self._OPENAI_DEFAULT_VOICE)
+            ).strip()
+            self.voicestudio_mixed_mode = "chunk_concat"
+            self.voicestudio_base_speed = 0.90
+            self.voicestudio_target_speed_zh = 0.90
+            self.voicestudio_target_speed_ja = 0.80
+            self.voicestudio_chunk_gap_ms = 280
+
+            if self.provider == "siliconflow":
+                self.model = get_env("TTS_EXPLANATION_MODEL") or "FunAudioLLM/CosyVoice2-0.5B"
+            elif self.provider == "ali":
+                self.model = get_env("TTS_ALI_TTS_MODEL") or self._ALI_DEFAULT_MODEL
+            else:
+                self.model = get_env("TTS_EXPLANATION_MODEL") or self._OPENAI_DEFAULT_MODEL
 
 
     # ── Public entry point ────────────────────────────────────────────────────
@@ -367,6 +442,13 @@ class Task4DExplanationNarrator:
         sentence_cache.mkdir(exist_ok=True)
         tts_recipe = narration_fingerprint({"video_render_plan": {"explanation": {"segments": []}}}, lang)
         voice_recipe = {key: getattr(self, key, None) for key in ("provider", "model", "voice", "rate")}
+        if self.provider == "voicestudio":
+            voice_recipe["mixed_mode"] = getattr(self, "voicestudio_mixed_mode", "chunk_concat")
+            voice_recipe["base_speed"] = getattr(self, "voicestudio_base_speed", 0.90)
+            voice_recipe["target_speed_zh"] = getattr(self, "voicestudio_target_speed_zh", 0.72)
+            voice_recipe["target_speed_ja"] = getattr(self, "voicestudio_target_speed_ja", 0.80)
+            voice_recipe["chunk_gap_ms"] = getattr(self, "voicestudio_chunk_gap_ms", 280)
+            voice_recipe["voicestudio"] = self._get_voicestudio_client().recipe_metadata()
         requested_audio = False
 
         tmp_dir = output_dir / "_tmp_narration"
@@ -381,6 +463,8 @@ class Task4DExplanationNarrator:
                 seg_id = seg.get("segment_id") or seg.get("segment_order") or len(padded_files)
                 seg_key = str(seg_id)
                 narration_track = seg.get("narration_track") if isinstance(seg.get("narration_track"), dict) else {}
+                from content_builder.core.narration_beats import extract_beats as _extract_beats
+                beats = _extract_beats(seg)
                 text = (
                     narration_track.get(f"subtitle_{lang}")
                     or narration_track.get("script")
@@ -391,7 +475,36 @@ class Task4DExplanationNarrator:
                 planned_duration = max(1.0, float(seg.get("duration_seconds") or 10.0))
                 padded_file = tmp_dir / f"padded_{seg_id:03d}.mp3"
 
-                if text:
+                if beats:
+                    print(f"  🔊 [TTS-Beats] segment {seg_id}: {len(beats)} beat(s)")
+                    timings, sentence_files, beat_texts, beat_gaps_ms, cumulative, requested_audio = self._render_segment_beats(
+                        seg_id=seg_id,
+                        beats=beats,
+                        lang=lang,
+                        tmp_dir=tmp_dir,
+                        sentence_cache=sentence_cache,
+                        output_dir=output_dir,
+                        tts_recipe=tts_recipe,
+                        voice_recipe=voice_recipe,
+                        requested_audio=requested_audio,
+                    )
+                    segment_sentences[seg_key] = beat_texts
+                    segment_timings[seg_key] = timings
+                    duration_buffer = max(0.0, float(getattr(self, "duration_buffer_seconds", 0.5) or 0.0))
+                    if getattr(self, "duration_mode", "planned_floor") == "actual":
+                        actual_duration = round(max(1.0, cumulative + duration_buffer), 3)
+                    else:
+                        actual_duration = round(max(planned_duration, cumulative + duration_buffer), 3)
+                    segment_actual_durations[seg_key] = actual_duration
+                    if not sentence_files:
+                        self._generate_silence(padded_file, planned_duration)
+                    elif len(sentence_files) == 1:
+                        self._pad_to_duration(sentence_files[0], padded_file, actual_duration)
+                    else:
+                        raw_file = tmp_dir / f"raw_{seg_id:03d}.mp3"
+                        self._concat_audio_with_gaps(sentence_files, raw_file, gaps_ms=beat_gaps_ms)
+                        self._pad_to_duration(raw_file, padded_file, actual_duration)
+                elif text:
                     print(f"  🔊 [TTS] segment {seg_id}: {text[:60]}{'...' if len(text) > 60 else ''}")
                     sentences = _split_sentences(text)
                     if not sentences:
@@ -405,8 +518,8 @@ class Task4DExplanationNarrator:
 
                     for si, sentence in enumerate(sentences):
                         sent_file = tmp_dir / f"raw_{seg_id:03d}_{si:02d}.mp3"
-                        # Edge / Azure: keep [zh:] / [ja:] markers intact for bilingual synthesis
-                        if self.provider in ("edge", "azure"):
+                        # Edge / Azure / VoiceStudio: keep [zh:] / [ja:] markers intact for bilingual synthesis
+                        if self.provider in ("edge", "azure", "voicestudio"):
                             tts_text = sentence
                         else:
                             tts_text = _process_zh_markers(sentence)
@@ -421,7 +534,7 @@ class Task4DExplanationNarrator:
                             if cache_hit:
                                 shutil.copyfile(cache_file, sent_file)
                             else:
-                                if requested_audio:
+                                if requested_audio and self.provider != "voicestudio":
                                     time.sleep(0.5 if si > 0 else 1.5)
                                 requested_audio = True
                                 self._synthesize(tts_text, sent_file)
@@ -507,7 +620,9 @@ class Task4DExplanationNarrator:
         last_err = None
         for attempt in range(1, max_retries + 1):
             try:
-                if self.provider == "azure":
+                if self.provider == "voicestudio":
+                    self._synthesize_voicestudio(text, output_path)
+                elif self.provider == "azure":
                     self._synthesize_azure(text, output_path)
                 elif self.provider == "edge":
                     self._synthesize_edge(text, output_path)
@@ -532,6 +647,197 @@ class Task4DExplanationNarrator:
                     time.sleep(wait)
 
         raise RuntimeError(f"TTS failed after {max_retries} attempts: {last_err}")
+
+    def _get_voicestudio_client(self):
+        client = getattr(self, "_voicestudio_client", None)
+        if client is None:
+            from content_builder.core.voicestudio_client import VoiceStudioClient
+            client = VoiceStudioClient(model=self.model)
+            self._voicestudio_client = client
+        return client
+
+    def _split_voicestudio_spans(self, text: str, base_lang: str, base_voice: str, zh_voice: str, ja_voice: str) -> list[tuple[str, str, str]]:
+        """Split narration text into (voice, lang, chunk_text) tuples without misclassifying Japanese kanji as Chinese."""
+        spans: list[tuple[str, str, str]] = []
+
+        def _append(voice: str, lang_code: str, piece: str) -> None:
+            # Strip leading orphan punctuation left behind after a [zh:]/[ja:] marker
+            # (e.g. "word [zh:寒假]. The first..." -> ". The first..." would otherwise be read as "dot").
+            cleaned = piece.strip().lstrip(".,;:!?。，；：！？、 ")
+            if not cleaned or not any(
+                c.isalpha() or c.isdigit() or "\u3400" <= c <= "\u9fff" or "\u3040" <= c <= "\u30ff"
+                for c in cleaned
+            ):
+                return
+            if spans and spans[-1][0] == voice and spans[-1][1] == lang_code:
+                joiner = "" if lang_code in {"zh", "ja"} else " "
+                spans[-1] = (voice, lang_code, f"{spans[-1][2]}{joiner}{cleaned}")
+            else:
+                spans.append((voice, lang_code, cleaned))
+
+        def _append_unmarked(piece: str) -> None:
+            if not piece:
+                return
+            if base_lang == "ja":
+                # In Japanese learner narrations, kanji is native Japanese; only explicit [zh:] switches to Chinese.
+                _append(base_voice, base_lang, piece)
+                return
+            if base_lang == "zh":
+                # In Chinese learner narrations (e.g. MNN), split only unmarked Japanese kana; keep CJK in Chinese.
+                for part in _JAPANESE_KANA_RE.split(piece):
+                    if not part:
+                        continue
+                    if _JAPANESE_KANA_RE.fullmatch(part):
+                        _append(ja_voice, "ja", part)
+                    else:
+                        _append(base_voice, base_lang, part)
+                return
+            # Non-CJK learner languages: split unmarked CJK and Japanese kana safely.
+            for part in re.split(r"([\u3400-\u9fff]+|[\u3040-\u30ff\u31f0-\u31ffー]+)", piece):
+                if not part:
+                    continue
+                if re.fullmatch(r"[\u3400-\u9fff]+", part):
+                    _append(zh_voice, "zh", part)
+                elif re.fullmatch(r"[\u3040-\u30ff\u31f0-\u31ffー]+", part):
+                    _append(ja_voice, "ja", part)
+                else:
+                    _append(base_voice, base_lang, part)
+
+        pos = 0
+        for marker in _LANG_MARKER_RE.finditer(text):
+            _append_unmarked(text[pos:marker.start()])
+            marker_lang = marker.group(1)
+            marker_text = marker.group(2).strip()
+            if marker_lang == "ja":
+                _append(ja_voice, "ja", marker_text)
+            else:
+                _append(zh_voice, "zh", marker_text)
+            pos = marker.end()
+        _append_unmarked(text[pos:])
+        return spans
+
+    def _synthesize_voicestudio(self, text: str, output_path: Path):
+        """Synthesize explanation narration via VoiceStudio (local HTTP or Colab in-process OmniVoice)."""
+        from content_builder.core.voicestudio_client import normalize_lang_code, resolve_static_kana_clip
+
+        client = self._get_voicestudio_client()
+        base_lang = normalize_lang_code(getattr(self, "_lang", "en")) or "en"
+
+        if _truthy_env("TTS_EXPLANATION_SINGLE_VOICE"):
+            clean = _ensure_tts_terminal_punctuation(_smooth_inline_quotes_for_tts(_strip_zh_markers(text)))
+            client.synthesize(clean, output_path, voice=self.voice, language=base_lang, model=self.model)
+            return
+
+        cleaned = _ensure_tts_terminal_punctuation(_smooth_inline_quotes_for_tts(text))
+        mixed_mode = getattr(self, "voicestudio_mixed_mode", "chunk_concat")
+        raw_zh_voice = (
+            get_env("TTS_VOICESTUDIO_TARGET_ZH_VOICE")
+            or get_env("TTS_VOICESTUDIO_ZH_VOICE")
+            or get_env("TTS_EXPLANATION_VOICE_ZH")
+            or ""
+        ).strip()
+        if raw_zh_voice.endswith("Neural"):
+            raw_zh_voice = ""
+        # Use calm, natural everyday Mandarin voice (avoid booming slow-announcer cadence).
+        zh_voice = raw_zh_voice or "chilan_narrator_zh"
+        raw_ja_voice = (get_env("TTS_VOICESTUDIO_JA_VOICE") or get_env("TTS_EXPLANATION_VOICE_JA") or "").strip()
+        if raw_ja_voice.endswith("Neural"):
+            raw_ja_voice = ""
+        ja_voice = raw_ja_voice or "chilan_narrator_ja"
+
+        spans = self._split_voicestudio_spans(cleaned, base_lang, self.voice, zh_voice, ja_voice)
+        if not spans:
+            raise RuntimeError("No VoiceStudio narration spans generated")
+
+        base_speed = float(getattr(self, "voicestudio_base_speed", 0.90) or 0.90)
+        target_speed_zh = float(getattr(self, "voicestudio_target_speed_zh", 0.90) or 0.90)
+        target_speed_ja = float(getattr(self, "voicestudio_target_speed_ja", 0.80) or 0.80)
+        chunk_gap_ms = int(getattr(self, "voicestudio_chunk_gap_ms", 280) or 0)
+
+        if mixed_mode == "single_pass" or (len(spans) == 1 and spans[0][0] == self.voice and spans[0][1] == base_lang):
+            is_multilingual = len(spans) > 1 or bool(_LANG_MARKER_RE.search(text))
+            single_text = _ensure_tts_terminal_punctuation(_smooth_inline_quotes_for_tts(_process_zh_markers(text)))
+            client.synthesize(
+                single_text,
+                output_path,
+                voice=self.voice,
+                language="auto" if is_multilingual else base_lang,
+                speed=base_speed,
+                model=self.model,
+            )
+            return
+
+        tmp_dir = output_path.parent / f"_tmp_vs_{output_path.stem}"
+        tmp_dir.mkdir(exist_ok=True)
+        segment_files: list[Path] = []
+        try:
+            for ci, (span_voice, span_lang, span_text) in enumerate(spans):
+                chunk_file = tmp_dir / f"chunk_{ci:03d}.mp3"
+                is_target_span = span_lang != base_lang
+                if is_target_span and span_lang == "zh":
+                    span_speed = target_speed_zh
+                elif is_target_span and span_lang == "ja":
+                    span_speed = target_speed_ja
+                else:
+                    span_speed = base_speed
+
+                if span_lang == "ja" and _SHORT_JA_TEACHING_RE.fullmatch(span_text):
+                    static_clip = resolve_static_kana_clip(span_text)
+                    if static_clip is not None:
+                        if static_clip.suffix.lower() == ".mp3":
+                            shutil.copyfile(static_clip, chunk_file)
+                        else:
+                            self._concat_audio([static_clip], chunk_file)
+                        if chunk_file.exists() and chunk_file.stat().st_size > 100:
+                            segment_files.append(chunk_file)
+                            continue
+                    # Slower articulation for isolated single kana when no static dict clip exists.
+                    client.synthesize(
+                        span_text,
+                        chunk_file,
+                        voice=span_voice,
+                        language="ja",
+                        speed=min(span_speed, 0.78),
+                        model=self.model,
+                    )
+                else:
+                    # Avoid appending an ASCII period to short Chinese/Japanese teaching words
+                    # (e.g. "寒假." at 0.72x causes an unnatural mid-word pause).
+                    if span_lang in {"zh", "ja"}:
+                        synth_text = span_text if len(span_text) <= 4 else (
+                            span_text if span_text[-1] in "。！？，；：.!?" else span_text + "。"
+                        )
+                    else:
+                        synth_text = _ensure_tts_terminal_punctuation(span_text)
+                    client.synthesize(
+                        synth_text,
+                        chunk_file,
+                        voice=span_voice,
+                        language=span_lang,
+                        speed=span_speed,
+                        model=self.model,
+                    )
+                if chunk_file.exists() and chunk_file.stat().st_size > 100:
+                    segment_files.append(chunk_file)
+
+            if not segment_files:
+                raise RuntimeError("No VoiceStudio audio segments generated")
+            if len(segment_files) == 1:
+                shutil.copyfile(segment_files[0], output_path)
+            elif chunk_gap_ms > 0:
+                self._concat_audio_with_gap(segment_files, output_path, gap_ms=chunk_gap_ms)
+            else:
+                self._concat_audio(segment_files, output_path)
+        finally:
+            for f in tmp_dir.iterdir():
+                try:
+                    f.unlink()
+                except Exception:
+                    pass
+            try:
+                tmp_dir.rmdir()
+            except Exception:
+                pass
 
     def _synthesize_azure(self, text: str, output_path: Path):
         """
@@ -905,6 +1211,286 @@ class Task4DExplanationNarrator:
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
+
+    def _resolve_target_cache_dir(self, output_dir: Path, sentence_cache: Path, target_lang: str) -> Path:
+        """Share synthesized target-language clips across all learner languages and lessons."""
+        parts = output_dir.resolve().parts
+        if "artifacts" in parts:
+            idx = len(parts) - 1 - parts[::-1].index("artifacts")
+            shared = Path(*parts[: idx + 1]) / "tts_target_cache" / target_lang
+            shared.mkdir(parents=True, exist_ok=True)
+            return shared
+        return sentence_cache
+
+    def _synthesize_single_beat(
+        self,
+        *,
+        beat: dict,
+        base_lang: str,
+        output_path: Path,
+        max_retries: int = 5,
+    ) -> None:
+        """Synthesize one typed beat with explicit voice and speed routing."""
+        kind = str(beat.get("kind") or "explain").strip().lower()
+        text = str(beat.get("text") or "").strip()
+        if self.provider != "voicestudio":
+            # Non-VoiceStudio providers keep existing fallback handling.
+            tts_text = f"[{beat.get('lang', 'zh')}:{text}]" if kind == "target" else text
+            if self.provider not in ("edge", "azure"):
+                tts_text = _process_zh_markers(tts_text)
+            self._synthesize(tts_text, output_path, max_retries=max_retries)
+            return
+
+        from content_builder.core.voicestudio_client import normalize_lang_code, resolve_static_kana_clip
+        client = self._get_voicestudio_client()
+        norm_base = normalize_lang_code(base_lang) or "en"
+        base_speed = float(getattr(self, "voicestudio_base_speed", 0.90) or 0.90)
+        target_speed_zh = float(getattr(self, "voicestudio_target_speed_zh", 0.90) or 0.90)
+        target_speed_ja = float(getattr(self, "voicestudio_target_speed_ja", 0.80) or 0.80)
+
+        if kind == "target":
+            span_lang = normalize_lang_code(str(beat.get("lang") or "zh")) or "zh"
+            rate = str(beat.get("rate") or "slow").strip().lower()
+            if span_lang == "ja":
+                raw_ja_voice = (get_env("TTS_VOICESTUDIO_JA_VOICE") or get_env("TTS_EXPLANATION_VOICE_JA") or "").strip()
+                if raw_ja_voice.endswith("Neural"):
+                    raw_ja_voice = ""
+                voice = raw_ja_voice or "chilan_narrator_ja"
+                speed = target_speed_ja if rate == "slow" else min(1.0, round(target_speed_ja + 0.14, 2))
+                if _SHORT_JA_TEACHING_RE.fullmatch(text):
+                    static_clip = resolve_static_kana_clip(text)
+                    if static_clip is not None:
+                        if static_clip.suffix.lower() == ".mp3":
+                            shutil.copyfile(static_clip, output_path)
+                        else:
+                            self._concat_audio([static_clip], output_path)
+                        if output_path.exists() and output_path.stat().st_size > 100:
+                            return
+            else:
+                raw_zh_voice = (
+                    get_env("TTS_VOICESTUDIO_TARGET_ZH_VOICE")
+                    or get_env("TTS_VOICESTUDIO_ZH_VOICE")
+                    or get_env("TTS_EXPLANATION_VOICE_ZH")
+                    or ""
+                ).strip()
+                if raw_zh_voice.endswith("Neural"):
+                    raw_zh_voice = ""
+                voice = raw_zh_voice or "chilan_narrator_zh"
+                # Natural calm pace: slightly unhurried for slow model reading, everyday speed for normal.
+                speed = min(target_speed_zh, 0.88) if rate == "slow" else min(1.0, max(0.92, round(target_speed_zh + 0.06, 2)))
+            synth_text = text if len(text) <= 4 else (text if text[-1] in "。！？，；：.!?" else text + "。")
+            self._call_voicestudio_with_retry(
+                client, synth_text, output_path, voice=voice, language=span_lang, speed=speed, model=self.model, max_retries=max_retries
+            )
+        else:
+            synth_text = _ensure_tts_terminal_punctuation(_smooth_inline_quotes_for_tts(text))
+            self._call_voicestudio_with_retry(
+                client, synth_text, output_path, voice=self.voice, language=norm_base, speed=base_speed, model=self.model, max_retries=max_retries
+            )
+
+    def _call_voicestudio_with_retry(self, client, text: str, output_path: Path, *, voice: str, language: str, speed: float, model: str, max_retries: int = 5) -> None:
+        """Retry transient HTTP/connection resets (e.g. WinError 10054) during long VoiceStudio batches."""
+        waits = [3, 8, 15, 30]
+        last_err = None
+        for attempt in range(1, max_retries + 1):
+            try:
+                client.synthesize(text, output_path, voice=voice, language=language, speed=speed, model=model)
+                if not output_path.exists() or output_path.stat().st_size < 100:
+                    raise RuntimeError(f"VoiceStudio returned empty/corrupt file (attempt {attempt})")
+                return
+            except Exception as exc:
+                last_err = exc
+                if attempt < max_retries:
+                    is_conn = "ConnectionReset" in type(exc).__name__ or "10054" in str(exc) or "Connection" in type(exc).__name__
+                    wait = waits[min(attempt - 1, len(waits) - 1)] if is_conn else attempt * 2
+                    print(f"  ⚠️ VoiceStudio beat attempt {attempt} failed ({exc}), retrying in {wait}s...")
+                    time.sleep(wait)
+        raise RuntimeError(f"VoiceStudio beat failed after {max_retries} attempts: {last_err}")
+
+    def _render_segment_beats(
+        self,
+        *,
+        seg_id,
+        beats: list[dict],
+        lang: str,
+        tmp_dir: Path,
+        sentence_cache: Path,
+        output_dir: Path,
+        tts_recipe: str,
+        voice_recipe: dict,
+        requested_audio: bool,
+    ) -> tuple[list[float], list[Path], list[str], list[int], float, bool]:
+        from content_builder.core.narration_beats import DEFAULT_PAUSE_AFTER_MS, beat_display_text, normalize_beats
+
+        normalized = normalize_beats(beats, default_target_lang="zh")
+        timings: list[float] = []
+        sentence_files: list[Path] = []
+        beat_texts: list[str] = []
+        beat_gaps_ms: list[int] = []
+        cumulative = 0.0
+        pending_gap_ms: int | None = None
+
+        for bi, beat in enumerate(normalized):
+            text = str(beat.get("text") or "").strip()
+            if not text or not any(c.isalpha() or c.isdigit() or "\u3400" <= c <= "\u9fff" or "\u3040" <= c <= "\u30ff" for c in text):
+                continue
+            kind = str(beat.get("kind") or "explain")
+            beat_lang = str(beat.get("lang") or "zh") if kind == "target" else lang
+            beat_rate = str(beat.get("rate") or "slow") if kind == "target" else "base"
+            pause_ms = int(beat.get("pause_after_ms", DEFAULT_PAUSE_AFTER_MS.get(kind, 260)))
+
+            if pending_gap_ms is not None:
+                beat_gaps_ms.append(max(0, pending_gap_ms))
+                cumulative += max(0, pending_gap_ms) / 1000.0
+
+            # Target beats share cache across all learner languages & lessons.
+            if kind == "target" and self.provider == "voicestudio":
+                cache_dir = self._resolve_target_cache_dir(output_dir, sentence_cache, beat_lang)
+                if beat_lang == "ja":
+                    target_voice_key = (get_env("TTS_VOICESTUDIO_JA_VOICE") or get_env("TTS_EXPLANATION_VOICE_JA") or "chilan_narrator_ja").strip()
+                else:
+                    target_voice_key = (
+                        get_env("TTS_VOICESTUDIO_TARGET_ZH_VOICE")
+                        or get_env("TTS_VOICESTUDIO_ZH_VOICE")
+                        or get_env("TTS_EXPLANATION_VOICE_ZH")
+                        or "chilan_narrator_zh"
+                    ).strip()
+                cache_key_payload = {
+                    "kind": "target",
+                    "voice": target_voice_key,
+                    "lang": beat_lang,
+                    "rate": beat_rate,
+                    "text": text,
+                    "model": getattr(self, "model", None),
+                    "target_speed_zh": getattr(self, "voicestudio_target_speed_zh", 0.90),
+                    "target_speed_ja": getattr(self, "voicestudio_target_speed_ja", 0.80),
+                    "voicestudio": self._get_voicestudio_client().recipe_metadata(),
+                }
+            else:
+                cache_dir = sentence_cache
+                cache_key_payload = {
+                    "kind": kind,
+                    "recipe": tts_recipe,
+                    "voice": voice_recipe,
+                    "text": text,
+                }
+            cache_file = cache_dir / f"{fingerprint(cache_key_payload)}.mp3"
+            sent_file = tmp_dir / f"beat_{seg_id:03d}_{bi:02d}.mp3"
+
+            cache_hit = cache_file.is_file() and self._get_audio_duration(cache_file) > 0
+            if cache_hit:
+                shutil.copyfile(cache_file, sent_file)
+            else:
+                if requested_audio and self.provider != "voicestudio":
+                    time.sleep(0.5 if bi > 0 else 1.5)
+                requested_audio = True
+                self._synthesize_single_beat(beat=beat, base_lang=lang, output_path=sent_file)
+
+            sent_dur = self._get_audio_duration(sent_file)
+            if sent_dur <= 0:
+                raise ValueError(f"Unreadable beat audio at segment {seg_id}, beat {bi}")
+            if not cache_hit:
+                cache_tmp = cache_file.with_suffix(".tmp.mp3")
+                shutil.copyfile(sent_file, cache_tmp)
+                cache_tmp.replace(cache_file)
+
+            timings.append(round(cumulative, 3))
+            beat_texts.append(beat_display_text(beat))
+            sentence_files.append(sent_file)
+            cumulative += sent_dur
+            pending_gap_ms = max(0, pause_ms)
+
+        return timings, sentence_files, beat_texts, beat_gaps_ms, cumulative, requested_audio
+
+    def _measure_mean_volume_db(self, audio_file: Path) -> float | None:
+        """Measure clip mean RMS volume in dB via ffmpeg volumedetect (reliable even on <1s words)."""
+        try:
+            proc = subprocess.run(
+                ["ffmpeg", "-hide_banner", "-i", str(audio_file), "-af", "volumedetect", "-f", "null", "-"],
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+            for line in proc.stderr.splitlines():
+                if "mean_volume:" in line:
+                    raw = line.split("mean_volume:", 1)[1].replace("dB", "").strip()
+                    val = float(raw)
+                    if -60.0 < val < 0.0:
+                        return val
+        except (subprocess.SubprocessError, ValueError, OSError):
+            pass
+        return None
+
+    def _concat_audio_with_gaps(self, audio_files: list[Path], output_file: Path, *, gaps_ms: list[int], target_mean_db: float = -20.0):
+        """Concatenate audio clips with per-boundary semantic pauses, loudness matching, and gentle edge fades."""
+        if len(audio_files) <= 1:
+            if audio_files:
+                shutil.copyfile(audio_files[0], output_file)
+            return
+        cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
+        filter_parts: list[str] = []
+        concat_inputs: list[str] = []
+        in_idx = 0
+        for i, af in enumerate(audio_files):
+            cmd.extend(["-i", str(af)])
+            dur = self._get_audio_duration(af)
+            mean_db = self._measure_mean_volume_db(af)
+            gain_filter = ""
+            if mean_db is not None:
+                gain_db = max(-12.0, min(8.0, round(target_mean_db - mean_db, 2)))
+                if abs(gain_db) >= 0.4:
+                    gain_filter = f"volume={gain_db:+.2f}dB,alimiter=limit=0.84:level=disabled,"
+            if dur > 0.06:
+                fade_out_start = max(0.0, dur - 0.015)
+                filter_parts.append(
+                    f"[{in_idx}:a]aresample=24000,aformat=channel_layouts=mono,{gain_filter}"
+                    f"afade=t=in:st=0:d=0.012,afade=t=out:st={fade_out_start:.3f}:d=0.015[a{i}];"
+                )
+                concat_inputs.append(f"[a{i}]")
+            else:
+                filter_parts.append(
+                    f"[{in_idx}:a]aresample=24000,aformat=channel_layouts=mono,{gain_filter.rstrip(',') or 'anull'}[a{i}];"
+                )
+                concat_inputs.append(f"[a{i}]")
+            in_idx += 1
+            if i < len(audio_files) - 1:
+                gap = gaps_ms[i] if i < len(gaps_ms) else 280
+                if gap > 0:
+                    cmd.extend(["-f", "lavfi", "-t", f"{gap / 1000.0:.3f}", "-i", "anullsrc=r=24000:cl=mono"])
+                    concat_inputs.append(f"[{in_idx}:a]")
+                    in_idx += 1
+        filter_complex = "".join(filter_parts) + "".join(concat_inputs) + f"concat=n={len(concat_inputs)}:v=0:a=1[aout]"
+        cmd.extend([
+            "-filter_complex", filter_complex,
+            "-map", "[aout]",
+            "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "128k",
+            str(output_file),
+        ])
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def _concat_audio_with_gap(self, audio_files: list[Path], output_file: Path, *, gap_ms: int = 280):
+        """Concatenate chunk files with a clean short silence gap between language switches."""
+        if len(audio_files) <= 1 or gap_ms <= 0:
+            self._concat_audio(audio_files, output_file)
+            return
+        cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
+        parts: list[str] = []
+        idx = 0
+        for i, af in enumerate(audio_files):
+            cmd.extend(["-i", str(af)])
+            parts.append(f"[{idx}:a]")
+            idx += 1
+            if i < len(audio_files) - 1:
+                cmd.extend(["-f", "lavfi", "-t", f"{gap_ms / 1000.0:.3f}", "-i", "anullsrc=r=24000:cl=mono"])
+                parts.append(f"[{idx}:a]")
+                idx += 1
+        cmd.extend([
+            "-filter_complex", "".join(parts) + f"concat=n={len(parts)}:v=0:a=1[aout]",
+            "-map", "[aout]",
+            "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "128k",
+            str(output_file),
+        ])
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     def _concat_audio(self, audio_files: list, output_file: Path):
         concat_list = output_file.with_suffix(".concat.txt")

@@ -145,7 +145,22 @@ class MinnaNoNihongoLessonAudioRenderer:
         sentence_gap_ms: int = 300,
         rate: str = "-10%",
         request_timeout_seconds: int = 60,
+        provider: str | None = None,
     ):
+        raw_provider = (
+            provider
+            or get_env("TTS_FORCE_PROVIDER")
+            or get_env("TTS_LESSON_AUDIO_PROVIDER_JA")
+            or get_env("TTS_LESSON_AUDIO_PROVIDER")
+            or self.PROVIDER
+        ).strip().lower()
+        if raw_provider in {"voicestudio", "omnivoice"}:
+            self.provider = "voicestudio"
+        elif raw_provider in {"azure", "azure_tts"}:
+            self.provider = "azure_tts"
+        else:
+            self.provider = raw_provider or self.PROVIDER
+
         self.default_voice = default_voice or self.DEFAULT_NARRATION_VOICE
         self.role_voice_map = dict(self.BOOK1_ROLE_VOICE_MAP)
         if role_voice_map:
@@ -155,6 +170,7 @@ class MinnaNoNihongoLessonAudioRenderer:
         self.sentence_gap_ms = sentence_gap_ms
         self.rate = rate
         self.request_timeout_seconds = request_timeout_seconds
+        self._voicestudio_client = None
 
     def render_sentence_audio_assets(
         self,
@@ -215,15 +231,26 @@ class MinnaNoNihongoLessonAudioRenderer:
             )
             should_render = (not only_set or item["audio_id"] in only_set) and (force or not existing_ready)
             if not dry_run and should_render:
-                print(
-                    f"  ▶️ [Azure JA TTS] {item['audio_id']} "
-                    f"| voice={voice} | {item.get('source_text', '')[:80]}"
-                )
-                self._synthesize_azure(
-                    text=item.get("source_text") or "",
-                    output_path=audio_file,
-                    voice=voice,
-                )
+                if self.provider == "voicestudio":
+                    print(
+                        f"  ▶️ [VoiceStudio JA TTS] {item['audio_id']} "
+                        f"| voice={voice} | {item.get('source_text', '')[:80]}"
+                    )
+                    self._synthesize_voicestudio(
+                        text=item.get("source_text") or "",
+                        output_path=audio_file,
+                        voice=voice,
+                    )
+                else:
+                    print(
+                        f"  ▶️ [Azure JA TTS] {item['audio_id']} "
+                        f"| voice={voice} | {item.get('source_text', '')[:80]}"
+                    )
+                    self._synthesize_azure(
+                        text=item.get("source_text") or "",
+                        output_path=audio_file,
+                        voice=voice,
+                    )
                 duration_seconds = self._probe_audio_duration_seconds(audio_file)
                 status = "ready"
             elif not dry_run and reuse_existing and existing_item:
@@ -233,7 +260,7 @@ class MinnaNoNihongoLessonAudioRenderer:
                 status = "skipped"
             rendered_items.append({
                 **item,
-                "provider": self.PROVIDER,
+                "provider": self.provider,
                 "mode": "sentence_audio",
                 "voice": voice,
                 "codec": self.codec,
@@ -278,7 +305,7 @@ class MinnaNoNihongoLessonAudioRenderer:
                 "lesson_id": lesson_id,
                 "course_id": course_id,
                 "lesson_title": lesson_metadata.get("title", ""),
-                "provider": self.PROVIDER,
+                "provider": self.provider,
                 "mode": "sentence_audio",
                 "dry_run": dry_run,
                 "only_audio_ids": sorted(only_set),
@@ -347,6 +374,13 @@ class MinnaNoNihongoLessonAudioRenderer:
 
         return items
 
+    def _map_voice_for_provider(self, voice: str) -> str:
+        if self.provider != "voicestudio":
+            return voice
+        from content_builder.core.voicestudio_client import VoiceProfileRegistry
+        registry = VoiceProfileRegistry()
+        return registry.mnn_profile_for_azure_voice(voice).profile_key
+
     def resolve_voice(
         self,
         speaker: str,
@@ -356,29 +390,31 @@ class MinnaNoNihongoLessonAudioRenderer:
         lesson_role_voice_map: dict[str, str] | None = None,
     ) -> str:
         if source_section != "dialogue":
-            return self.default_voice
+            return self._map_voice_for_provider(self.default_voice)
 
         key = self._speaker_key(speaker)
         if key in self.NARRATION_SPEAKERS:
-            return self.DEFAULT_NARRATION_VOICE
+            return self._map_voice_for_provider(self.DEFAULT_NARRATION_VOICE)
 
         if lesson_role_voice_map and key in lesson_role_voice_map:
-            return lesson_role_voice_map[key]
+            return self._map_voice_for_provider(lesson_role_voice_map[key])
 
         if key in self.role_voice_map:
-            return self.role_voice_map[key]
+            return self._map_voice_for_provider(self.role_voice_map[key])
 
         if self._is_intermediate_lesson(lesson_id) and key in self.INTERMEDIATE_ROLE_VOICE_MAP:
-            return self.INTERMEDIATE_ROLE_VOICE_MAP[key]
+            return self._map_voice_for_provider(self.INTERMEDIATE_ROLE_VOICE_MAP[key])
 
         if key in {"a", "A"}:
-            return self.DEFAULT_DIALOGUE_VOICES[0]
+            return self._map_voice_for_provider(self.DEFAULT_DIALOGUE_VOICES[0])
         if key in {"b", "B"}:
-            return self.DEFAULT_DIALOGUE_VOICES[1]
+            return self._map_voice_for_provider(self.DEFAULT_DIALOGUE_VOICES[1])
         if not key or key.lower() == "speaker":
             index = int(source_ref or 0)
-            return self.DEFAULT_DIALOGUE_VOICES[index % len(self.DEFAULT_DIALOGUE_VOICES)]
-        return self.default_voice
+            return self._map_voice_for_provider(
+                self.DEFAULT_DIALOGUE_VOICES[index % len(self.DEFAULT_DIALOGUE_VOICES)]
+            )
+        return self._map_voice_for_provider(self.default_voice)
 
     def _lesson_role_voice_map(self, items: list[dict[str, Any]], lesson_id: int | str | None = None) -> dict[str, str]:
         if not self._is_intermediate_lesson(lesson_id):
@@ -459,6 +495,29 @@ class MinnaNoNihongoLessonAudioRenderer:
         for item in items:
             item["start_time_seconds"] = 0.0
             item["end_time_seconds"] = 0.0
+
+    def _get_voicestudio_client(self):
+        if self._voicestudio_client is None:
+            from content_builder.core.voicestudio_client import VoiceStudioClient
+            self._voicestudio_client = VoiceStudioClient()
+        return self._voicestudio_client
+
+    def _synthesize_voicestudio(self, text: str, output_path: Path, voice: str) -> None:
+        from content_builder.core.voicestudio_client import azure_rate_to_speed
+
+        tts_text = self._prepare_tts_text(text)
+        client = self._get_voicestudio_client()
+        speed = azure_rate_to_speed(self.rate, default=0.9)
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        client.synthesize(
+            tts_text,
+            output_path,
+            voice=voice,
+            language="ja",
+            speed=speed,
+            response_format=self.codec,
+            sample_rate=self.sample_rate,
+        )
 
     def _synthesize_azure(self, text: str, output_path: Path, voice: str) -> None:
         api_keys = _azure_tts_keys()

@@ -70,6 +70,14 @@ class Task4CExplanationComposer:
         duration_seconds = self._normalize_duration(segment.get("estimated_duration_seconds", 12))
         on_screen_text = segment.get("on_screen_text", {}) if isinstance(segment.get("on_screen_text"), dict) else {}
         narration = segment.get("narration", {}) if isinstance(segment.get("narration"), dict) else {}
+        raw_beats = segment.get("narration_beats") or narration.get("beats")
+        beats = []
+        subtitle_en = (narration.get("subtitle_en") or "").strip()
+        if isinstance(raw_beats, list) and raw_beats:
+            from content_builder.core.narration_beats import compile_beats_to_subtitle, normalize_beats
+            beats = normalize_beats(raw_beats, default_target_lang="zh")
+            if beats:
+                subtitle_en = compile_beats_to_subtitle(beats, target_lang="zh", tagged=True)
         highlight_words = segment.get("highlight_words", []) if isinstance(segment.get("highlight_words"), list) else []
         grammar_points = segment.get("grammar_points", []) if isinstance(segment.get("grammar_points"), list) else []
 
@@ -106,8 +114,10 @@ class Task4CExplanationComposer:
             "teaching_goal": (segment.get("teaching_goal") or "").strip(),
             "narration_track": {
                 "mode": "voice_over",
-                "subtitle_en": (narration.get("subtitle_en") or "").strip(),
+                "subtitle_en": subtitle_en,
+                **({"beats": beats} if beats else {}),
             },
+            **({"narration_beats": beats} if beats else {}),
             "visual_blocks": cards,
             "highlight_words": highlight_words,
             "grammar_points": grammar_points,

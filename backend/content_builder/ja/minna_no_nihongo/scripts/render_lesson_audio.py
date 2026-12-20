@@ -125,7 +125,8 @@ def main() -> None:
     parser.add_argument("--lesson", default="lesson001", help="Lesson number or slug, e.g. 001 or lesson001.")
     parser.add_argument("--support-lang", default="zh")
     parser.add_argument("--only", action="append", help="Render only specific audio_id(s), comma-separated allowed.")
-    parser.add_argument("--render", action="store_true", help="Call Azure TTS and write rendered audio metadata.")
+    parser.add_argument("--render", action="store_true", help="Call TTS (Azure or VoiceStudio) and write rendered audio metadata.")
+    parser.add_argument("--provider", default="", help="Optional TTS provider override: azure_tts | voicestudio.")
     parser.add_argument("--dry-run", action="store_true", help="Preview metadata only. This is the default.")
     parser.add_argument("--force", action="store_true", help="Re-render existing ready files.")
     parser.add_argument("--write-json", action="store_true", help="Write JSON even in dry-run mode.")
@@ -158,7 +159,7 @@ def main() -> None:
     if isinstance(repaired.get("pipeline_diagnostics"), dict):
         normalized["pipeline_diagnostics"] = repaired["pipeline_diagnostics"]
 
-    renderer = MinnaNoNihongoLessonAudioRenderer()
+    renderer = MinnaNoNihongoLessonAudioRenderer(provider=args.provider or None)
     available_audio_ids = {item["audio_id"] for item in renderer.extract_sentence_items(normalized)}
     unknown = sorted(only_audio_ids - available_audio_ids)
     if unknown:
