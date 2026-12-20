@@ -34,7 +34,15 @@ export const buildLessonAudioUrl = (lessonAudioAssets, apiBase) => {
     return buildAbsoluteAudioUrl(relativeUrl, apiBase);
 };
 
-export default function useTeachingAudio({ lessonAudioAssets, lessonFullAudioUrl, apiBase, courseId, lessonId }) {
+export default function useTeachingAudio({
+    lessonAudioAssets,
+    lessonFullAudioUrl,
+    apiBase,
+    courseId,
+    lessonId,
+    canRenewLessonMedia = false,
+    targetLanguage = 'zh',
+}) {
     const [playingKey, setPlayingKey] = useState(null);
     const [audioLoadingKey, setAudioLoadingKey] = useState(null);
     const [lessonAudioDuration, setLessonAudioDuration] = useState(0);
@@ -52,7 +60,7 @@ export default function useTeachingAudio({ lessonAudioAssets, lessonFullAudioUrl
     const lessonAudioSectionRef = useRef(null);
 
     const renewAudioUrl = useCallback(async (assetRef) => {
-        if (!courseId || !lessonId || !assetRef) return '';
+        if (!canRenewLessonMedia || !courseId || !lessonId || !assetRef) return '';
         try {
             const result = await renewLessonAudioUrl({ courseId, lessonId, assetRef });
             return buildAbsoluteAudioUrl(result?.audio_url, apiBase);
@@ -60,7 +68,7 @@ export default function useTeachingAudio({ lessonAudioAssets, lessonFullAudioUrl
             console.error('刷新课程音频链接失败:', error);
             return '';
         }
-    }, [apiBase, courseId, lessonId]);
+    }, [apiBase, canRenewLessonMedia, courseId, lessonId]);
 
     const audioAssetMap = useMemo(() => {
         const map = new Map();
@@ -161,7 +169,7 @@ export default function useTeachingAudio({ lessonAudioAssets, lessonFullAudioUrl
     }, [lessonAudioRate]);
 
     useEffect(() => {
-        if (!lessonFullAudioUrl && !lessonAudioAssets?.full_audio) {
+        if (!lessonFullAudioUrl && !lessonAudioAssets?.full_audio?.audio_url) {
             setShowFloatingLessonAudio(false);
             return;
         }
@@ -187,17 +195,24 @@ export default function useTeachingAudio({ lessonAudioAssets, lessonFullAudioUrl
         };
     }, [lessonAudioAssets?.full_audio, lessonFullAudioUrl]);
 
-    const playFromUrl = useCallback(async (url, key, assetRef = '') => {
-        if (!url && !assetRef) return;
-        const initialUrl = url || await renewAudioUrl(assetRef);
-        if (!initialUrl) return;
-
+    const playFromUrl = useCallback(async (url, key, assetRef = '', onUnavailable = null) => {
         if (audioLoadingKey === key) {
             return;
         }
 
         if (playingKey === key) {
             stopCurrentAudio();
+            return;
+        }
+
+        if (!url && !assetRef) {
+            onUnavailable?.();
+            return;
+        }
+
+        const initialUrl = url || await renewAudioUrl(assetRef);
+        if (!initialUrl) {
+            onUnavailable?.();
             return;
         }
 
@@ -233,36 +248,56 @@ export default function useTeachingAudio({ lessonAudioAssets, lessonFullAudioUrl
             setAudioLoadingKey(clearIfStillCurrent);
         };
         let hasRenewed = false;
+        let hasTriggeredFallback = false;
         const cleanupFailedAudio = () => {
             if (audioRef.current === audio) audioRef.current = null;
             releaseGlobalAudio(audio);
             setPlayingKey(clearIfStillCurrent);
             setAudioLoadingKey(clearIfStillCurrent);
         };
-        const retryWithRenewedUrl = async () => {
-            if (hasRenewed || !assetRef) {
+        const fallbackOrCleanup = () => {
+            const isCurrent = audioRef.current === audio;
+            cleanupFailedAudio();
+            if (isCurrent && !hasTriggeredFallback && onUnavailable) {
+                hasTriggeredFallback = true;
+                onUnavailable();
+            }
+        };
+        const retryWithRenewedUrl = async (error = null) => {
+            if (audioRef.current !== audio) return;
+            if (error?.name === 'AbortError' || error?.name === 'NotAllowedError') {
                 cleanupFailedAudio();
+                return;
+            }
+            if (hasRenewed || !assetRef) {
+                fallbackOrCleanup();
                 return;
             }
             hasRenewed = true;
             const renewedUrl = await renewAudioUrl(assetRef);
+            if (audioRef.current !== audio) return;
             if (!renewedUrl) {
-                cleanupFailedAudio();
+                fallbackOrCleanup();
                 return;
             }
             audio.src = renewedUrl;
             try {
                 await audio.play();
-            } catch (error) {
-                console.error('刷新链接后播放音频失败:', error);
-                cleanupFailedAudio();
+            } catch (retryError) {
+                console.error('刷新链接后播放音频失败:', retryError);
+                if (audioRef.current !== audio) return;
+                if (retryError?.name === 'AbortError' || retryError?.name === 'NotAllowedError') {
+                    cleanupFailedAudio();
+                    return;
+                }
+                fallbackOrCleanup();
             }
         };
 
         audio.onerror = () => { void retryWithRenewedUrl(); };
         audio.play().catch((error) => {
             console.error('播放音频失败:', error);
-            void retryWithRenewedUrl();
+            void retryWithRenewedUrl(error);
         });
     }, [audioLoadingKey, playingKey, renewAudioUrl, stopCurrentAudio, stopLessonAudio]);
 
@@ -281,17 +316,19 @@ export default function useTeachingAudio({ lessonAudioAssets, lessonFullAudioUrl
         const item = audioAssetMap.get(`dialogue:${normalizedLineRef}`) || audioAssetMap.get(`line:${normalizedLineRef}`);
         const readyUrl = buildAbsoluteAudioUrl(item?.audio_url, apiBase);
         const playbackKey = `line-${lineRef}`;
+        const assetRef = canRenewLessonMedia && item ? audioAssetRef(item, lineRef) : '';
+        const ttsLang = targetLanguage || 'zh';
 
-        if (readyUrl || audioAssetRef(item, lineRef)) {
-            playFromUrl(readyUrl, playbackKey, audioAssetRef(item, lineRef));
+        if (readyUrl || assetRef) {
+            playFromUrl(readyUrl, playbackKey, assetRef, () => playTtsFallback(text, playbackKey, ttsLang));
             return;
         }
 
-        playTtsFallback(text, playbackKey);
-    }, [apiBase, audioAssetMap, playFromUrl, playTtsFallback]);
+        playTtsFallback(text, playbackKey, ttsLang);
+    }, [apiBase, audioAssetMap, canRenewLessonMedia, playFromUrl, playTtsFallback, targetLanguage]);
 
     const handleLessonAudioToggle = useCallback(async () => {
-        const initialUrl = lessonFullAudioUrl || await renewAudioUrl('full');
+        const initialUrl = lessonFullAudioUrl || (canRenewLessonMedia ? await renewAudioUrl('full') : '');
         if (!initialUrl) return;
 
         if (!lessonAudioRef.current) {
@@ -323,7 +360,7 @@ export default function useTeachingAudio({ lessonAudioAssets, lessonFullAudioUrl
             };
             let hasRenewed = false;
             audio.onerror = () => {
-                if (hasRenewed) {
+                if (hasRenewed || !canRenewLessonMedia) {
                     setIsLessonAudioPlaying(false);
                     releaseGlobalAudio(audio);
                     return;
@@ -362,7 +399,7 @@ export default function useTeachingAudio({ lessonAudioAssets, lessonFullAudioUrl
             setIsLessonAudioPlaying(false);
             releaseGlobalAudio(audio);
         }
-    }, [isLessonAudioPlaying, lessonAudioRate, lessonAudioVolume, lessonFullAudioUrl, renewAudioUrl, stopCurrentAudio]);
+    }, [canRenewLessonMedia, isLessonAudioPlaying, lessonAudioRate, lessonAudioVolume, lessonFullAudioUrl, renewAudioUrl, stopCurrentAudio]);
 
     const handleLessonAudioSeek = useCallback((event) => {
         const nextTime = Number(event.target.value || 0);

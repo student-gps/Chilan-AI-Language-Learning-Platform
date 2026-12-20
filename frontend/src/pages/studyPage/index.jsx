@@ -61,6 +61,7 @@ export default function StudyPage({ resolvedCourseId = null, resolvedCourse = nu
     const [studyCapabilities, setStudyCapabilities] = useState({
         can_practice: false,
         can_write_progress: false,
+        can_renew_lesson_media: false,
     });
     const [showPinyinBtn, setShowPinyinBtn] = useState(false);
     const [pinyinPopoverOpen, setPinyinPopoverOpen] = useState(false);
@@ -94,6 +95,7 @@ export default function StudyPage({ resolvedCourseId = null, resolvedCourse = nu
             setStudyCapabilities({
                 can_practice: !!capabilities.can_practice,
                 can_write_progress: !!capabilities.can_write_progress,
+                can_renew_lesson_media: !!capabilities.can_renew_lesson_media,
             });
             setShowPinyinBtn(isChinese(getLessonTargetLanguage(lessonContent, course)) && !isNewConceptContent(lessonContent, course));
 
@@ -300,6 +302,7 @@ export default function StudyPage({ resolvedCourseId = null, resolvedCourse = nu
                             isDirectLesson={!!lessonId}
                             isBrowseMode={isBrowseEntry}
                             canStartPractice={!isBrowseEntry && studyCapabilities.can_practice}
+                            canRenewLessonMedia={studyCapabilities.can_renew_lesson_media}
                             hasPracticeItems={!!studyData?.practice_deferred || (studyData?.pending_items || []).length > 0}
                         />
                     )}

@@ -80,6 +80,7 @@ export default function TeachingSection({
     isDirectLesson,
     isBrowseMode = false,
     canStartPractice = true,
+    canRenewLessonMedia = false,
     hasPracticeItems = true,
 }) {
     const { t, i18n } = useTranslation();
@@ -133,7 +134,9 @@ export default function TeachingSection({
         : (isMixedMode ? `🎭 ${t('teaching_content')}` : `💬 ${t('teaching_dialogue')}`);
     const lineItems = dialogues?.flatMap((section) => section.lines || []) || [];
     const lessonFullAudioUrl = buildLessonAudioUrl(lesson_audio_assets, API_BASE);
-    const hasLessonFullAudio = Boolean(lesson_audio_assets?.full_audio);
+    const hasLessonFullAudio = Boolean(
+        lessonFullAudioUrl || (canRenewLessonMedia && lesson_audio_assets?.full_audio?.status === 'ready')
+    );
     const {
         playingKey,
         audioLoadingKey,
@@ -162,6 +165,8 @@ export default function TeachingSection({
         apiBase: API_BASE,
         courseId,
         lessonId: lesson_metadata.lesson_id,
+        canRenewLessonMedia,
+        targetLanguage,
     });
 
     if (!data) return null;
