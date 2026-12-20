@@ -341,6 +341,11 @@ const withResolvedLanguages = (config, metadata = {}) => {
         metadata,
         config.supportLanguage || config.ttsLanguage || (targetLanguage === 'zh' ? 'en' : 'zh'),
     );
+    const ttsLanguage = normalizeLangCode(
+        metadata.tts_language || config.ttsLanguage || config.audioLanguage || supportLanguage,
+        supportLanguage,
+    );
+    const isChinesePrompt = config.promptMode !== 'listen_write' && ttsLanguage === 'zh';
 
     return {
         ...config,
@@ -349,7 +354,9 @@ const withResolvedLanguages = (config, metadata = {}) => {
         supportLanguage,
         speechLanguage: normalizeLangCode(metadata.speech_language || config.speechLanguage || targetLanguage, targetLanguage),
         audioLanguage: normalizeLangCode(metadata.audio_language || config.audioLanguage || config.ttsLanguage || supportLanguage, supportLanguage),
-        ttsLanguage: normalizeLangCode(metadata.tts_language || config.ttsLanguage || config.audioLanguage || supportLanguage, supportLanguage),
+        ttsLanguage,
+        autoPlayPrompt: Boolean(config.autoPlayPrompt || isChinesePrompt),
+        replayPrompt: Boolean(config.replayPrompt || isChinesePrompt),
     };
 };
 

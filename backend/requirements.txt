@@ -9,7 +9,7 @@ openai
 dashscope
 zai-sdk
 voyageai
-edge-tts
+edge-tts>=7.3.0
 python-jose[cryptography]
 PyJWT
 passlib[bcrypt]

@@ -231,8 +231,14 @@ export default function PracticeSection({ questions, isReview, onAllDone, course
         claimGlobalAudio(audio);
         audio.onpause = () => releaseGlobalAudio(audio);
         audio.onended = () => releaseGlobalAudio(audio);
-        audio.onerror = () => releaseGlobalAudio(audio);
-        audio.play().catch(() => releaseGlobalAudio(audio));
+        audio.onerror = (event) => {
+            console.warn('题目音频加载失败:', { text, language, event });
+            releaseGlobalAudio(audio);
+        };
+        audio.play().catch((error) => {
+            console.warn('题目音频自动播放被拦截或失败:', { text, language, error });
+            releaseGlobalAudio(audio);
+        });
     }, []);
 
     const playQuestionAudio = useCallback(() => {
@@ -265,18 +271,18 @@ export default function PracticeSection({ questions, isReview, onAllDone, course
     };
 
     useEffect(() => {
-        if (!currentQuestion || speechMode || !questionConfig.autoPlayPrompt) return;
+        if (!currentQuestion || isListenWrite || isRecording || feedback || !questionConfig.autoPlayPrompt || !currentQuestion.original_text) return;
 
         const questionKey = `${currentQuestion.item_id || currentQuestion.question_id || currentIndex}:${currentQuestion.original_text || ''}`;
         if (lastAutoPlayedKeyRef.current === questionKey) return;
 
-        lastAutoPlayedKeyRef.current = questionKey;
         const timer = setTimeout(() => {
+            lastAutoPlayedKeyRef.current = questionKey;
             playAudio(currentQuestion.original_text, questionConfig.ttsLanguage || 'zh');
         }, 250);
 
         return () => clearTimeout(timer);
-    }, [currentQuestion, currentIndex, playAudio, speechMode, questionConfig.autoPlayPrompt, questionConfig.ttsLanguage]);
+    }, [currentQuestion, currentIndex, feedback, isListenWrite, isRecording, playAudio, questionConfig.autoPlayPrompt, questionConfig.ttsLanguage]);
 
     // Auto-play dialogue/audio prompt when arriving at a listen-write question.
     useEffect(() => {
@@ -284,9 +290,11 @@ export default function PracticeSection({ questions, isReview, onAllDone, course
 
         const questionKey = `lw-${currentQuestion.item_id || currentQuestion.question_id || currentIndex}`;
         if (lastAutoPlayedKeyRef.current === questionKey) return;
-        lastAutoPlayedKeyRef.current = questionKey;
 
-        const timer = setTimeout(() => playQuestionAudio(), 350);
+        const timer = setTimeout(() => {
+            lastAutoPlayedKeyRef.current = questionKey;
+            playQuestionAudio();
+        }, 350);
         return () => clearTimeout(timer);
     }, [currentQuestion, currentIndex, isListenWrite, playQuestionAudio]);
 
