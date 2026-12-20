@@ -6,6 +6,24 @@ from services.utils.monitor import PerformanceMonitor
 
 
 class StudyEvaluator:
+    _SENTENCE_PUNCT_RE = re.compile(r"[.!?。？！…]")
+    _NON_GLOSS_QUESTION_TYPES = frozenset({
+        "LISTEN_WRITE",
+        "SPEAK",
+        "PATTERN_DRILL",
+        "PARTICLE_FILL",
+        "CONJUGATION",
+        "TONE_MARKING",
+        "MEASURE_WORD_FILL",
+        "SENTENCE_SOURCE_TO_TARGET",
+        "SENTENCE_TARGET_TO_SOURCE",
+        "TARGET_LISTEN_WRITE",
+        "TARGET_SPEAK",
+        "CN_LISTEN_WRITE",
+        "JA_LISTEN_WRITE",
+        "JA_SPEAK",
+        "SUPPORT_TO_TARGET",
+    })
     SPEECH_DEFAULT_CONFIG = {
         "pass_threshold": 0.88,
         "review_threshold": 0.78,
@@ -51,6 +69,68 @@ class StudyEvaluator:
             if normalized in {"0", "false", "no", "n", "off"}:
                 return False
         return default
+
+    @classmethod
+    def expand_exact_standards(
+        cls,
+        standards: List[str],
+        *,
+        origin: str = "",
+        q_type: str = "",
+    ) -> List[str]:
+        """Expand comma/semicolon-separated vocab gloss lists while preserving sentence answers intact."""
+        expanded: List[str] = []
+        seen = set()
+
+        def _add(val: str) -> None:
+            cleaned = (val or "").strip()
+            if cleaned and cleaned not in seen:
+                seen.add(cleaned)
+                expanded.append(cleaned)
+
+        normalized_type = (q_type or "").strip().upper()
+        origin_text = (origin or "").strip()
+        can_split_gloss = (
+            normalized_type not in cls._NON_GLOSS_QUESTION_TYPES
+            and not normalized_type.endswith("_SPEAK")
+            and bool(origin_text)
+            and len(origin_text) <= 8
+            and not cls._SENTENCE_PUNCT_RE.search(origin_text)
+            and "..." not in origin_text
+        )
+
+        for std in standards or []:
+            text = str(std or "").strip()
+            if not text:
+                continue
+            _add(text)
+            if not can_split_gloss:
+                continue
+            if cls._SENTENCE_PUNCT_RE.search(text) or "..." in text:
+                continue
+            parts: List[str] = []
+            buf: List[str] = []
+            depth = 0
+            for ch in text:
+                if ch in "(（":
+                    depth += 1
+                elif ch in ")）" and depth > 0:
+                    depth -= 1
+                elif ch in ",;；" and depth == 0:
+                    seg = "".join(buf).strip()
+                    if seg:
+                        parts.append(seg)
+                    buf = []
+                    continue
+                buf.append(ch)
+            tail = "".join(buf).strip()
+            if tail:
+                parts.append(tail)
+            if len(parts) >= 2 and all(len(p.split()) <= 5 for p in parts):
+                for part in parts:
+                    _add(part)
+
+        return expanded
 
     def check_exact(self, user_ans: str, standards: List[str]) -> bool:
         cleaned_user = self._clean(user_ans)

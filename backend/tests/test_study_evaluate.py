@@ -181,6 +181,50 @@ class StudyEvaluateSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
         self.assertEqual(evaluator.received_metadata["prompt_language"], "zh")
         self.assertEqual(evaluator.received_metadata["answer_language"], "en")
 
+    def test_study_evaluate_french_gloss_item_matches_tier1_exact(self):
+        def handler(query, params):
+            if "FROM user_courses" in query:
+                return {"fetchone": (1,)}
+            if "SELECT q.item_id as item_pk" in query:
+                return {
+                    "fetchone": {
+                        "item_pk": 3941,
+                        "question_id": 2,
+                        "course_id": 2,
+                        "lesson_id": 101,
+                        "question_type": "CN_TO_FR",
+                        "original_text": "好",
+                        "standard_answers": ["bien, bon, agréable, d'accord, c'est convenu"],
+                        "item_metadata": {},
+                        "course_support_language": "français",
+                        "stability": 0.6,
+                        "difficulty": 4.0,
+                        "recent_history": [],
+                        "state": 0,
+                    }
+                }
+            return {}
+
+        fake_db = FakeConnection(handler)
+        from services.study.evaluator_service import StudyEvaluator
+        real_ev = StudyEvaluator(tools=None)
+
+        with patch.object(study, "get_connection", return_value=fake_db), \
+             patch.object(study, "_get_evaluator_service", return_value=real_ev), \
+             patch.object(study.PerformanceMonitor, "report"), \
+             patch.object(study, "scheduler", FakeScheduler()):
+            response = self.client.post(
+                "/study/evaluate",
+                json={"item_id": 3941, "user_answer": "Bien", "input_mode": "text"},
+                headers=auth_headers(),
+            )
+
+        self.assertEqual(response.status_code, 200)
+        body = response.json()
+        self.assertEqual(body["status"], "success")
+        self.assertTrue(body["data"]["isCorrect"])
+        self.assertEqual(body["data"]["judgedBy"], "Regex")
+
     @staticmethod
     async def _get_embedding(*args, **kwargs):  # noqa: ARG004
         return [0.0]

@@ -64,6 +64,54 @@ class TestCheckExact(unittest.TestCase):
     def test_chinese_punctuation_stripped(self):
         self.assertTrue(self.ev.check_exact("你好！", ["你好"]))
 
+    def test_expand_exact_standards_splits_vocab_glosses(self):
+        expanded = StudyEvaluator.expand_exact_standards(
+            ["bien, bon, agréable, d'accord, c'est convenu"],
+            origin="好",
+            q_type="CN_TO_FR",
+        )
+        self.assertTrue(self.ev.check_exact("Bien", expanded))
+        self.assertTrue(self.ev.check_exact("d’accord", expanded))
+        self.assertTrue(self.ev.check_exact("c'est convenu", expanded))
+
+    def test_expand_exact_standards_respects_parentheses_and_semicolons(self):
+        expanded = StudyEvaluator.expand_exact_standards(
+            ["Li (un nom de famille) ; prune"],
+            origin="李",
+            q_type="CN_TO_FR",
+        )
+        self.assertIn("prune", expanded)
+        self.assertTrue(self.ev.check_exact("prune", expanded))
+
+        paren_only = StudyEvaluator.expand_exact_standards(
+            ["(measure word for bus stops, train stops, etc.)"],
+            origin="站",
+            q_type="TRANSLATE",
+        )
+        self.assertEqual(paren_only, ["(measure word for bus stops, train stops, etc.)"])
+
+    def test_expand_exact_standards_does_not_split_sentences_or_listen_write(self):
+        sentence = StudyEvaluator.expand_exact_standards(
+            ["请问, 你贵姓?"],
+            origin="Puis-je vous demander votre nom de famille ?",
+            q_type="FR_TO_CN",
+        )
+        self.assertEqual(sentence, ["请问, 你贵姓?"])
+
+        listen_write = StudyEvaluator.expand_exact_standards(
+            ["是,我是北京人。"],
+            origin="是",
+            q_type="LISTEN_WRITE",
+        )
+        self.assertEqual(listen_write, ["是,我是北京人。"])
+
+        ellipsis = StudyEvaluator.expand_exact_standards(
+            ["non seulement ..., mais aussi ..."],
+            origin="不但…，而且…",
+            q_type="CN_TO_FR",
+        )
+        self.assertEqual(ellipsis, ["non seulement ..., mais aussi ..."])
+
 
 # ─────────────────────────────────────────────
 # get_speech_eval_config

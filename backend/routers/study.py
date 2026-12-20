@@ -427,7 +427,13 @@ async def evaluate_answer(
                 }
 
         t1_start = time.perf_counter()
-        is_exact = evaluator.check_exact(effective_answer, normalized_answers)
+        from services.study.evaluator_service import StudyEvaluator
+        exact_standards = StudyEvaluator.expand_exact_standards(
+            normalized_answers,
+            origin=resolved_original_text,
+            q_type=resolved_question_type,
+        )
+        is_exact = evaluator.check_exact(effective_answer, exact_standards)
         pm.record("Tier 1 (Regex)", time.perf_counter() - t1_start)
 
         if is_exact:

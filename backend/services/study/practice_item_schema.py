@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Any, Mapping
 
 
@@ -24,35 +25,52 @@ _LANGUAGE_ALIASES = {
     "cn": "zh",
     "zh": "zh",
     "chinese": "zh",
+    "中文": "zh",
     "jp": "ja",
     "ja": "ja",
     "japanese": "ja",
+    "日本語": "ja",
     "en": "en",
     "english": "en",
     "fr": "fr",
     "french": "fr",
+    "français": "fr",
+    "francais": "fr",
     "de": "de",
     "german": "de",
+    "deutsch": "de",
     "ko": "ko",
     "korean": "ko",
+    "한국어": "ko",
     "ru": "ru",
     "russian": "ru",
+    "русский": "ru",
     "es": "es",
     "spanish": "es",
+    "español": "es",
+    "espanol": "es",
     "pt": "pt",
     "portuguese": "pt",
+    "português": "pt",
+    "portugues": "pt",
     "vi": "vi",
     "vietnamese": "vi",
+    "tiếng việt": "vi",
     "th": "th",
     "thai": "th",
+    "ภาษาไทย": "th",
     "ar": "ar",
     "arabic": "ar",
+    "عربية": "ar",
     "it": "it",
     "italian": "it",
+    "italiano": "it",
     "id": "id",
     "indonesian": "id",
+    "bahasa indonesia": "id",
     "ms": "ms",
     "malay": "ms",
+    "bahasa melayu": "ms",
 }
 
 _DIRECTION_PATTERN = re.compile(r"^(?P<prompt>[A-Z]+)_TO_(?P<answer>[A-Z]+)$")
@@ -64,7 +82,7 @@ class PracticeItemSchemaError(ValueError):
 
 
 def normalize_language_code(value: Any, *, field_name: str = "language") -> str:
-    normalized = str(value or "").strip().lower()
+    normalized = unicodedata.normalize("NFC", str(value or "")).strip().lower()
     resolved = _LANGUAGE_ALIASES.get(normalized)
     if not resolved:
         raise PracticeItemSchemaError(f"{field_name} must be a supported language code; got {value!r}")
