@@ -35,6 +35,7 @@
   "hero_desc": "تجاوز الحفظ الآلي. يستخدم Chilan نماذج LLM وFSRS لمساعدتك على التعلم بكفاءة.",
   "hero_btn_classroom": "ادخل الصف",
   "hero_btn_more": "عرض الميزات",
+  "hero_btn_subscribe": "اشترك",
   "feat_1_title": "Semantic Grading",
   "feat_1_desc": "Advanced LLM understanding allows for flexible expression instead of rigid matching.",
   "feat_2_title": "FSRS Scheduling",

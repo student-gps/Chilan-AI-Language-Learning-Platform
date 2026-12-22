@@ -35,6 +35,7 @@
   "hero_desc": "เลิกท่องจำแบบเดิม Chilan ใช้ LLM และ FSRS เพื่อช่วยให้คุณเรียนได้มีประสิทธิภาพขึ้น",
   "hero_btn_classroom": "เข้าห้องเรียน",
   "hero_btn_more": "ดูฟีเจอร์",
+  "hero_btn_subscribe": "สมัคร",
   "feat_1_title": "Semantic Grading",
   "feat_1_desc": "Advanced LLM understanding allows for flexible expression instead of rigid matching.",
   "feat_2_title": "FSRS Scheduling",

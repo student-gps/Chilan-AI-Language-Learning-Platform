@@ -35,6 +35,7 @@
   "hero_desc": "暗記を捨てて、会話を始めましょう。LLMとFSRSを搭載したChilanは、あなたの語学力を高めます。",
   "hero_btn_classroom": "教室に入る",
   "hero_btn_more": "機能を見る",
+  "hero_btn_subscribe": "登録",
   "feat_1_title": "意味論的評価",
   "feat_1_desc": "LLMによる高度な理解で、キーワード一致ではなく柔軟な表現を評価します。",
   "feat_2_title": "FSRSスケジューリング",

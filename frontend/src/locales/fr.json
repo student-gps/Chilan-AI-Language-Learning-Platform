@@ -35,6 +35,7 @@
   "hero_desc": "Arrêtez d'apprendre par cœur. Chilan utilise le LLM et l'algorithme FSRS pour une maîtrise efficace.",
   "hero_btn_classroom": "Entrer en classe",
   "hero_btn_more": "Explorer les fonctions",
+  "hero_btn_subscribe": "S’abonner",
   "feat_1_title": "Évaluation sémantique",
   "feat_1_desc": "La compréhension LLM permet une expression flexible au lieu d'une correspondance rigide.",
   "feat_2_title": "Planification FSRS",

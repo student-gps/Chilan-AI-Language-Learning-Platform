@@ -35,6 +35,7 @@
   "hero_desc": "Beyond rote memorization. Chilan uses LLM for deep analysis and FSRS algorithm for efficient mastery.",
   "hero_btn_classroom": "Enter Classroom",
   "hero_btn_more": "Explore Features",
+  "hero_btn_subscribe": "Subscribe",
   "feat_1_title": "Semantic Grading",
   "feat_1_desc": "Advanced LLM understanding allows for flexible expression instead of rigid matching.",
   "feat_2_title": "FSRS Scheduling",

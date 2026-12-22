@@ -35,6 +35,7 @@
   "hero_desc": "Tinggalkan hafalan mekanis. Chilan memakai LLM dan FSRS agar belajar lebih efektif.",
   "hero_btn_classroom": "Masuk kelas",
   "hero_btn_more": "Lihat fitur",
+  "hero_btn_subscribe": "Berlangganan",
   "feat_1_title": "Semantic Grading",
   "feat_1_desc": "Advanced LLM understanding allows for flexible expression instead of rigid matching.",
   "feat_2_title": "FSRS Scheduling",

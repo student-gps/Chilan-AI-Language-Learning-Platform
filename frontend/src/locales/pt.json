@@ -35,6 +35,7 @@
   "hero_desc": "Deixe a memorização mecânica para trás. Chilan usa LLM e FSRS para ajudar você a aprender melhor.",
   "hero_btn_classroom": "Entrar na sala",
   "hero_btn_more": "Ver recursos",
+  "hero_btn_subscribe": "Assinar",
   "feat_1_title": "Semantic Grading",
   "feat_1_desc": "Advanced LLM understanding allows for flexible expression instead of rigid matching.",
   "feat_2_title": "FSRS Scheduling",

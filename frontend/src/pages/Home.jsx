@@ -23,7 +23,6 @@ export default function Home() {
         || null;
     const billingCountdown = useRemainingCountdown(billingTargetIso);
     const billingCountdownText = formatCountdownText(billingCountdown, t('billing_day_short'));
-    const priceDisplay = `${billingStatus?.amount_label || '€12'} / ${t('billing_year')}`;
 
     useEffect(() => {
         setAuthState(getAuthState());
@@ -77,9 +76,9 @@ export default function Home() {
                     </a>
                     <Link
                         to="/pricing"
-                        className="px-8 py-5 bg-white text-slate-600 border border-slate-200 rounded-2xl font-bold text-lg hover:bg-slate-50 hover:text-slate-900 transition-all text-center"
+                        className="px-10 py-5 bg-white text-slate-600 border border-slate-200 rounded-2xl font-bold text-lg hover:bg-slate-50 hover:text-slate-900 transition-all text-center"
                     >
-                        {t('billing_page_title_prefix')} {priceDisplay}
+                        {t('hero_btn_subscribe')}
                     </Link>
                 </motion.div>
 

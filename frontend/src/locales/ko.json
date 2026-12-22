@@ -35,6 +35,7 @@
   "hero_desc": "기계적인 암기에서 벗어나세요. Chilan은 LLM과 FSRS로 더 효율적인 언어 학습을 돕습니다.",
   "hero_btn_classroom": "교실로 이동",
   "hero_btn_more": "기능 보기",
+  "hero_btn_subscribe": "구독",
   "feat_1_title": "의미 기반 평가",
   "feat_1_desc": "AI가 단순 키워드가 아니라 답변의 의미를 이해합니다.",
   "feat_2_title": "FSRS 복습 일정",

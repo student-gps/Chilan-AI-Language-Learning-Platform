@@ -43,6 +43,7 @@
   "hero_desc": "告别机械记忆。Chilan 利用 LLM 深度分析你的遣词造句，结合科学的 FSRS 算法，助你高效掌握地道外语。",
   "hero_btn_classroom": "进入教室",
   "hero_btn_more": "查看功能特性",
+  "hero_btn_subscribe": "订阅",
   "feat_1_title": "语义化评测",
   "feat_1_desc": "利用向量检索与 LLM，Chilan 能像真人老师一样理解你的回答逻辑。",
   "feat_2_title": "FSRS 动态调度",
