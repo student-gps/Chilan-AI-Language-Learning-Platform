@@ -258,33 +258,55 @@ def _split_narration_audio(
             pass
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-hide_banner",
-            "-loglevel",
-            "error",
-            "-ss",
-            f"{max(0, start_ms) / 1000:.3f}",
-            "-t",
-            f"{max(0.5, duration_ms / 1000):.3f}",
-            "-i",
-            str(narration_file),
-            "-vn",
-            "-codec:a",
-            "libmp3lame",
-            "-ac",
-            str(_SLIDE_AUDIO_CHANNELS),
-            "-ar",
-            str(_SLIDE_AUDIO_SAMPLE_RATE),
-            "-b:a",
-            _SLIDE_AUDIO_BITRATE,
-            "-f",
-            "mp3",
-            str(output_file),
-        ],
-        check=True,
+    from content_builder.core.audio_encoding import is_delivery_mp3_compliant, transcode_to_delivery_mp3
+
+    start_seconds = max(0, start_ms) / 1000
+    duration_seconds = max(0.5, duration_ms / 1000)
+    already_compliant, _ = is_delivery_mp3_compliant(
+        narration_file,
+        sample_rate=_SLIDE_AUDIO_SAMPLE_RATE,
+        channels=_SLIDE_AUDIO_CHANNELS,
+    )
+    if already_compliant:
+        tmp_file = output_file.with_suffix(".tmp.mp3")
+        try:
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-hide_banner",
+                    "-loglevel",
+                    "error",
+                    "-ss",
+                    f"{start_seconds:.3f}",
+                    "-t",
+                    f"{duration_seconds:.3f}",
+                    "-i",
+                    str(narration_file),
+                    "-vn",
+                    "-c:a",
+                    "copy",
+                    "-f",
+                    "mp3",
+                    str(tmp_file),
+                ],
+                check=True,
+            )
+            tmp_file.replace(output_file)
+            return output_file
+        except Exception:
+            pass
+        finally:
+            tmp_file.unlink(missing_ok=True)
+
+    transcode_to_delivery_mp3(
+        narration_file,
+        output_file,
+        bitrate=_SLIDE_AUDIO_BITRATE,
+        sample_rate=_SLIDE_AUDIO_SAMPLE_RATE,
+        channels=_SLIDE_AUDIO_CHANNELS,
+        start_seconds=start_seconds,
+        duration_seconds=duration_seconds,
     )
     return output_file
 

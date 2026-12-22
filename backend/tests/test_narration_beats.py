@@ -158,7 +158,7 @@ class BeatNarratorSharedCacheTests(unittest.TestCase):
                 model = "omnivoice"
                 def recipe_metadata(self):
                     return {"model": "omnivoice", "mode": "fake"}
-                def synthesize(self, text, output_path, *, voice, language, speed=0.9, model=None):
+                def synthesize(self, text, output_path, *, voice, language, speed=0.9, model=None, response_format="mp3"):
                     calls.append((text, voice, language, speed))
                     _write_wav(Path(output_path), duration=0.5)
 

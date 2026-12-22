@@ -251,6 +251,9 @@ class MinnaNoNihongoLessonAudioRenderer:
                         output_path=audio_file,
                         voice=voice,
                     )
+                    if self.codec.lower() == "mp3":
+                        from content_builder.core.audio_encoding import ensure_delivery_mp3
+                        ensure_delivery_mp3(audio_file)
                 duration_seconds = self._probe_audio_duration_seconds(audio_file)
                 status = "ready"
             elif not dry_run and reuse_existing and existing_item:
@@ -643,19 +646,13 @@ class MinnaNoNihongoLessonAudioRenderer:
                     ])
                     concat_parts.append(f"[{input_index}:a]")
                     input_index += 1
+            from content_builder.core.audio_encoding import ffmpeg_mp3_args
             cmd.extend([
                 "-filter_complex",
                 "".join(concat_parts) + f"concat=n={len(concat_parts)}:v=0:a=1[aout]",
                 "-map",
                 "[aout]",
-                "-ar",
-                "24000",
-                "-ac",
-                "1",
-                "-c:a",
-                "libmp3lame",
-                "-b:a",
-                "96k",
+                *ffmpeg_mp3_args(),
                 str(output_path),
             ])
             try:

@@ -146,7 +146,7 @@ def ensure_lessons_course_scoped_key(cur):
 # ==========================================
 # 3. R2 上传（入库前统一执行）
 # ==========================================
-def upload_assets_to_r2(data: dict, *, strict: bool = False) -> dict:
+def upload_assets_to_r2(data: dict, *, strict: bool = False, skip_shared_dialogue_audio: bool = False) -> dict:
     """
     上传 data 中所有本地音频和静态教学幻灯片到 R2，并将 object_key 和 media_url 写回 data。
     如果 R2 未配置或文件不存在，静默跳过。
@@ -253,7 +253,7 @@ def upload_assets_to_r2(data: dict, *, strict: bool = False) -> dict:
 
     # ── 1. 课文逐句音频 ──────────────────────────────────────────────────
     lesson_audio = data.get("lesson_audio_assets", {})
-    if isinstance(lesson_audio, dict):
+    if isinstance(lesson_audio, dict) and not skip_shared_dialogue_audio:
         for item in lesson_audio.get("items", []):
             if not isinstance(item, dict):
                 continue
@@ -712,6 +712,11 @@ if __name__ == "__main__":
     parser.add_argument("--pipeline", default="integrated_chinese", help="Pipeline artifact namespace.")
     parser.add_argument("--lang", default=None, help="Output language folder to scan.")
     parser.add_argument("--strict", action="store_true", help="Validate deliverable media and stop on missing storage, upload failures or DB failures.")
+    parser.add_argument(
+        "--skip-shared-dialogue-audio",
+        action="store_true",
+        help="Do not re-upload shared lesson_audio_assets (use when R2 already holds compressed 40k zh/audio/lesson* objects).",
+    )
     args = parser.parse_args()
 
 
@@ -764,7 +769,11 @@ if __name__ == "__main__":
                 require_quality(audit_lesson(lesson_data, artifact_root=artifact_root, lang=lang, media=True, deep=True))
 
             print("☁️ 上传本地资产到 R2...")
-            lesson_data = upload_assets_to_r2(lesson_data, strict=args.strict)
+            lesson_data = upload_assets_to_r2(
+                lesson_data,
+                strict=args.strict,
+                skip_shared_dialogue_audio=args.skip_shared_dialogue_audio,
+            )
 
             # 写回更新后的 object_key（供入库使用）
             with open(target_json, "w", encoding="utf-8") as _f:

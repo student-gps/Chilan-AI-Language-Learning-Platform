@@ -71,6 +71,10 @@ _LANGUAGE_ALIASES = {
     "ms": "ms",
     "malay": "ms",
     "bahasa melayu": "ms",
+    "hi": "hi",
+    "hindi": "hi",
+    "हिन्दी": "hi",
+    "हिंदी": "hi",
 }
 
 _DIRECTION_PATTERN = re.compile(r"^(?P<prompt>[A-Z]+)_TO_(?P<answer>[A-Z]+)$")

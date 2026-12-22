@@ -177,6 +177,7 @@ const GUIDE_TRANSLATIONS = {
     id: (s) => `Untuk ${s}, perhatikan posisi lidah, bentuk bibir, akhir nasal, dan hembusan udara.`,
     ms: (s) => `Untuk ${s}, perhatikan kedudukan lidah, bentuk bibir, akhiran nasal dan hembusan udara.`,
     it: (s) => `Per ${s}, osserva posizione della lingua, forma delle labbra, finale nasale e aspirazione.`,
+    hi: (s) => `${s} का उच्चारण करते समय जीभ की स्थिति, होंठों के आकार, नासिक्य अंत और हवा के प्रवाह (महाप्राण) पर ध्यान दें।`,
 };
 
 const NATIVE_HINTS = {
@@ -188,6 +189,7 @@ const NATIVE_HINTS = {
         pt: 'Mais próximo de um p sem sopro forte do que de b/v: feche os lábios e solte suavemente.',
         it: 'Più vicino a una p italiana senza soffio forte che a b: labbra chiuse, rilascio morbido.',
         ru: 'Ближе к русскому п без сильного выдоха, а не к звонкому б.',
+        hi: 'हिंदी के "प" जैसा, लेकिन बिना तेज़ हवा के।',
     },
     p: {
         en: 'Similar to "p" in "poke", with strong aspiration.',
@@ -197,6 +199,7 @@ const NATIVE_HINTS = {
         pt: 'Como p, mas com uma saída de ar bem mais forte que em português.',
         it: 'Come p, ma con un soffio d’aria più forte che in italiano.',
         ru: 'Как п, но с заметным придыханием после смычки.',
+        hi: 'हिंदी के "फ" (महाप्राण प) जैसा, लेकिन स्पष्ट हवा के झोंके के साथ।',
     },
     m: {
         en: 'Same basic sound as "m" in "mother".',
@@ -213,6 +216,7 @@ const NATIVE_HINTS = {
         id: 'Seperti m dalam bahasa Indonesia.',
         ms: 'Seperti m dalam bahasa Melayu.',
         it: 'Come m in "mamma".',
+        hi: 'हिंदी के "म" जैसा ही।',
     },
     f: {
         en: 'Same basic sound as "f" in "father".',
@@ -228,6 +232,7 @@ const NATIVE_HINTS = {
         id: 'Seperti f dalam bahasa Indonesia.',
         ms: 'Seperti f dalam bahasa Melayu.',
         it: 'Come f in "famiglia".',
+        hi: 'हिंदी/उर्दू के "फ़" (नुक्ते वाला) जैसा।',
     },
     d: {
         en: 'Similar to "d" in "dog", but with almost no puff of air.',
@@ -237,6 +242,7 @@ const NATIVE_HINTS = {
         pt: 'Mais próximo de t sem sopro forte do que de d.',
         it: 'Più vicino a una t italiana senza soffio forte che a d.',
         ru: 'Ближе к русскому т без сильного выдоха, а не к звонкому д.',
+        hi: 'हिंदी के दंत्य "त" जैसा, लेकिन बिना ज़्यादा हवा छोड़े।',
     },
     t: {
         en: 'Similar to "t" in "top", with clear aspiration.',
@@ -246,6 +252,7 @@ const NATIVE_HINTS = {
         pt: 'Como t, mas com uma saída de ar mais forte que em português.',
         it: 'Come t, ma con un soffio più evidente che in italiano.',
         ru: 'Как т, но с заметным придыханием.',
+        hi: 'हिंदी के "थ" (महाप्राण त) जैसा, स्पष्ट हवा के साथ।',
     },
     n: {
         en: 'Same basic sound as "n" in "name".',
@@ -262,6 +269,7 @@ const NATIVE_HINTS = {
         id: 'Seperti n dalam bahasa Indonesia.',
         ms: 'Seperti n dalam bahasa Melayu.',
         it: 'Come n in "no".',
+        hi: 'हिंदी के "न" जैसा ही।',
     },
     l: {
         en: 'Same basic sound as "l" in "love".',
@@ -278,6 +286,7 @@ const NATIVE_HINTS = {
         id: 'Seperti l dalam bahasa Indonesia.',
         ms: 'Seperti l dalam bahasa Melayu.',
         it: 'Come l in "luna".',
+        hi: 'हिंदी के "ल" जैसा ही।',
     },
     g: {
         en: 'Similar to "g" in "go", but unaspirated.',
@@ -287,6 +296,7 @@ const NATIVE_HINTS = {
         pt: 'Mais próximo de k sem sopro forte do que de g.',
         it: 'Più vicino a una c/k italiana senza soffio forte che a g.',
         ru: 'Ближе к русскому к без сильного выдоха, а не к звонкому г.',
+        hi: 'हिंदी के "क" जैसा, लेकिन बिना तेज़ हवा के।',
     },
     k: {
         en: 'Similar to "k" in "key", with strong aspiration.',
@@ -296,6 +306,7 @@ const NATIVE_HINTS = {
         pt: 'Como c/k forte, mas com mais ar que em português.',
         it: 'Come c/k duro, ma con un soffio più chiaro che in italiano.',
         ru: 'Как к, но с заметным придыханием.',
+        hi: 'हिंदी के "ख" (महाप्राण क) जैसा, स्पष्ट हवा के झोंके के साथ।',
     },
     h: {
         en: 'Similar to "h" in "hot", but rougher.',
@@ -305,32 +316,38 @@ const NATIVE_HINTS = {
         es: 'Parecido a j en "jamón", pero más ligero.',
         pt: 'Lembra o r forte de alguns sotaques do português, mas mais leve.',
         ru: 'Похоже на х, но мягче и менее напряжённо.',
+        hi: 'हिंदी "ह" से थोड़ा भारी, गले के पीछे से हल्के घर्षण (ख़ जैसा) के साथ।',
     },
     j: {
         en: 'A bit like "j" in "jeep", but keep the tongue tip behind the lower teeth.',
         jp: '日本語の「じ」に少し近いですが、舌先は下の歯の裏に置きます。',
         ko: '한국어 ㅈ과 비슷하지만 혀끝은 아랫니 뒤에 두고 더 앞쪽에서 냅니다.',
         ru: 'Отдалённо похоже на мягкое дзь/джь, но язык держите за нижними зубами.',
+        hi: 'थोड़ा "ज" जैसा, लेकिन जीभ की नोक निचले दाँतों के पीछे रखें।',
     },
     q: {
         en: 'A bit like "ch" in "cheap", but more fronted and aspirated.',
         jp: '日本語の「ち」に少し近いですが、もっと前で、息を強く出します。',
         ko: '한국어 ㅊ과 비슷하지만 혀끝은 아랫니 뒤에 두고 더 앞쪽에서 냅니다.',
         ru: 'Отдалённо похоже на мягкое ч, но с более передним положением языка и придыханием.',
+        hi: 'थोड़ा "छ/च" जैसा, आगे से और स्पष्ट हवा (महाप्राण) के साथ।',
     },
     x: {
         en: 'A bit like "sh" in "sheep", but more fronted.',
         jp: '日本語の「し」に近いですが、舌先は下の歯の裏、音はさらに前寄りです。',
         ko: '한국어 ㅅ/시와 비슷하게 들릴 수 있지만 혀끝은 아랫니 뒤에 둡니다.',
         ru: 'Отдалённо похоже на мягкое сь/щ, но язык должен быть за нижними зубами.',
+        hi: 'थोड़ा "श" जैसा, लेकिन जीभ की नोक निचले दाँतों के पीछे और आगे की ओर रखें।',
     },
     zh: {
         en: 'A bit like "j" in "jar", but with the tongue curled back.',
         ru: 'Похоже на твёрдое дж/чж, но кончик языка загнут назад.',
+        hi: 'जीभ को थोड़ा पीछे मोड़कर (मूर्धन्य) हल्का "च/ज" जैसा बोलें, बिना तेज़ हवा के।',
     },
     ch: {
         en: 'A bit like "ch" in "chair", but with the tongue curled back and a clear puff of air.',
         ru: 'Похоже на ч, но кончик языка загнут назад и есть придыхание.',
+        hi: 'जीभ पीछे मोड़कर "छ" जैसा बोलें, स्पष्ट हवा के झोंके के साथ।',
     },
     sh: {
         en: 'Similar to "sh" in "shoe", but curl the tongue tip farther back.',
@@ -339,6 +356,7 @@ const NATIVE_HINTS = {
         es: 'Parecido a sh, pero con la punta de la lengua más hacia atrás.',
         pt: 'Parecido com x/ch de alguns sotaques, mas com a ponta da língua mais para trás.',
         ru: 'Очень близко к русскому ш: широкий, твёрдый звук с языком назад.',
+        hi: 'हिंदी के मूर्धन्य "ष/श" जैसा, जीभ को पीछे मोड़कर बोलें।',
     },
     r: {
         en: 'No direct English equivalent. Curl the tongue back and add a light buzz.',
@@ -346,6 +364,7 @@ const NATIVE_HINTS = {
         de: 'Nicht wie deutsches r: Zungenspitze zurückrollen und leicht stimmhaft reiben.',
         es: 'No es la r española: curva la punta de la lengua hacia atrás y añade una fricción sonora ligera.',
         ru: 'Не русский р: язык загнут назад, без дрожания, с лёгкой звонкой фрикцией.',
+        hi: 'यह हिंदी का सामान्य "र" नहीं है: जीभ पीछे मोड़कर हल्की कंपन/घर्षण के साथ बोलें।',
     },
     z: {
         en: 'Similar to "ds" in "beds", but unaspirated.',
@@ -372,6 +391,7 @@ const NATIVE_HINTS = {
         id: 'Seperti s dalam bahasa Indonesia.',
         ms: 'Seperti s dalam bahasa Melayu.',
         it: 'Come s sorda in "sole".',
+        hi: 'हिंदी के "स" जैसा ही।',
     },
     a: {
         en: 'Similar to "a" in "father".',
@@ -386,6 +406,7 @@ const NATIVE_HINTS = {
         id: 'Seperti a dalam bahasa Indonesia.',
         ms: 'Seperti a dalam bahasa Melayu.',
         it: 'Come a in "casa".',
+        hi: 'हिंदी के दीर्घ "आ" जैसा।',
     },
     ai: {
         en: 'Similar to "eye": start with a, then glide to i.',
@@ -463,6 +484,7 @@ const NATIVE_HINTS = {
         id: 'Seperti i dalam bahasa Indonesia.',
         ms: 'Seperti i dalam bahasa Melayu.',
         it: 'Come i in "sì".',
+        hi: 'हिंदी के "ई" जैसा, होंठ हल्के फैले हुए।',
     },
     ie: {
         en: 'Similar to "yeah": start with i, then open to e.',
@@ -494,6 +516,7 @@ const NATIVE_HINTS = {
         id: 'Seperti u dalam bahasa Indonesia, dengan bibir bulat.',
         ms: 'Seperti u dalam bahasa Melayu, dengan bibir bulat.',
         it: 'Come u in "tu", con labbra arrotondate.',
+        hi: 'हिंदी के "ऊ" जैसा, होंठ गोल करके।',
     },
     ui: {
         en: 'Start with u, then glide toward ei; it often sounds like "way".',
@@ -537,17 +560,17 @@ const NATIVE_HINTS = {
 };
 
 const MEANING_TRANSLATIONS = {
-    tall: { zh: '高的', jp: '高い', fr: 'grand', de: 'groß', ko: '키가 큰', es: 'alto', vi: 'cao', pt: 'alto', ar: 'طويل', th: 'สูง', ru: 'высокий', id: 'tinggi', ms: 'tinggi', it: 'alto' },
-    'older brother': { zh: '哥哥', jp: '兄', fr: 'grand frère', de: 'älterer Bruder', ko: '형/오빠', es: 'hermano mayor', vi: 'anh trai', pt: 'irmão mais velho', ar: 'الأخ الأكبر', th: 'พี่ชาย', ru: 'старший брат', id: 'kakak laki-laki', ms: 'abang', it: 'fratello maggiore' },
-    good: { zh: '好', jp: '良い', fr: 'bon', de: 'gut', ko: '좋은', es: 'bueno', vi: 'tốt', pt: 'bom', ar: 'جيد', th: 'ดี', ru: 'хороший', id: 'baik', ms: 'baik', it: 'buono' },
-    'to drink': { zh: '喝', jp: '飲む', fr: 'boire', de: 'trinken', ko: '마시다', es: 'beber', vi: 'uống', pt: 'beber', ar: 'يشرب', th: 'ดื่ม', ru: 'пить', id: 'minum', ms: 'minum', it: 'bere' },
-    'to see': { zh: '看', jp: '見る', fr: 'voir', de: 'sehen', ko: '보다', es: 'ver', vi: 'xem', pt: 'ver', ar: 'يرى', th: 'ดู', ru: 'видеть', id: 'melihat', ms: 'melihat', it: 'vedere' },
-    'can / may': { zh: '可以', jp: 'できる', fr: 'pouvoir', de: 'können', ko: '할 수 있다', es: 'poder', vi: 'có thể', pt: 'poder', ar: 'يمكن', th: 'สามารถ', ru: 'мочь', id: 'bisa', ms: 'boleh', it: 'potere' },
-    mom: { zh: '妈妈', jp: '母', fr: 'maman', de: 'Mama', ko: '엄마', es: 'mamá', vi: 'mẹ', pt: 'mãe', ar: 'أم', th: 'แม่', ru: 'мама', id: 'ibu', ms: 'ibu', it: 'mamma' },
-    dad: { zh: '爸爸', jp: '父', fr: 'papa', de: 'Papa', ko: '아빠', es: 'papá', vi: 'bố', pt: 'pai', ar: 'أب', th: 'พ่อ', ru: 'папа', id: 'ayah', ms: 'ayah', it: 'papà' },
-    pen: { zh: '笔', jp: 'ペン', fr: 'stylo', de: 'Stift', ko: '펜', es: 'bolígrafo', vi: 'bút', pt: 'caneta', ar: 'قلم', th: 'ปากกา', ru: 'ручка', id: 'pena', ms: 'pen', it: 'penna' },
-    'to climb': { zh: '爬', jp: '登る', fr: 'grimper', de: 'klettern', ko: '오르다', es: 'trepar', vi: 'leo', pt: 'subir', ar: 'يتسلق', th: 'ปีน', ru: 'лезть', id: 'memanjat', ms: 'memanjat', it: 'arrampicarsi' },
-    'to criticise': { zh: '批评', jp: '批判する', fr: 'critiquer', de: 'kritisieren', ko: '비판하다', es: 'criticar', vi: 'phê bình', pt: 'criticar', ar: 'ينتقد', th: 'วิจารณ์', ru: 'критиковать', id: 'mengkritik', ms: 'mengkritik', it: 'criticare' },
+    tall: { zh: '高的', jp: '高い', fr: 'grand', de: 'groß', ko: '키가 큰', es: 'alto', vi: 'cao', pt: 'alto', ar: 'طويل', th: 'สูง', ru: 'высокий', id: 'tinggi', ms: 'tinggi', it: 'alto', hi: 'लंबा' },
+    'older brother': { zh: '哥哥', jp: '兄', fr: 'grand frère', de: 'älterer Bruder', ko: '형/오빠', es: 'hermano mayor', vi: 'anh trai', pt: 'irmão mais velho', ar: 'الأخ الأكبر', th: 'พี่ชาย', ru: 'старший брат', id: 'kakak laki-laki', ms: 'abang', it: 'fratello maggiore', hi: 'बड़ा भाई' },
+    good: { zh: '好', jp: '良い', fr: 'bon', de: 'gut', ko: '좋은', es: 'bueno', vi: 'tốt', pt: 'bom', ar: 'جيد', th: 'ดี', ru: 'хороший', id: 'baik', ms: 'baik', it: 'buono', hi: 'अच्छा' },
+    'to drink': { zh: '喝', jp: '飲む', fr: 'boire', de: 'trinken', ko: '마시다', es: 'beber', vi: 'uống', pt: 'beber', ar: 'يشرب', th: 'ดื่ม', ru: 'пить', id: 'minum', ms: 'minum', it: 'bere', hi: 'पीना' },
+    'to see': { zh: '看', jp: '見る', fr: 'voir', de: 'sehen', ko: '보다', es: 'ver', vi: 'xem', pt: 'ver', ar: 'يرى', th: 'ดู', ru: 'видеть', id: 'melihat', ms: 'melihat', it: 'vedere', hi: 'देखना' },
+    'can / may': { zh: '可以', jp: 'できる', fr: 'pouvoir', de: 'können', ko: '할 수 있다', es: 'poder', vi: 'có thể', pt: 'poder', ar: 'يمكن', th: 'สามารถ', ru: 'мочь', id: 'bisa', ms: 'boleh', it: 'potere', hi: 'सकना' },
+    mom: { zh: '妈妈', jp: '母', fr: 'maman', de: 'Mama', ko: '엄마', es: 'mamá', vi: 'mẹ', pt: 'mãe', ar: 'أم', th: 'แม่', ru: 'мама', id: 'ibu', ms: 'ibu', it: 'mamma', hi: 'माँ' },
+    dad: { zh: '爸爸', jp: '父', fr: 'papa', de: 'Papa', ko: '아빠', es: 'papá', vi: 'bố', pt: 'pai', ar: 'أب', th: 'พ่อ', ru: 'папа', id: 'ayah', ms: 'ayah', it: 'papà', hi: 'पापा' },
+    pen: { zh: '笔', jp: 'ペン', fr: 'stylo', de: 'Stift', ko: '펜', es: 'bolígrafo', vi: 'bút', pt: 'caneta', ar: 'قلم', th: 'ปากกา', ru: 'ручка', id: 'pena', ms: 'pen', it: 'penna', hi: 'कलम' },
+    'to climb': { zh: '爬', jp: '登る', fr: 'grimper', de: 'klettern', ko: '오르다', es: 'trepar', vi: 'leo', pt: 'subir', ar: 'يتسلق', th: 'ปีน', ru: 'лезть', id: 'memanjat', ms: 'memanjat', it: 'arrampicarsi', hi: 'चढ़ना' },
+    'to criticise': { zh: '批评', jp: '批判する', fr: 'critiquer', de: 'kritisieren', ko: '비판하다', es: 'criticar', vi: 'phê bình', pt: 'criticar', ar: 'ينتقد', th: 'วิจารณ์', ru: 'критиковать', id: 'mengkritik', ms: 'mengkritik', it: 'criticare', hi: 'आलोचना करना' },
 };
 
 const getArticulationText = (symbol, lang) => {

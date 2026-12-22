@@ -47,6 +47,7 @@ SUPPORTED_UI_LANGS = [
     "id",
     "ms",
     "it",
+    "hi",
 ]
 
 # Frontend uses "jp"; TTS providers and env vars use "ja".
@@ -182,6 +183,14 @@ NARRATIONS = {
         "fsrs": "Il tuo programma di ripasso è gestito da FSRS, il Free Spaced Repetition Scheduler. Gli elementi che conosci bene tornano meno spesso. Quelli difficili ricompaiono prima. Così usi il tuo tempo di studio esattamente dove serve.",
         "start": "Sei pronto per iniziare. Parti dai moduli fondamentali: pinyin per il sistema dei suoni, poi caratteri cinesi per la struttura. Ogni lezione del corso si costruisce su queste basi.",
     },
+    "hi": {
+        "welcome": "Chilan में आपका स्वागत है, जो एआई आधारित चीनी भाषा सीखने का प्लेटफॉर्म है। यह कोर्स वास्तविक संवाद कौशल विकसित करता है: सुनना, बोलना और टाइप करना। हम मूल सिद्धांतों से शुरू करते हैं, सबसे पहले ध्वनि प्रणाली से।",
+        "sounds": "हर चीनी अक्षर का एक स्वर या टोन होता है, और टोन बदलने से अर्थ पूरी तरह बदल जाता है। चार टोन हैं: ऊँचा और समतल, ऊपर उठता हुआ, नीचे से ऊपर उठता हुआ, और नीचे गिरता हुआ। चीनी सीखने की सबसे महत्वपूर्ण नींव टोन को समझना है।",
+        "skills": "यह कोर्स तीन मुख्य कौशल सिखाता है: सुनना, बोलना और पिनयिन इनपुट पद्धति से टाइप करना। हम हस्तलेखन के बजाय दैनिक डिजिटल जीवन में चीनी के वास्तविक उपयोग पर ध्यान देते हैं। जल्दी ही आप सुन, बोल, पढ़ और टाइप कर सकेंगे।",
+        "ai": "उत्तरों की जांच पहले तुरंत पैटर्न मिलान से की जाती है। बाकी उत्तर एक बड़े भाषा मॉडल को भेजे जाते हैं, जो उनके अर्थ को समझकर स्पष्टीकरण देता है। समान अर्थ वाले अलग शब्दों को भी स्वीकार किया जाता है।",
+        "fsrs": "आपकी रिवीज़न योजना FSRS, यानी फ्री स्पेस्ड रिपिटिशन शेड्यूलर द्वारा नियंत्रित होती है। जो विषय आप अच्छे से जानते हैं, वे कम आते हैं। कठिन विषय जल्दी वापस आते हैं। इससे आपका समय वहीं लगता है जहाँ सबसे अधिक आवश्यकता हो।",
+        "start": "अब आप शुरू करने के लिए तैयार हैं। आधारभूत मॉड्यूल से शुरुआत करें: ध्वनि प्रणाली के लिए पिनयिन, फिर संरचना के लिए चीनी अक्षर। इस कोर्स का हर पाठ इसी नींव पर आधारित है।",
+    },
 }
 
 BACKEND_DIR = Path(__file__).resolve().parent
@@ -266,6 +275,8 @@ def generate_language(
         started = time.monotonic()
         try:
             tts._synthesize(text, out_path, max_retries=max_retries)
+            from content_builder.core.audio_encoding import ensure_delivery_mp3
+            ensure_delivery_mp3(out_path)
             size_kb = out_path.stat().st_size // 1024
             elapsed = time.monotonic() - started
             print(f"      OK   {elapsed:5.1f}s -> {out_path.name} ({size_kb} KB)", flush=True)

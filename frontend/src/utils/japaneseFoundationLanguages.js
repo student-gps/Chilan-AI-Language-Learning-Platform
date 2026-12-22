@@ -14,6 +14,7 @@ export const JAPANESE_FOUNDATION_LANGUAGE_CODES = Object.freeze([
     'id',
     'ms',
     'it',
+    'hi',
 ]);
 
 const JAPANESE_FOUNDATION_LANGUAGE_ALIASES = Object.freeze({

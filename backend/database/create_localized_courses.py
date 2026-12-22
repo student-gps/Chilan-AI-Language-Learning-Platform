@@ -3,7 +3,7 @@ create_localized_courses.py — 为各语言版「中文听说读写」创建 co
 
 语言位号（重要性顺序）：
   1=EN, 2=FR, 3=CN(skip), 4=JA, 5=KO, 6=ES, 7=VI, 8=PT,
-  9=DE, 10=AR, 11=TH, 12=RU, 13=ID, 14=MS, 15=IT
+  9=DE, 10=AR, 11=TH, 12=RU, 13=ID, 14=MS, 15=IT, 16=HI
 
 _TO_CN 系列 course_id = 语言位号（1=EN_TO_CN, 2=FR_TO_CN, 4=JA_TO_CN, ...）
 _TO_EN 系列 course_id = 100 + 语言位号（102=FR_TO_EN, 104=JA_TO_EN, ...）
@@ -40,6 +40,7 @@ COURSES = [
     (13, "ID_TO_CN", "Belajar bahasa Mandarin dalam bahasa Indonesia",    "chinese", "bahasa indonesia"),
     (14, "MS_TO_CN", "Belajar bahasa Mandarin dalam bahasa Melayu",       "chinese", "bahasa melayu"),
     (15, "IT_TO_CN", "Impara il cinese in italiano",                      "chinese", "italiano"),
+    (16, "HI_TO_CN", "हिंदी में चीनी सीखें",                              "chinese", "हिंदी"),
 ]
 
 

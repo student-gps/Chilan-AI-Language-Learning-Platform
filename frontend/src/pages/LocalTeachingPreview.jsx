@@ -25,6 +25,11 @@ const LANG_LABELS = {
     ru: 'Русский',
     th: 'ไทย',
     vi: 'Tiếng Việt',
+    ar: 'العربية',
+    id: 'Bahasa Indonesia',
+    ms: 'Bahasa Melayu',
+    it: 'Italiano',
+    hi: 'हिन्दी',
 };
 
 const normalizeLesson = (value) => {

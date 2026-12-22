@@ -167,8 +167,21 @@ def run(args, root: Path = ROOT) -> dict:
                 source = root / "output_json/en" / f"lesson{args.lesson}_data.json"
                 atomic_write_json(source, data)
                 def localize():
-                    from content_builder.zh.integrated_chinese.scripts.localize import translate_lesson
-                    result = translate_lesson(source, args.lang, llm())
+                    from content_builder.core.llm_providers import LLMFactory
+                    from content_builder.zh.integrated_chinese.scripts.localize import (
+                        TranslationMemory,
+                        default_memory_path,
+                        translate_lesson,
+                    )
+                    memory = TranslationMemory.load(args.lang, default_memory_path(root, args.lang))
+                    result = translate_lesson(
+                        source,
+                        args.lang,
+                        llm(),
+                        fallback_llm=LLMFactory.create_fallback_provider(),
+                        memory=memory,
+                    )
+                    memory.save(force=True)
                     require_quality(audit_lesson(result, artifact_root=root, lang=args.lang))
                     return result
                 localize_code = file_digest(PIPELINE_DIR / "scripts/localize.py")
@@ -236,7 +249,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     from dotenv import load_dotenv
     load_dotenv(default_paths().backend_dir / ".env")
-    if args.lang not in {"en", "fr", "de", "es", "ja", "ko", "vi", "ar", "th", "pt", "ru", "id", "ms", "it"}:
+    if args.lang not in {"en", "fr", "de", "es", "ja", "ko", "vi", "ar", "th", "pt", "ru", "id", "ms", "it", "hi"}:
         parser.error("Unsupported learner language")
     if args.lesson is None and not (args.command == "check" and (args.all or args.input_json)):
         parser.error("--lesson is required")

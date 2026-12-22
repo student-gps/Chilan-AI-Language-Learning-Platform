@@ -48,7 +48,7 @@ from content_builder.core.artifacts import apply_narration_timings, atomic_write
 from content_builder.core.paths import default_paths
 from content_builder.core.voicestudio_client import VoiceProfileRegistry, VoiceStudioClient
 
-IC_ALL_LANGS = ("en", "ar", "de", "es", "fr", "id", "it", "ja", "ko", "ms", "pt", "ru", "th", "vi")
+IC_ALL_LANGS = ("en", "ar", "de", "es", "fr", "hi", "id", "it", "ja", "ko", "ms", "pt", "ru", "th", "vi")
 
 ANCHOR_DERIVATION_SCRIPTS: dict[str, str] = {
     "en": "Welcome back to today's lesson. We will break down the key dialogue line by line and practice natural pronunciation.",
@@ -65,6 +65,7 @@ ANCHOR_DERIVATION_SCRIPTS: dict[str, str] = {
     "vi": "Chào mừng bạn đến với bài học hôm nay. Chúng ta sẽ cùng phân tích từng câu thoại và luyện phát âm thật tự nhiên.",
     "id": "Selamat datang kembali di pelajaran hari ini. Kita akan mempelajari dialog langkah demi langkah dan berlatih pelafalan alami.",
     "ms": "Selamat kembali ke pelajaran hari ini. Kita akan meneliti dialog langkah demi langkah dan melatih sebutan yang semula jadi.",
+    "hi": "आज के पाठ में आपका फिर से स्वागत है। हम संवाद को एक-एक वाक्य करके समझेंगे और स्वाभाविक उच्चारण का अभ्यास करेंगे।",
 }
 
 PROBE_CASES = [

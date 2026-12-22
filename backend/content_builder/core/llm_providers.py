@@ -2,6 +2,7 @@ import os
 import json
 import time
 from abc import ABC, abstractmethod
+from contextlib import contextmanager
 from json_repair import repair_json  # 必须安装: pip install json-repair
 import sys
 from pathlib import Path
@@ -32,6 +33,21 @@ class BaseLLMProvider(ABC):
 
     def __init__(self):
         self._usage_log = []
+        self._preserve_target_script = False
+
+    @contextmanager
+    def preserve_script(self, enabled: bool = True):
+        """Temporarily skip global Simplified Chinese normalization (zhconv).
+
+        Used during non-Chinese localization (especially Japanese, where a
+        Kanji-only batch without kana would otherwise be rewritten to zh-Hans).
+        """
+        previous = getattr(self, "_preserve_target_script", False)
+        self._preserve_target_script = bool(enabled)
+        try:
+            yield self
+        finally:
+            self._preserve_target_script = previous
 
     @abstractmethod
     def generate_structured_json(self, prompt: str, file_path: str = None, file_obj=None, system_prompt: str = None) -> dict:
@@ -50,11 +66,15 @@ class BaseLLMProvider(ABC):
         output_tokens = sum(int(item.get("output_tokens", 0) or 0) for item in self._usage_log)
         total_tokens = sum(int(item.get("total_tokens", 0) or 0) for item in self._usage_log)
         estimated_cost = sum(float(item.get("estimated_cost_usd", 0.0) or 0.0) for item in self._usage_log)
+        cache_hit = sum(int((item.get("meta") or {}).get("prompt_cache_hit_tokens", 0) or 0) for item in self._usage_log)
+        cache_miss = sum(int((item.get("meta") or {}).get("prompt_cache_miss_tokens", 0) or 0) for item in self._usage_log)
         return {
             "calls": len(self._usage_log),
             "input_tokens": input_tokens,
             "output_tokens": output_tokens,
             "total_tokens": total_tokens,
+            "prompt_cache_hit_tokens": cache_hit,
+            "prompt_cache_miss_tokens": cache_miss,
             "estimated_cost_usd": round(estimated_cost, 6),
             "provider": type(self).__name__,
             "items": list(self._usage_log),
@@ -133,6 +153,8 @@ class BaseLLMProvider(ABC):
         The old content builder used a broad zhconv pass to normalize Chinese
         course output, but it corrupts Japanese shinjitai such as 員/銀/電.
         """
+        if getattr(self, "_preserve_target_script", False):
+            return True
         if not isinstance(obj, dict):
             return False
         return (

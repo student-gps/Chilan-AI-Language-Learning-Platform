@@ -23,14 +23,21 @@ if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
 from content_builder.core.artifacts import atomic_write_json, code_digest, file_digest, fingerprint, resolve_artifact_path
+from content_builder.core.audio_encoding import (
+    DELIVERY_AUDIO_BITRATE,
+    DELIVERY_AUDIO_CHANNELS,
+    DELIVERY_AUDIO_SAMPLE_RATE,
+    is_delivery_mp3_compliant,
+    transcode_to_delivery_mp3,
+)
 from content_builder.core.paths import default_paths
 from content_builder.core.pipeline import get_pipeline
 from config.env import get_env, get_env_int
 
 
-_SLIDE_AUDIO_BITRATE = get_env("SLIDE_AUDIO_MP3_BITRATE", default="40k")
-_SLIDE_AUDIO_SAMPLE_RATE = get_env_int("SLIDE_AUDIO_SAMPLE_RATE", default=24000)
-_SLIDE_AUDIO_CHANNELS = get_env_int("SLIDE_AUDIO_CHANNELS", default=1)
+_SLIDE_AUDIO_BITRATE = DELIVERY_AUDIO_BITRATE
+_SLIDE_AUDIO_SAMPLE_RATE = DELIVERY_AUDIO_SAMPLE_RATE
+_SLIDE_AUDIO_CHANNELS = DELIVERY_AUDIO_CHANNELS
 
 
 def _lesson_digits(value) -> str:
@@ -313,43 +320,61 @@ def _split_narration_audio(
     output_dir.mkdir(parents=True, exist_ok=True)
     start_seconds = max(0, start_ms) / 1000
     duration_seconds = max(0.5, duration_ms / 1000)
-    temporary_file = output_file.with_suffix(".tmp.mp3")
-    subprocess.run(
-        [
-            "ffmpeg",
-            "-y",
-            "-hide_banner",
-            "-loglevel",
-            "error",
-            "-ss",
-            f"{start_seconds:.3f}",
-            "-t",
-            f"{duration_seconds:.3f}",
-            "-i",
-            str(narration_file),
-            "-vn",
-            "-codec:a",
-            "libmp3lame",
-            "-ac",
-            str(_SLIDE_AUDIO_CHANNELS),
-            "-ar",
-            str(_SLIDE_AUDIO_SAMPLE_RATE),
-            "-b:a",
-            _SLIDE_AUDIO_BITRATE,
-            "-f",
-            "mp3",
-            str(temporary_file),
-        ],
-        check=True,
+    already_compliant, _ = is_delivery_mp3_compliant(
+        narration_file,
+        sample_rate=_SLIDE_AUDIO_SAMPLE_RATE,
+        channels=_SLIDE_AUDIO_CHANNELS,
     )
-    try:
-        probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(temporary_file)], capture_output=True, text=True, check=True)
-        actual = float(json.loads(probe.stdout)["format"]["duration"])
-        if abs(actual - duration_seconds) > 0.3:
-            raise ValueError(f"Slide audio is truncated: expected {duration_seconds:.3f}s, got {actual:.3f}s")
-        temporary_file.replace(output_file)
-    finally:
-        temporary_file.unlink(missing_ok=True)
+    if already_compliant:
+        temporary_file = output_file.with_suffix(".tmp.mp3")
+        try:
+            subprocess.run(
+                [
+                    "ffmpeg",
+                    "-y",
+                    "-hide_banner",
+                    "-loglevel",
+                    "error",
+                    "-ss",
+                    f"{start_seconds:.3f}",
+                    "-t",
+                    f"{duration_seconds:.3f}",
+                    "-i",
+                    str(narration_file),
+                    "-vn",
+                    "-c:a",
+                    "copy",
+                    "-f",
+                    "mp3",
+                    str(temporary_file),
+                ],
+                check=True,
+            )
+            probe = subprocess.run(
+                ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", str(temporary_file)],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            actual = float(json.loads(probe.stdout)["format"]["duration"])
+            if abs(actual - duration_seconds) <= 0.3:
+                temporary_file.replace(output_file)
+                return output_file
+        except Exception:
+            pass
+        finally:
+            temporary_file.unlink(missing_ok=True)
+
+    transcode_to_delivery_mp3(
+        narration_file,
+        output_file,
+        bitrate=_SLIDE_AUDIO_BITRATE,
+        sample_rate=_SLIDE_AUDIO_SAMPLE_RATE,
+        channels=_SLIDE_AUDIO_CHANNELS,
+        start_seconds=start_seconds,
+        duration_seconds=duration_seconds,
+        duration_tolerance_seconds=0.3,
+    )
     return output_file
 
 
@@ -562,7 +587,12 @@ def build_deck(
             raise ValueError("Image-only refresh requires an existing slide/audio pair for every segment")
         for segment, previous in zip(segments, previous_slides):
             track = segment.get("narration_track") or {}
-            text = track.get(f"subtitle_{lang}") or track.get("script") or track.get("subtitle_en") or ""
+            beats = segment.get("narration_beats") or track.get("beats")
+            if isinstance(beats, list) and beats:
+                from content_builder.core.narration_beats import compile_beats_to_subtitle
+                text = compile_beats_to_subtitle(beats, target_lang="zh", tagged=False)
+            else:
+                text = track.get(f"subtitle_{lang}") or track.get("script") or track.get("subtitle_en") or ""
             captions = "".join(cue.get("text", "") for cue in previous.get("caption_cues", []))
             if (previous.get("segment_id") != segment.get("segment_id") or
                 abs(float(previous.get("duration_ms", 0)) - float(segment.get("duration_seconds", 0)) * 1000) > 2 or
@@ -574,7 +604,7 @@ def build_deck(
     slide_dir.mkdir(parents=True, exist_ok=True)
 
     static_fields = [{key: value for key, value in segment.items() if key not in {
-        "narration_track", "sentence_texts", "sentence_timings_seconds", "visual_notes",
+        "narration_track", "narration_beats", "sentence_texts", "sentence_timings_seconds", "visual_notes",
         "duration_seconds", "start_time_seconds", "end_time_seconds",
     }} for segment in segments]
     frontend = paths.project_root / "frontend"

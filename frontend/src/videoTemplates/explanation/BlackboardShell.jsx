@@ -23,7 +23,7 @@ export default function BlackboardShell({ children, subtitleText }) {
             overflow: 'hidden',
             borderRadius: 18,
             boxShadow: 'inset 0 0 100px rgba(0,0,0,0.30), 0 0 0 4px #6B4820, 0 40px 100px rgba(0,0,0,0.50)',
-            fontFamily: '"Inter","Segoe UI","Helvetica Neue",Arial,sans-serif',
+            fontFamily: '"Inter","Segoe UI","Nirmala UI","Noto Sans Devanagari","Helvetica Neue",Arial,sans-serif',
             color: '#F4F0E6',
         }}>
             {/* ── Green blackboard background + content ── */}

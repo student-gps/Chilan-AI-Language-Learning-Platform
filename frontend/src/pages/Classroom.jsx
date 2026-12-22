@@ -191,36 +191,56 @@ function FlagItaly({ className = '' }) {
     );
 }
 
+function FlagIndia({ className = '' }) {
+    return (
+        <svg viewBox="0 0 64 48" className={className} aria-hidden="true">
+            <rect width="64" height="48" rx="6" fill="#FFFFFF" />
+            <rect width="64" height="16" rx="6" fill="#FF9933" />
+            <rect y="10" width="64" height="6" fill="#FF9933" />
+            <rect y="32" width="64" height="16" rx="6" fill="#138808" />
+            <rect y="32" width="64" height="6" fill="#138808" />
+            <circle cx="32" cy="24" r="5.5" fill="none" stroke="#000080" strokeWidth="1.5" />
+            <circle cx="32" cy="24" r="1.4" fill="#000080" />
+        </svg>
+    );
+}
+
 const LANGUAGE_LABEL_MAP = {
     zh: {
         chinese: '中文', english: '英语', japanese: '日语', french: '法语',
         korean: '韩语', spanish: '西班牙语', german: '德语', vietnamese: '越南语',
         portuguese: '葡萄牙语', arabic: '阿拉伯语', thai: '泰语', russian: '俄语',
-        indonesian: '印尼语', malay: '马来语', italian: '意大利语',
+        indonesian: '印尼语', malay: '马来语', italian: '意大利语', hindi: '印地语',
     },
     en: {
         chinese: 'Chinese', english: 'English', japanese: 'Japanese', french: 'French',
         korean: 'Korean', spanish: 'Spanish', german: 'German', vietnamese: 'Vietnamese',
         portuguese: 'Portuguese', arabic: 'Arabic', thai: 'Thai', russian: 'Russian',
-        indonesian: 'Indonesian', malay: 'Malay', italian: 'Italian',
+        indonesian: 'Indonesian', malay: 'Malay', italian: 'Italian', hindi: 'Hindi',
     },
     jp: {
         chinese: '中国語', english: '英語', japanese: '日本語', french: 'フランス語',
         korean: '韓国語', spanish: 'スペイン語', german: 'ドイツ語', vietnamese: 'ベトナム語',
         portuguese: 'ポルトガル語', arabic: 'アラビア語', thai: 'タイ語', russian: 'ロシア語',
-        indonesian: 'インドネシア語', malay: 'マレー語', italian: 'イタリア語',
+        indonesian: 'インドネシア語', malay: 'マレー語', italian: 'イタリア語', hindi: 'ヒンディー語',
     },
     fr: {
         chinese: 'Chinois', english: 'Anglais', japanese: 'Japonais', french: 'Français',
         korean: 'Coréen', spanish: 'Espagnol', german: 'Allemand', vietnamese: 'Vietnamien',
         portuguese: 'Portugais', arabic: 'Arabe', thai: 'Thaï', russian: 'Russe',
-        indonesian: 'Indonésien', malay: 'Malais', italian: 'Italien',
+        indonesian: 'Indonésien', malay: 'Malais', italian: 'Italien', hindi: 'Hindi',
     },
     de: {
         chinese: 'Chinesisch', english: 'Englisch', japanese: 'Japanisch', french: 'Französisch',
         korean: 'Koreanisch', spanish: 'Spanisch', german: 'Deutsch', vietnamese: 'Vietnamesisch',
         portuguese: 'Portugiesisch', arabic: 'Arabisch', thai: 'Thailändisch', russian: 'Russisch',
-        indonesian: 'Indonesisch', malay: 'Malaiisch', italian: 'Italienisch',
+        indonesian: 'Indonesisch', malay: 'Malaiisch', italian: 'Italienisch', hindi: 'Hindi',
+    },
+    hi: {
+        chinese: 'चीनी', english: 'अंग्रेज़ी', japanese: 'जापानी', french: 'फ़्रेंच',
+        korean: 'कोरियाई', spanish: 'स्पेनिश', german: 'जर्मन', vietnamese: 'वियतनामी',
+        portuguese: 'पुर्तगाली', arabic: 'अरबी', thai: 'थाई', russian: 'रूसी',
+        indonesian: 'इंडोनेशियाई', malay: 'मलय', italian: 'इतालवी', hindi: 'हिन्दी',
     },
 };
 
@@ -240,6 +260,7 @@ const FLAG_COMPONENT_MAP = {
     indonesian: FlagIndonesia,
     malay: FlagMalaysia,
     italian: FlagItaly,
+    hindi: FlagIndia,
 };
 
 const _DEFAULT_STYLE = {
@@ -257,7 +278,7 @@ const LANGUAGE_STYLE_MAP = {
     french: _DEFAULT_STYLE, korean: _DEFAULT_STYLE, spanish: _DEFAULT_STYLE,
     german: _DEFAULT_STYLE, vietnamese: _DEFAULT_STYLE, portuguese: _DEFAULT_STYLE,
     arabic: _DEFAULT_STYLE, thai: _DEFAULT_STYLE, russian: _DEFAULT_STYLE,
-    indonesian: _DEFAULT_STYLE, malay: _DEFAULT_STYLE, italian: _DEFAULT_STYLE,
+    indonesian: _DEFAULT_STYLE, malay: _DEFAULT_STYLE, italian: _DEFAULT_STYLE, hindi: _DEFAULT_STYLE,
 };
 
 const LANGUAGE_CODE_MAP = {
@@ -280,6 +301,7 @@ const LANGUAGE_CODE_MAP = {
     ID: 'indonesian',
     MS: 'malay',
     IT: 'italian',
+    HI: 'hindi',
 };
 
 const LANGUAGE_BY_COURSE_SLOT = {
@@ -297,6 +319,7 @@ const LANGUAGE_BY_COURSE_SLOT = {
     13: 'indonesian',
     14: 'malay',
     15: 'italian',
+    16: 'hindi',
 };
 
 const parseCourseIdPair = (courseId) => {
@@ -371,6 +394,7 @@ const normalizeLanguage = (value = '') => {
     if (lower.includes('indonesia') || lower.includes('印尼')) return 'indonesian';
     if (lower.includes('melayu') || lower.includes('malay') || lower.includes('马来')) return 'malay';
     if (lower.includes('italian') || lower.includes('italiano') || lower.includes('意大利')) return 'italian';
+    if (lower === 'hi' || lower.includes('hindi') || lower.includes('हिन्दी') || lower.includes('हिंदी') || lower.includes('印地语') || lower.includes('印度语')) return 'hindi';
     return lower;
 };
 

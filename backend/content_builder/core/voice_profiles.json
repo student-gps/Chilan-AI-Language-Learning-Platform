@@ -25,7 +25,8 @@
     "th": "chilan_narrator_th",
     "vi": "chilan_narrator_vi",
     "id": "chilan_narrator_id",
-    "ms": "chilan_narrator_ms"
+    "ms": "chilan_narrator_ms",
+    "hi": "chilan_narrator_hi"
   },
   "mnn_azure_voice_to_profile": {
     "ja-JP-KeitaNeural": "chilan_ja_keita",
@@ -197,6 +198,16 @@
       "speed": 0.9,
       "seed": 114,
       "notes": "Indonesian explanation & intro narrator"
+    },
+    "chilan_narrator_hi": {
+      "voice": "chilan_narrator_hi",
+      "language": "hi",
+      "instruct": "male, young adult, moderate pitch",
+      "ref_audio": "",
+      "ref_text": "",
+      "speed": 0.9,
+      "seed": 117,
+      "notes": "Hindi explanation & intro narrator"
     },
     "chilan_narrator_ms": {
       "voice": "chilan_narrator_ms",

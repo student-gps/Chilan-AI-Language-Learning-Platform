@@ -38,7 +38,7 @@ class VoiceStudioClientTests(unittest.TestCase):
 
     def test_registry_resolves_all_15_langs_and_role_maps(self):
         registry = VoiceProfileRegistry()
-        expected_langs = ["en", "zh", "ja", "ko", "fr", "de", "es", "it", "pt", "ru", "ar", "th", "vi", "id", "ms"]
+        expected_langs = ["en", "zh", "ja", "ko", "fr", "de", "es", "it", "pt", "ru", "ar", "th", "vi", "id", "ms", "hi"]
         for lang in expected_langs:
             spec = registry.narration_profile_for_lang(lang)
             self.assertEqual(spec.profile_key, f"chilan_narrator_{lang}")
@@ -90,6 +90,7 @@ class VoiceStudioClientTests(unittest.TestCase):
             durations = iter([45.0, 2.5])
             with patch.object(client, "list_remote_profiles", return_value={"chilan_narrator_zh": {"id": "p123"}}), \
                  patch.object(client._session, "post", side_effect=fake_post), \
+                 patch("content_builder.core.voicestudio_client.ensure_delivery_mp3", return_value=False), \
                  patch("content_builder.core.voicestudio_client._probe_audio_duration", side_effect=lambda _: next(durations)):
                 meta = client.synthesize("你好，欢迎来到今天的新课。", out_path, voice="chilan_narrator_zh", language="zh", seed=100)
 
@@ -181,7 +182,8 @@ class PipelineIntegrationTests(unittest.TestCase):
                 narrator._configure_for_lang("fr")
                 narrator._lang = "fr"
                 narrator._voicestudio_client = mock_client
-                with patch.object(narrator, "_concat_audio_with_gap", side_effect=lambda files, out, gap_ms=70: Path(out).write_bytes(b"ID3" + b"\x04" * 800)) as concat_mock:
+                with patch.object(narrator, "_concat_audio", side_effect=lambda files, out: Path(out).write_bytes(b"RIFF" + b"\x04" * 400)), \
+                     patch.object(narrator, "_concat_audio_with_gap", side_effect=lambda files, out, gap_ms=70: Path(out).write_bytes(b"ID3" + b"\x04" * 800)) as concat_mock:
                     narrator._synthesize_voicestudio("Wang Peng demande : [zh:寒假你回家吗？]. Cela signifie...", out_path)
 
             calls = mock_client.synthesize.call_args_list
@@ -226,7 +228,8 @@ class PipelineIntegrationTests(unittest.TestCase):
                 narrator._configure_for_lang("zh")
                 narrator._lang = "zh"
                 narrator._voicestudio_client = mock_client
-                with patch.object(narrator, "_concat_audio_with_gap", side_effect=lambda files, out, gap_ms=70: Path(out).write_bytes(b"ID3" + b"\x04" * 800)) as concat_mock:
+                with patch.object(narrator, "_concat_audio", side_effect=lambda files, out: Path(out).write_bytes(b"RIFF" + b"\x04" * 400)), \
+                     patch.object(narrator, "_concat_audio_with_gap", side_effect=lambda files, out, gap_ms=70: Path(out).write_bytes(b"ID3" + b"\x04" * 800)) as concat_mock:
                     narrator._synthesize_voicestudio("助词[ja:は]提示主题。", out_path)
 
             # Only the 2 Chinese spans should hit TTS; [ja:は] comes straight from static kana dict!

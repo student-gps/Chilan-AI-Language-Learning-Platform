@@ -18,6 +18,7 @@ const LOCALE_LOADERS = {
   id: () => import('./locales/id.json'),
   ms: () => import('./locales/ms.json'),
   it: () => import('./locales/it.json'),
+  hi: () => import('./locales/hi.json'),
 };
 
 const LOCALE_ALIASES = {

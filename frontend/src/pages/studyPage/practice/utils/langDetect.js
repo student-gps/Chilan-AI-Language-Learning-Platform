@@ -3,8 +3,9 @@ const KANA   = /[぀-ゟ゠-ヿ]/;
 const HANGUL = /[가-힯]/;
 const ARABIC = /[؀-ۿ]/;
 const CYRIL  = /[Ѐ-ӿ]/;
-const THAI   = /[฀-๿]/;
-const NON_LATIN = /[一-鿿぀-ヿ가-힯؀-ۿЀ-ӿ฀-๿]/;
+const THAI       = /[฀-๿]/;
+const DEVANAGARI = /\p{Script=Devanagari}/u;
+const NON_LATIN  = /[一-鿿぀-ヿ가-힯؀-ۿЀ-ӿ฀-๿]/;
 
 const SCRIPT_OK = {
     zh: (t) => CJK.test(t) && !KANA.test(t),
@@ -13,6 +14,7 @@ const SCRIPT_OK = {
     ar: (t) => ARABIC.test(t),
     ru: (t) => CYRIL.test(t),
     th: (t) => THAI.test(t),
+    hi: (t) => DEVANAGARI.test(t),
 };
 
 export function isWrongLanguage(text, answerLanguage) {
@@ -21,7 +23,7 @@ export function isWrongLanguage(text, answerLanguage) {
     const lang = (answerLanguage || '').toLowerCase();
     const ok = SCRIPT_OK[lang];
     if (ok) return !ok(t);
-    return NON_LATIN.test(t);
+    return NON_LATIN.test(t) || DEVANAGARI.test(t);
 }
 
 const LANG_NAMES = {
@@ -40,6 +42,7 @@ const LANG_NAMES = {
     it: { zh: '意大利文',   en: 'Italian',     ja: 'イタリア語',     fr: 'italien'      },
     id: { zh: '印尼文',     en: 'Indonesian',  ja: 'インドネシア語', fr: 'indonésien'   },
     ms: { zh: '马来文',     en: 'Malay',       ja: 'マレー語',       fr: 'malais'       },
+    hi: { zh: '印地文',     en: 'Hindi',       ja: 'ヒンディー語',   fr: 'hindi',       hi: 'हिन्दी' },
 };
 
 export function getLangName(answerLanguage, uiLang) {

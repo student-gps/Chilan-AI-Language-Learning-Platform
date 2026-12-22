@@ -17,6 +17,7 @@ _LANGUAGE_CODE_BY_CATEGORY = {
     "EN": "en",
     "ES": "es",
     "FR": "fr",
+    "HI": "hi",
     "ID": "id",
     "IT": "it",
     "JA": "ja",
@@ -43,6 +44,7 @@ def _normalize_language_code(value: Any) -> str:
         "en": "en",
         "es": "es",
         "fr": "fr",
+        "hi": "hi",
         "id": "id",
         "it": "it",
         "ja": "ja",
@@ -77,6 +79,7 @@ def _normalize_language_code(value: Any) -> str:
         (("indonesian", "bahasa indonesia", "印尼"), "id"),
         (("malay", "bahasa melayu", "马来"), "ms"),
         (("italian", "italiano", "意大利"), "it"),
+        (("hindi", "हिन्दी", "हिंदी", "印地语", "印度语"), "hi"),
     )
     for markers, code in contains_codes:
         if any(marker in text for marker in markers):

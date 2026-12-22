@@ -67,6 +67,7 @@ if str(BACKEND_DIR) not in sys.path:
 
 from config.env import get_env
 from content_builder.core.artifacts import fingerprint, narration_fingerprint
+from content_builder.core.audio_encoding import ensure_delivery_mp3, ffmpeg_mp3_args, ffmpeg_wav_args
 
 
 _PINYIN_TONE_CHARS = set('āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜĀÁǍÀĒÉĚÈĪÍǏÌŌÓǑÒŪÚǓÙǕǗǙǛ')
@@ -177,8 +178,8 @@ def _smooth_inline_quotes_for_tts(text: str) -> str:
         return text
     text = re.sub(r'[“”„‟＂"「」『』‘’]', '', text)
     text = re.sub(r'(?<=[\u3400-\u9fff])\s*[·・]\s*(?=[\u3400-\u9fff])', '', text)
-    text = re.sub(r'\s+([，。！？、；：,.!?;:])', r'\1', text)
-    text = re.sub(r'([，。！？、；：,.!?;:]){2,}', lambda m: m.group(0)[0], text)
+    text = re.sub(r'\s+([，。！？、；：,.!?;:।॥])', r'\1', text)
+    text = re.sub(r'([，。！？、；：,.!?;:।॥]){2,}', lambda m: m.group(0)[0], text)
     return text.strip()
 
 def _split_sentences(text: str) -> list[str]:
@@ -196,7 +197,7 @@ def _split_sentences(text: str) -> list[str]:
     protected = re.sub(r'\.{2,}', ellipsis_placeholder, protected)
     protected = _ABBREV_RE.sub(lambda m: m.group(0)[:-1] + _PLACEHOLDER, protected)
 
-    terminators = '.!?。！？'
+    terminators = '.!?。！？।॥'
     trailing_closers = '"”\')]}」』'
     sentences: list[str] = []
     start = 0
@@ -225,7 +226,7 @@ def _split_sentences(text: str) -> list[str]:
         return (
             next_index == len(protected)
             or protected[next_index].isspace()
-            or terminator in '。！？'
+            or terminator in '。！？।॥'
         )
 
     while i < len(protected):
@@ -289,6 +290,7 @@ class Task4DExplanationNarrator:
         "de": "de-DE-ConradNeural",
         "es": "es-ES-AlvaroNeural",
         "fr": "fr-FR-ClaudeNeural",
+        "hi": "hi-IN-MadhurNeural",
         "id": "id-ID-ArdiNeural",
         "it": "it-IT-DiegoNeural",
         "ja": "ja-JP-KeitaNeural",
@@ -473,7 +475,7 @@ class Task4DExplanationNarrator:
                     or ""
                 ).strip()
                 planned_duration = max(1.0, float(seg.get("duration_seconds") or 10.0))
-                padded_file = tmp_dir / f"padded_{seg_id:03d}.mp3"
+                padded_file = tmp_dir / f"padded_{seg_id:03d}.wav"
 
                 if beats:
                     print(f"  🔊 [TTS-Beats] segment {seg_id}: {len(beats)} beat(s)")
@@ -501,7 +503,7 @@ class Task4DExplanationNarrator:
                     elif len(sentence_files) == 1:
                         self._pad_to_duration(sentence_files[0], padded_file, actual_duration)
                     else:
-                        raw_file = tmp_dir / f"raw_{seg_id:03d}.mp3"
+                        raw_file = tmp_dir / f"raw_{seg_id:03d}.wav"
                         self._concat_audio_with_gaps(sentence_files, raw_file, gaps_ms=beat_gaps_ms)
                         self._pad_to_duration(raw_file, padded_file, actual_duration)
                 elif text:
@@ -570,7 +572,7 @@ class Task4DExplanationNarrator:
                     if len(sentence_files) == 1:
                         raw_file = sentence_files[0]
                     else:
-                        raw_file = tmp_dir / f"raw_{seg_id:03d}.mp3"
+                        raw_file = tmp_dir / f"raw_{seg_id:03d}.wav"
                         self._concat_audio(sentence_files, raw_file)
 
                     # Pad to actual duration (never trim)
@@ -772,7 +774,7 @@ class Task4DExplanationNarrator:
         segment_files: list[Path] = []
         try:
             for ci, (span_voice, span_lang, span_text) in enumerate(spans):
-                chunk_file = tmp_dir / f"chunk_{ci:03d}.mp3"
+                chunk_file = tmp_dir / f"chunk_{ci:03d}.wav"
                 is_target_span = span_lang != base_lang
                 if is_target_span and span_lang == "zh":
                     span_speed = target_speed_zh
@@ -784,7 +786,7 @@ class Task4DExplanationNarrator:
                 if span_lang == "ja" and _SHORT_JA_TEACHING_RE.fullmatch(span_text):
                     static_clip = resolve_static_kana_clip(span_text)
                     if static_clip is not None:
-                        if static_clip.suffix.lower() == ".mp3":
+                        if static_clip.suffix.lower() == chunk_file.suffix.lower():
                             shutil.copyfile(static_clip, chunk_file)
                         else:
                             self._concat_audio([static_clip], chunk_file)
@@ -799,6 +801,7 @@ class Task4DExplanationNarrator:
                         language="ja",
                         speed=min(span_speed, 0.78),
                         model=self.model,
+                        response_format="wav",
                     )
                 else:
                     # Avoid appending an ASCII period to short Chinese/Japanese teaching words
@@ -816,13 +819,14 @@ class Task4DExplanationNarrator:
                         language=span_lang,
                         speed=span_speed,
                         model=self.model,
+                        response_format="wav",
                     )
                 if chunk_file.exists() and chunk_file.stat().st_size > 100:
                     segment_files.append(chunk_file)
 
             if not segment_files:
                 raise RuntimeError("No VoiceStudio audio segments generated")
-            if len(segment_files) == 1:
+            if len(segment_files) == 1 and segment_files[0].suffix.lower() == output_path.suffix.lower():
                 shutil.copyfile(segment_files[0], output_path)
             elif chunk_gap_ms > 0:
                 self._concat_audio_with_gap(segment_files, output_path, gap_ms=chunk_gap_ms)
@@ -1183,14 +1187,19 @@ class Task4DExplanationNarrator:
             return 0.0
 
     def _pad_to_duration(self, input_file: Path, output_file: Path, duration: float):
-        """Extend with silence to reach target duration; trim if TTS ran longer."""
+        """Extend with silence to reach target duration; trim if TTS ran longer.
+
+        Outputs lossless 24 kHz mono PCM WAV for `.wav` intermediates and
+        delivery-compliant MP3 for `.mp3` targets.
+        """
+        codec_args = ffmpeg_wav_args(sample_rate=24000, channels=1) if output_file.suffix.lower() == ".wav" else ffmpeg_mp3_args(sample_rate=24000, channels=1)
         subprocess.run(
             [
-                "ffmpeg", "-y",
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
                 "-i", str(input_file),
                 "-af", f"apad=pad_dur={duration}",
                 "-t", str(duration),
-                "-ar", "44100", "-ac", "2",
+                *codec_args,
                 str(output_file),
             ],
             check=True,
@@ -1199,12 +1208,13 @@ class Task4DExplanationNarrator:
         )
 
     def _generate_silence(self, output_file: Path, duration: float):
+        codec_args = ffmpeg_wav_args(sample_rate=24000, channels=1) if output_file.suffix.lower() == ".wav" else ffmpeg_mp3_args(sample_rate=24000, channels=1)
         subprocess.run(
             [
-                "ffmpeg", "-y",
-                "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+                "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
+                "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
                 "-t", str(duration),
-                "-q:a", "9", "-acodec", "libmp3lame",
+                *codec_args,
                 str(output_file),
             ],
             check=True,
@@ -1222,6 +1232,55 @@ class Task4DExplanationNarrator:
             return shared
         return sentence_cache
 
+    @staticmethod
+    def _is_likely_drone_wav(
+        audio_file: Path,
+        *,
+        min_duration_s: float = 0.8,
+        max_zcr: float = 0.025,
+        min_rms_db: float = -28.0,
+        high_zcr: float = 0.27,
+        high_zcr_max_rms_db: float = -21.0,
+    ) -> tuple[bool, dict]:
+        """Detect VoiceStudio/OmniVoice failure artifacts: low-freq drone OR high-freq crackling static."""
+        if audio_file.suffix.lower() != ".wav" or not audio_file.is_file():
+            return False, {}
+        try:
+            import math
+            import struct
+            import wave
+
+            with wave.open(str(audio_file), "rb") as w:
+                sr = w.getframerate()
+                sw = w.getsampwidth()
+                ch = w.getnchannels()
+                n = w.getnframes()
+                raw = w.readframes(n)
+            if sr <= 0 or sw != 2 or ch < 1 or n <= 0:
+                return False, {}
+            dur = n / sr
+            if dur < min_duration_s:
+                return False, {"dur": round(dur, 2)}
+            samples = struct.unpack("<" + "h" * (len(raw) // 2), raw)
+            if ch > 1:
+                samples = samples[::ch]
+            if len(samples) < 2:
+                return False, {}
+            rms = math.sqrt(sum(s * s for s in samples) / len(samples)) / 32768.0
+            rms_db = 20.0 * math.log10(max(rms, 1e-6))
+            zcr = sum(1 for a, b in zip(samples, samples[1:]) if (a >= 0) != (b >= 0)) / (len(samples) - 1)
+            is_drone = rms_db > min_rms_db and zcr < max_zcr
+            is_static = zcr >= high_zcr and rms_db <= high_zcr_max_rms_db
+            suspect = is_drone or is_static
+            info = {"dur": round(dur, 2), "rms_db": round(rms_db, 1), "zcr": round(zcr, 4)}
+            if is_drone:
+                info["artifact"] = "low_freq_drone"
+            elif is_static:
+                info["artifact"] = "high_freq_static"
+            return suspect, info
+        except (OSError, ValueError, EOFError):
+            return False, {}
+
     def _synthesize_single_beat(
         self,
         *,
@@ -1229,6 +1288,7 @@ class Task4DExplanationNarrator:
         base_lang: str,
         output_path: Path,
         max_retries: int = 5,
+        seed_offset: int = 0,
     ) -> None:
         """Synthesize one typed beat with explicit voice and speed routing."""
         kind = str(beat.get("kind") or "explain").strip().lower()
@@ -1280,21 +1340,40 @@ class Task4DExplanationNarrator:
                 speed = min(target_speed_zh, 0.88) if rate == "slow" else min(1.0, max(0.92, round(target_speed_zh + 0.06, 2)))
             synth_text = text if len(text) <= 4 else (text if text[-1] in "。！？，；：.!?" else text + "。")
             self._call_voicestudio_with_retry(
-                client, synth_text, output_path, voice=voice, language=span_lang, speed=speed, model=self.model, max_retries=max_retries
+                client, synth_text, output_path, voice=voice, language=span_lang, speed=speed, model=self.model, max_retries=max_retries, seed_offset=seed_offset
             )
         else:
             synth_text = _ensure_tts_terminal_punctuation(_smooth_inline_quotes_for_tts(text))
             self._call_voicestudio_with_retry(
-                client, synth_text, output_path, voice=self.voice, language=norm_base, speed=base_speed, model=self.model, max_retries=max_retries
+                client, synth_text, output_path, voice=self.voice, language=norm_base, speed=base_speed, model=self.model, max_retries=max_retries, seed_offset=seed_offset
             )
 
-    def _call_voicestudio_with_retry(self, client, text: str, output_path: Path, *, voice: str, language: str, speed: float, model: str, max_retries: int = 5) -> None:
+    def _call_voicestudio_with_retry(self, client, text: str, output_path: Path, *, voice: str, language: str, speed: float, model: str, max_retries: int = 5, seed_offset: int = 0) -> None:
         """Retry transient HTTP/connection resets (e.g. WinError 10054) during long VoiceStudio batches."""
         waits = [3, 8, 15, 30]
         last_err = None
+        response_format = "wav" if output_path.suffix.lower() == ".wav" else "mp3"
+        seed = None
+        if seed_offset:
+            spec = client.registry.resolve(voice, language=language) if hasattr(client, "registry") else None
+            base_seed = spec.seed if (spec is not None and spec.seed is not None) else 42
+            seed = base_seed + int(seed_offset)
         for attempt in range(1, max_retries + 1):
             try:
-                client.synthesize(text, output_path, voice=voice, language=language, speed=speed, model=model)
+                synth_kwargs = {
+                    "voice": voice,
+                    "language": language,
+                    "speed": speed,
+                    "model": model,
+                    "response_format": response_format,
+                }
+                if seed is not None:
+                    synth_kwargs["seed"] = seed
+                client.synthesize(
+                    text,
+                    output_path,
+                    **synth_kwargs,
+                )
                 if not output_path.exists() or output_path.stat().st_size < 100:
                     raise RuntimeError(f"VoiceStudio returned empty/corrupt file (attempt {attempt})")
                 return
@@ -1374,23 +1453,61 @@ class Task4DExplanationNarrator:
                     "voice": voice_recipe,
                     "text": text,
                 }
-            cache_file = cache_dir / f"{fingerprint(cache_key_payload)}.mp3"
-            sent_file = tmp_dir / f"beat_{seg_id:03d}_{bi:02d}.mp3"
+            cache_stem = fingerprint(cache_key_payload)
+            cache_wav = cache_dir / f"{cache_stem}.wav"
+            cache_mp3 = cache_dir / f"{cache_stem}.mp3"
+            if self.provider == "voicestudio":
+                if cache_wav.is_file() and self._get_audio_duration(cache_wav) > 0:
+                    cache_file = cache_wav
+                    cache_hit = True
+                    sent_file = tmp_dir / f"beat_{seg_id:03d}_{bi:02d}.wav"
+                elif cache_mp3.is_file() and self._get_audio_duration(cache_mp3) > 0:
+                    cache_file = cache_mp3
+                    cache_hit = True
+                    sent_file = tmp_dir / f"beat_{seg_id:03d}_{bi:02d}.mp3"
+                else:
+                    cache_file = cache_wav
+                    cache_hit = False
+                    sent_file = tmp_dir / f"beat_{seg_id:03d}_{bi:02d}.wav"
+            else:
+                cache_file = cache_mp3
+                cache_hit = cache_file.is_file() and self._get_audio_duration(cache_file) > 0
+                sent_file = tmp_dir / f"beat_{seg_id:03d}_{bi:02d}.mp3"
 
-            cache_hit = cache_file.is_file() and self._get_audio_duration(cache_file) > 0
             if cache_hit:
                 shutil.copyfile(cache_file, sent_file)
-            else:
+                if self.provider == "voicestudio":
+                    suspect, stats = self._is_likely_drone_wav(sent_file)
+                    if suspect:
+                        print(f"  ⚠️ 检测到缓存音频疑似冷启动杂音/低频嗡鸣 ({stats})，跳过缓存并重合成 segment {seg_id} beat {bi}")
+                        cache_hit = False
+
+            if not cache_hit:
                 if requested_audio and self.provider != "voicestudio":
                     time.sleep(0.5 if bi > 0 else 1.5)
                 requested_audio = True
-                self._synthesize_single_beat(beat=beat, base_lang=lang, output_path=sent_file)
+                max_quality_attempts = 4 if self.provider == "voicestudio" else 1
+                for q_attempt in range(1, max_quality_attempts + 1):
+                    seed_offset = (q_attempt - 1) * 17
+                    self._synthesize_single_beat(beat=beat, base_lang=lang, output_path=sent_file, seed_offset=seed_offset)
+                    if self.provider != "voicestudio":
+                        break
+                    suspect, stats = self._is_likely_drone_wav(sent_file)
+                    if not suspect:
+                        if q_attempt > 1:
+                            print(f"  ✅ 更换 seed (+{seed_offset}) 后合成恢复正常 ({stats})")
+                        break
+                    print(f"  ⚠️ VoiceStudio 合成音频疑似杂音/低频嗡鸣 ({stats})，更换 seed (+{q_attempt * 17}) 重试 ({q_attempt}/{max_quality_attempts})...")
+                    if q_attempt < max_quality_attempts:
+                        time.sleep(0.5)
+                else:
+                    raise RuntimeError(f"VoiceStudio beat at segment {seg_id}, beat {bi} still sounded like drone/noise after {max_quality_attempts} attempts")
 
             sent_dur = self._get_audio_duration(sent_file)
             if sent_dur <= 0:
                 raise ValueError(f"Unreadable beat audio at segment {seg_id}, beat {bi}")
             if not cache_hit:
-                cache_tmp = cache_file.with_suffix(".tmp.mp3")
+                cache_tmp = cache_file.with_suffix(f".tmp{cache_file.suffix}")
                 shutil.copyfile(sent_file, cache_tmp)
                 cache_tmp.replace(cache_file)
 
@@ -1423,9 +1540,13 @@ class Task4DExplanationNarrator:
 
     def _concat_audio_with_gaps(self, audio_files: list[Path], output_file: Path, *, gaps_ms: list[int], target_mean_db: float = -20.0):
         """Concatenate audio clips with per-boundary semantic pauses, loudness matching, and gentle edge fades."""
+        codec_args = ffmpeg_wav_args(sample_rate=24000, channels=1) if output_file.suffix.lower() == ".wav" else ffmpeg_mp3_args(sample_rate=24000, channels=1)
         if len(audio_files) <= 1:
             if audio_files:
-                shutil.copyfile(audio_files[0], output_file)
+                if audio_files[0].suffix.lower() == output_file.suffix.lower():
+                    shutil.copyfile(audio_files[0], output_file)
+                else:
+                    self._concat_audio(audio_files, output_file)
             return
         cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
         filter_parts: list[str] = []
@@ -1463,7 +1584,7 @@ class Task4DExplanationNarrator:
         cmd.extend([
             "-filter_complex", filter_complex,
             "-map", "[aout]",
-            "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "128k",
+            *codec_args,
             str(output_file),
         ])
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -1473,6 +1594,7 @@ class Task4DExplanationNarrator:
         if len(audio_files) <= 1 or gap_ms <= 0:
             self._concat_audio(audio_files, output_file)
             return
+        codec_args = ffmpeg_wav_args(sample_rate=24000, channels=1) if output_file.suffix.lower() == ".wav" else ffmpeg_mp3_args(sample_rate=24000, channels=1)
         cmd = ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error"]
         parts: list[str] = []
         idx = 0
@@ -1487,12 +1609,13 @@ class Task4DExplanationNarrator:
         cmd.extend([
             "-filter_complex", "".join(parts) + f"concat=n={len(parts)}:v=0:a=1[aout]",
             "-map", "[aout]",
-            "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "128k",
+            *codec_args,
             str(output_file),
         ])
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     def _concat_audio(self, audio_files: list, output_file: Path):
+        codec_args = ffmpeg_wav_args(sample_rate=24000, channels=1) if output_file.suffix.lower() == ".wav" else ffmpeg_mp3_args(sample_rate=24000, channels=1)
         concat_list = output_file.with_suffix(".concat.txt")
         try:
             with open(concat_list, "w", encoding="utf-8") as f:
@@ -1500,10 +1623,10 @@ class Task4DExplanationNarrator:
                     f.write(f"file '{str(af).replace(chr(92), '/')}'\n")
             subprocess.run(
                 [
-                    "ffmpeg", "-y",
+                    "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
                     "-f", "concat", "-safe", "0",
                     "-i", str(concat_list),
-                    "-c:a", "libmp3lame", "-q:a", "4",
+                    *codec_args,
                     str(output_file),
                 ],
                 check=True,

@@ -40,7 +40,7 @@ if hasattr(sys.stderr, "reconfigure"):
     sys.stderr.reconfigure(encoding="utf-8", errors="replace")
 
 from config.env import get_env  # noqa: E402
-from content_builder.core.llm_providers import OpenAIProvider  # noqa: E402
+from content_builder.core.llm_providers import LLMFactory  # noqa: E402
 
 
 TARGET_LANGUAGES = {
@@ -57,6 +57,7 @@ TARGET_LANGUAGES = {
     "id": "Indonesian (Bahasa Indonesia)",
     "ms": "Malay (Bahasa Melayu)",
     "it": "Italian (Italiano)",
+    "hi": "Hindi (हिन्दी)",
 }
 
 CARD_SOURCE = {
@@ -151,13 +152,8 @@ process.stdout.write(JSON.stringify({{
     return json.loads(result.stdout)
 
 
-def build_provider() -> OpenAIProvider:
-    api_key = get_env("LLM_CONTENT_OPENAI_API_KEY", "LLM_OPENAI_API_KEY")
-    model_id = get_env("LLM_CONTENT_OPENAI_MODEL_ID")
-    base_url = get_env("LLM_CONTENT_OPENAI_BASE_URL", default="")
-    if not api_key or not model_id:
-        raise ValueError("Missing LLM_CONTENT_OPENAI_API_KEY or LLM_CONTENT_OPENAI_MODEL_ID")
-    return OpenAIProvider(api_key, model_id, base_url=base_url)
+def build_provider():
+    return LLMFactory.create_provider()
 
 
 def translation_prompt(language_code: str, language_name: str, source: dict[str, Any]) -> str:

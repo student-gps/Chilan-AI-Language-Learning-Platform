@@ -19,6 +19,7 @@ _LANG_META = {
     "it": {"name": "Italian", "you": "lei", "correct_answer_lead": "Una risposta corretta è", "corrected_sentence_lead": "La frase corretta è"},
     "id": {"name": "Indonesian", "you": "Anda", "correct_answer_lead": "Jawaban yang benar adalah", "corrected_sentence_lead": "Kalimat yang telah diperbaiki adalah"},
     "ms": {"name": "Malay", "you": "anda", "correct_answer_lead": "Jawapan yang betul ialah", "corrected_sentence_lead": "Ayat yang dibetulkan ialah"},
+    "hi": {"name": "Hindi", "you": "आप", "correct_answer_lead": "एक सही उत्तर है", "corrected_sentence_lead": "सही वाक्य है"},
 }
 
 _TRANSLATE_TPL = """

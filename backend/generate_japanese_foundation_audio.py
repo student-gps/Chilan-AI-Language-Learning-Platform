@@ -36,6 +36,7 @@ sys.path.insert(0, str(BACKEND_DIR))
 load_dotenv(BACKEND_DIR / ".env")
 
 from config.env import get_env  # noqa: E402
+from content_builder.core.audio_encoding import ensure_delivery_mp3  # noqa: E402
 from content_builder.ja.minna_no_nihongo.tasks.lesson_audio import (  # noqa: E402
     MinnaNoNihongoLessonAudioRenderer,
 )
@@ -93,6 +94,7 @@ def generate_intro_items(items: list[dict], overwrite: bool, max_retries: int) -
             flush=True,
         )
         narrator._synthesize(item["text"], output_path, max_retries=max_retries)
+        ensure_delivery_mp3(output_path)
         if not is_valid_audio(output_path):
             raise RuntimeError(f"Invalid generated audio: {output_path}")
         generated += 1
@@ -121,6 +123,7 @@ def generate_foundation_items(items: list[dict], overwrite: bool, workers: int) 
     def render(item: dict) -> tuple[str, int]:
         output_path = OUTPUT_DIR / item["filename"]
         renderer._synthesize_azure(item["text"], output_path, voice)
+        ensure_delivery_mp3(output_path)
         if not is_valid_audio(output_path):
             raise RuntimeError(f"Invalid generated audio: {output_path}")
         return item["filename"], output_path.stat().st_size

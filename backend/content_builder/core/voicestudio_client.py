@@ -34,6 +34,8 @@ from typing import Any
 
 import requests
 
+from content_builder.core.audio_encoding import ensure_delivery_mp3, ffmpeg_mp3_args, ffmpeg_wav_args
+
 try:
     from config.env import get_env
 except ImportError:
@@ -635,6 +637,7 @@ class VoiceStudioClient:
                         model=eff_model,
                         response_format=response_format,
                         sample_rate=sample_rate,
+                        apply_postprocess=bool(self.loudnorm or self.trim_silence),
                     )
                 else:
                     self._synthesize_http(
@@ -647,9 +650,10 @@ class VoiceStudioClient:
                         model=eff_model,
                         response_format=response_format,
                     )
-
-                if self.loudnorm or self.trim_silence:
-                    self._apply_postprocess(candidate, response_format=response_format, sample_rate=sample_rate)
+                    if self.loudnorm or self.trim_silence:
+                        self._apply_postprocess(candidate, response_format=response_format, sample_rate=sample_rate)
+                    elif response_format == "mp3":
+                        ensure_delivery_mp3(candidate, sample_rate=sample_rate, channels=1)
 
                 duration = _probe_audio_duration(candidate)
                 if duration <= 0:
@@ -831,6 +835,18 @@ class VoiceStudioClient:
                 _CLONE_PROMPT_CACHE[key] = prompt
             return prompt
 
+    def _postprocess_filters(self) -> list[str]:
+        filters: list[str] = []
+        if self.trim_silence:
+            filters.append(
+                "silenceremove=start_periods=1:start_silence=0.03:start_threshold=-45dB,"
+                "areverse,silenceremove=start_periods=1:start_silence=0.05:start_threshold=-45dB,areverse,"
+                "afade=t=in:st=0:d=0.015"
+            )
+        if self.loudnorm:
+            filters.append("loudnorm=I=-16:TP=-1.5:LRA=11")
+        return filters
+
     def _synthesize_inprocess(
         self,
         *,
@@ -843,6 +859,7 @@ class VoiceStudioClient:
         model: str,
         response_format: str,
         sample_rate: int,
+        apply_postprocess: bool = False,
     ) -> None:
         import soundfile as sf
 
@@ -877,7 +894,8 @@ class VoiceStudioClient:
             wav_np = wav_np.squeeze(0)
 
         model_sr = int(getattr(model_obj, "sample_rate", 24000) or 24000)
-        if response_format == "wav":
+        filters = self._postprocess_filters() if apply_postprocess else []
+        if response_format == "wav" and not filters and model_sr == sample_rate:
             sf.write(str(output_path), wav_np, model_sr)
             return
 
@@ -885,46 +903,42 @@ class VoiceStudioClient:
             tmp_wav = Path(tmp.name)
         try:
             sf.write(str(tmp_wav), wav_np, model_sr)
-            codec_args = (
-                ["-c:a", "libmp3lame", "-b:a", "128k"]
-                if response_format == "mp3"
-                else ["-c:a", "flac"] if response_format == "flac" else []
-            )
-            subprocess.run(
-                [
-                    "ffmpeg",
-                    "-y",
-                    "-hide_banner",
-                    "-loglevel",
-                    "error",
-                    "-i",
-                    str(tmp_wav),
-                    "-ar",
-                    str(sample_rate),
-                    "-ac",
-                    "1",
-                    *codec_args,
-                    str(output_path),
-                ],
-                check=True,
-            )
+            if response_format == "mp3":
+                codec_args = ffmpeg_mp3_args(sample_rate=sample_rate, channels=1)
+            elif response_format == "wav":
+                codec_args = ffmpeg_wav_args(sample_rate=sample_rate, channels=1)
+            elif response_format == "flac":
+                codec_args = ["-vn", "-c:a", "flac", "-ac", "1", "-ar", str(sample_rate)]
+            else:
+                codec_args = ["-vn", "-ac", "1", "-ar", str(sample_rate)]
+            cmd = [
+                "ffmpeg",
+                "-y",
+                "-hide_banner",
+                "-loglevel",
+                "error",
+                "-i",
+                str(tmp_wav),
+            ]
+            if filters:
+                cmd.extend(["-af", ",".join(filters)])
+            cmd.extend(codec_args)
+            cmd.append(str(output_path))
+            subprocess.run(cmd, check=True)
         finally:
             tmp_wav.unlink(missing_ok=True)
 
     def _apply_postprocess(self, audio_path: Path, *, response_format: str, sample_rate: int) -> None:
-        filters: list[str] = []
-        if self.trim_silence:
-            filters.append(
-                "silenceremove=start_periods=1:start_silence=0.03:start_threshold=-45dB,"
-                "areverse,silenceremove=start_periods=1:start_silence=0.05:start_threshold=-45dB,areverse,"
-                "afade=t=in:st=0:d=0.015"
-            )
-        if self.loudnorm:
-            filters.append("loudnorm=I=-16:TP=-1.5:LRA=11")
+        filters = self._postprocess_filters()
         if not filters:
             return
         normalized = audio_path.with_name(f".{audio_path.stem}.norm.{response_format}")
-        codec_args = ["-c:a", "libmp3lame", "-b:a", "128k"] if response_format == "mp3" else []
+        if response_format == "mp3":
+            codec_args = ffmpeg_mp3_args(sample_rate=sample_rate, channels=1)
+        elif response_format == "wav":
+            codec_args = ffmpeg_wav_args(sample_rate=sample_rate, channels=1)
+        else:
+            codec_args = ["-vn", "-ac", "1", "-ar", str(sample_rate)]
         try:
             subprocess.run(
                 [
@@ -937,10 +951,6 @@ class VoiceStudioClient:
                     str(audio_path),
                     "-af",
                     ",".join(filters),
-                    "-ar",
-                    str(sample_rate),
-                    "-ac",
-                    "1",
                     *codec_args,
                     str(normalized),
                 ],

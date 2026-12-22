@@ -34,6 +34,7 @@ AUTH_EMAIL_TEMPLATES = {
         "id": _auth_template("Aktivasi akun Chilan LRS", "Selamat datang di Chilan LRS", "Berikut kode verifikasi pendaftaran Anda:", "Kode ini berlaku selama 10 menit. Jika ini bukan Anda, abaikan email ini."),
         "ms": _auth_template("Pengaktifan akaun Chilan LRS", "Selamat datang ke Chilan LRS", "Berikut ialah kod pengesahan pendaftaran anda:", "Kod ini sah selama 10 minit. Jika ini bukan anda, abaikan e-mel ini."),
         "it": _auth_template("Attivazione account Chilan LRS", "Benvenuto su Chilan LRS", "Ecco il tuo codice di verifica della registrazione:", "Questo codice è valido per 10 minuti. Se non sei stato tu, ignora questa email."),
+        "hi": _auth_template("Chilan LRS खाता सक्रियण", "Chilan LRS में आपका स्वागत है", "आपका पंजीकरण सत्यापन कोड है:", "यह कोड 10 मिनट के लिए मान्य है। यदि यह आप नहीं थे, तो कृपया इस ईमेल को अनदेखा करें।"),
     },
     "reset": {
         "zh": _auth_template("Chilan LRS 密码重置", "找回您的密码", "您正在尝试重置密码，验证码是：", "该验证码 10 分钟内有效。如果这不是您本人操作，请忽略此邮件。"),
@@ -51,6 +52,7 @@ AUTH_EMAIL_TEMPLATES = {
         "id": _auth_template("Atur ulang kata sandi Chilan LRS", "Atur ulang kata sandi Anda", "Berikut kode untuk mengatur ulang kata sandi Anda:", "Kode verifikasi ini berlaku selama 10 menit. Jika Anda tidak meminta ini, abaikan email ini."),
         "ms": _auth_template("Tetapkan semula kata laluan Chilan LRS", "Tetapkan semula kata laluan anda", "Berikut ialah kod tetapan semula kata laluan anda:", "Kod pengesahan ini sah selama 10 minit. Jika anda tidak meminta tindakan ini, abaikan e-mel ini."),
         "it": _auth_template("Reimpostazione password Chilan LRS", "Reimposta la tua password", "Ecco il tuo codice per reimpostare la password:", "Questo codice di verifica è valido per 10 minuti. Se non hai richiesto questa operazione, ignora questa email."),
+        "hi": _auth_template("Chilan LRS पासवर्ड रीसेट", "अपना पासवर्ड रीसेट करें", "आपका पासवर्ड रीसेट सत्यापन कोड है:", "यह सत्यापन कोड 10 मिनट के लिए मान्य है। यदि आपने इसका अनुरोध नहीं किया है, तो इस ईमेल को अनदेखा करें।"),
     },
     "unusual_login": {
         "zh": _auth_template("Chilan LRS 登录安全提醒", "检测到新的登录环境", "你的账号刚刚在新的设备和网络环境中完成登录。", "如果这是你本人操作，无需进一步处理；如果不是，请尽快修改密码并检查最近登录记录。"),
@@ -68,6 +70,7 @@ AUTH_EMAIL_TEMPLATES = {
         "id": _auth_template("Peringatan keamanan login Chilan LRS", "Kami mendeteksi lingkungan login baru", "Akun Anda baru saja masuk dari perangkat dan jaringan baru.", "Jika ini Anda, tidak ada tindakan lebih lanjut yang diperlukan. Jika bukan, segera atur ulang kata sandi Anda dan periksa login terbaru."),
         "ms": _auth_template("Amaran keselamatan log masuk Chilan LRS", "Kami mengesan persekitaran log masuk baharu", "Akaun anda baru sahaja log masuk daripada peranti dan rangkaian baharu.", "Jika ini anda, tiada tindakan lanjut diperlukan. Jika bukan, tetapkan semula kata laluan anda dengan segera dan semak log masuk terkini."),
         "it": _auth_template("Avviso di sicurezza accesso Chilan LRS", "Abbiamo rilevato un nuovo ambiente di accesso", "Il tuo account ha appena effettuato l'accesso da un nuovo dispositivo e da una nuova rete.", "Se sei stato tu, non è necessaria alcuna azione. In caso contrario, reimposta subito la password e controlla gli accessi recenti."),
+        "hi": _auth_template("Chilan LRS साइन-इन सुरक्षा चेतावनी", "हमने एक नया साइन-इन वातावरण देखा है", "आपके खाते में अभी एक नए डिवाइस और नेटवर्क से साइन-इन किया गया है।", "यदि यह आप थे, तो किसी कार्रवाई की आवश्यकता नहीं है। अन्यथा, तुरंत अपना पासवर्ड रीसेट करें और हाल के साइन-इन जांचें।"),
     },
     "password_changed_success": {
         "zh": _auth_template("Chilan LRS 密码已更新", "你的密码已成功更新", "你的 Chilan LRS 账号密码刚刚被成功修改。", "如果这不是你本人操作，请立即重置密码并检查最近登录记录。"),
@@ -85,6 +88,7 @@ AUTH_EMAIL_TEMPLATES = {
         "id": _auth_template("Kata sandi Chilan LRS diperbarui", "Kata sandi Anda berhasil diperbarui", "Kata sandi akun Chilan LRS Anda baru saja berhasil diperbarui.", "Jika ini bukan Anda, segera atur ulang kata sandi Anda dan periksa login terbaru."),
         "ms": _auth_template("Kata laluan Chilan LRS dikemas kini", "Kata laluan anda berjaya dikemas kini", "Kata laluan akaun Chilan LRS anda baru sahaja berjaya dikemas kini.", "Jika ini bukan anda, tetapkan semula kata laluan anda dengan segera dan semak log masuk terkini."),
         "it": _auth_template("Password Chilan LRS aggiornata", "La tua password è stata aggiornata con successo", "La password del tuo account Chilan LRS è stata appena aggiornata con successo.", "Se non sei stato tu, reimposta immediatamente la password e controlla gli accessi recenti."),
+        "hi": _auth_template("Chilan LRS पासवर्ड अपडेट किया गया", "आपका पासवर्ड सफलतापूर्वक बदल दिया गया", "आपके Chilan LRS खाते का पासवर्ड अभी सफलतापूर्वक अपडेट किया गया है।", "यदि यह आप नहीं थे, तो तुरंत अपना पासवर्ड रीसेट करें और हाल के साइन-इन जांचें।"),
     },
 }
 
@@ -128,6 +132,8 @@ AUTH_EMAIL_LANG_ALIASES = {
     "ms-my": "ms",
     "it": "it",
     "it-it": "it",
+    "hi": "hi",
+    "hi-in": "hi",
 }
 
 AUTH_EMAIL_COPY = {
@@ -238,6 +244,7 @@ def _verification_code_error_message(kind: str, lang: str) -> str:
             "id": "Kode verifikasi tidak valid. Silakan coba lagi.",
             "ms": "Kod pengesahan tidak sah. Sila cuba lagi.",
             "it": "Codice di verifica non valido. Riprova.",
+            "hi": "सत्यापन कोड अमान्य है। कृपया फिर से प्रयास करें।",
         },
         "expired": {
             "zh": f"验证码已过期，请重新获取。该验证码有效期为 {VERIFICATION_CODE_TTL_MINUTES} 分钟。",
@@ -255,6 +262,7 @@ def _verification_code_error_message(kind: str, lang: str) -> str:
             "id": f"Kode verifikasi telah kedaluwarsa. Silakan minta kode baru. Berlaku selama {VERIFICATION_CODE_TTL_MINUTES} menit.",
             "ms": f"Kod pengesahan telah tamat tempoh. Sila minta kod baharu. Sah selama {VERIFICATION_CODE_TTL_MINUTES} minit.",
             "it": f"Il codice di verifica è scaduto. Richiedi un nuovo codice. Valido per {VERIFICATION_CODE_TTL_MINUTES} minuti.",
+            "hi": f"सत्यापन कोड समाप्त हो गया है। कृपया नया कोड मांगें। यह {VERIFICATION_CODE_TTL_MINUTES} मिनट के लिए मान्य है।",
         },
     }
     bucket = messages.get(kind, messages["invalid"])

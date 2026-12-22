@@ -37,6 +37,7 @@ DEFAULT_AZURE_EXPLANATION_VOICES = {
     "de": "de-DE-ConradNeural",
     "es": "es-ES-AlvaroNeural",
     "fr": "fr-FR-ClaudeNeural",
+    "hi": "hi-IN-MadhurNeural",
     "id": "id-ID-ArdiNeural",
     "it": "it-IT-DiegoNeural",
     "ja": "ja-JP-KeitaNeural",

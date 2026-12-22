@@ -89,6 +89,12 @@ const UI_LANGUAGE_DEFINITIONS = [
         flag: '🇮🇹',
         searchAliases: ['it-it'],
     },
+    {
+        locale: 'hi',
+        nativeName: 'हिन्दी',
+        flag: '🇮🇳',
+        searchAliases: ['hi-in', 'hindi'],
+    },
 ];
 
 const DEFAULT_UI_LOCALE = 'zh-Hans';
@@ -181,4 +187,5 @@ export const COURSE_LANGUAGE_OPTIONS = [
     { value: 'id', label: 'Bahasa Indonesia' },
     { value: 'ms', label: 'Bahasa Melayu' },
     { value: 'it', label: 'Italiano' },
+    { value: 'hi', label: 'हिन्दी' },
 ];

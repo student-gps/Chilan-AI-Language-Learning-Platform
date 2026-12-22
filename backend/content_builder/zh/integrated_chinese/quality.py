@@ -10,6 +10,13 @@ from collections import Counter
 from pathlib import Path
 
 from content_builder.core.artifacts import file_digest, fingerprint, resolve_artifact_path
+from content_builder.core.audio_encoding import get_delivery_audio_settings
+
+_AUDIO_SETTINGS = get_delivery_audio_settings()
+_delivery_channels = _AUDIO_SETTINGS["channels"]
+_delivery_sample_rate = _AUDIO_SETTINGS["sample_rate"]
+_delivery_max_bitrate_bps = _AUDIO_SETTINGS["max_bitrate_bps"]
+_delivery_bitrate_label = _AUDIO_SETTINGS["bitrate"]
 
 SUPPORTED_TEMPLATES = {"line_focus", "vocab_spotlight", "grammar_pattern", "grammar_table", "usage_note", "lesson_recap", "pinyin_tones", "pinyin_grid"}
 QUESTION_TYPES = {"CN_TO_EN", "EN_TO_CN", "EN_TO_CN_SPEAK", "CN_LISTEN_WRITE"}
@@ -227,8 +234,16 @@ def _audit_media(data, root, lang, segments, lines, issue, metrics, deep):
                 if duration is not None and abs(actual - duration) > 0.3:
                     issue("audio_duration", path, f"Measured {actual:.3f}s, expected {duration:.3f}s")
                 stream = next(s for s in probe["streams"] if s.get("codec_type") == "audio")
-                if compressed and (int(stream.get("channels", 0)) != 1 or int(stream.get("sample_rate", 0)) != 24000 or int(stream.get("bit_rate", 0)) > 42000):
-                    issue("audio_encoding", path, "Delivery audio must be mono, 24kHz, at most 40kbps")
+                if compressed and (
+                    int(stream.get("channels", 0)) != _delivery_channels
+                    or int(stream.get("sample_rate", 0)) != _delivery_sample_rate
+                    or int(stream.get("bit_rate", 0)) > _delivery_max_bitrate_bps
+                ):
+                    issue(
+                        "audio_encoding",
+                        path,
+                        f"Delivery audio must be {_delivery_channels}ch, {_delivery_sample_rate}Hz, at most {_delivery_bitrate_label}",
+                    )
         except (OSError, ValueError, KeyError, StopIteration, subprocess.SubprocessError) as exc:
             issue("asset", path, f"Missing or unreadable media: {exc}")
             return None
@@ -244,7 +259,7 @@ def _audit_media(data, root, lang, segments, lines, issue, metrics, deep):
     except (OSError, ValueError):
         issue("master_audio", "explanation_narration_audio.audio_file", "Narration master is absent locally; delivery is checked using the per-slide audio", "warning")
     else:
-        asset(narration.get("audio_file", ""), "explanation_narration_audio.audio_file", total)
+        asset(narration.get("audio_file", ""), "explanation_narration_audio.audio_file", total, compressed=True)
     deck = data.get("teaching_slide_deck") or {}
     slides = deck.get("slides") or []
     if deck.get("lang") != lang or deck.get("lesson_id") != data.get("lesson_metadata", {}).get("lesson_id"):
@@ -292,14 +307,14 @@ def _audit_media(data, root, lang, segments, lines, issue, metrics, deep):
     assets = data.get("lesson_audio_assets") or {}
     full = assets.get("full_audio") or {}
     if full.get("status") == "ready":
-        asset(full.get("local_audio_file", ""), "lesson_audio_assets.full_audio")
+        asset(full.get("local_audio_file", ""), "lesson_audio_assets.full_audio", compressed=True)
     items = assets.get("items") or []
     by_ref = {item.get("line_ref"): item for item in items if isinstance(item, dict)}
     for line in lines:
         item = by_ref.get(line["line_ref"], {})
         if item.get("status") != "ready" or compact(item.get("hanzi") or item.get("source_text", "")) != compact(line["text"]):
             issue("source_audio", "lesson_audio_assets", f"Missing/stale audio for textbook line {line['line_ref']}")
-        asset(item.get("local_audio_file", ""), f"lesson_audio_assets.items[{line['line_ref']}]")
+        asset(item.get("local_audio_file", ""), f"lesson_audio_assets.items[{line['line_ref']}]", compressed=True)
     metrics["media_bytes"] = sum(checked.values())
     metrics["media_file_count"] = len(checked)
     metrics["unique_slide_images"] = len(seen_images)

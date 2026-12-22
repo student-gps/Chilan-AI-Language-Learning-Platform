@@ -19,6 +19,11 @@ if str(BACKEND_DIR) not in sys.path:
 
 from config.env import get_env, get_env_float, get_env_int
 from content_builder.core.artifacts import fingerprint, file_digest
+from content_builder.core.audio_encoding import (
+    DELIVERY_AUDIO_SAMPLE_RATE,
+    ensure_delivery_mp3,
+    ffmpeg_mp3_args,
+)
 
 
 class Task4BLessonAudioRenderer:
@@ -435,10 +440,7 @@ class Task4BLessonAudioRenderer:
                 "-i",
                 str(concat_manifest),
             ]
-            if self.provider == "voicestudio":
-                concat_cmd.extend(["-ar", str(self.sample_rate), "-ac", "1", "-c:a", "libmp3lame", "-b:a", "128k"])
-            else:
-                concat_cmd.extend(["-c", "copy"])
+            concat_cmd.extend(ffmpeg_mp3_args())
             concat_cmd.append(str(output_path))
             subprocess.run(
                 concat_cmd,
@@ -580,7 +582,7 @@ class Task4BLessonAudioRenderer:
                             language="zh",
                             speed=vs_speed,
                             response_format=self.codec,
-                            sample_rate=self.sample_rate,
+                            sample_rate=DELIVERY_AUDIO_SAMPLE_RATE,
                         )
                         sentence_duration_seconds = self._probe_audio_duration_seconds(temporary)
                         if sentence_duration_seconds <= 0:
@@ -599,6 +601,8 @@ class Task4BLessonAudioRenderer:
                     temporary = audio_file.with_suffix(".tmp." + self.codec)
                     try:
                         temporary.write_bytes(base64.b64decode(audio_base64, validate=True))
+                        if self.codec.lower() == "mp3":
+                            ensure_delivery_mp3(temporary)
                         sentence_duration_seconds = self._probe_audio_duration_seconds(temporary)
                         if sentence_duration_seconds <= 0:
                             raise ValueError(f"Unreadable TTS audio for line {line_ref}")

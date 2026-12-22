@@ -18,7 +18,7 @@ export const blackboard = {
         border: '18px solid #9C7040',
         background: 'linear-gradient(150deg, #1F3B2D 0%, #243D31 55%, #192C24 100%)',
         boxShadow: 'inset 0 0 100px rgba(0,0,0,0.30), 0 0 0 4px #6B4820, 0 40px 100px rgba(0,0,0,0.50)',
-        fontFamily: '"Inter","Segoe UI","Helvetica Neue",Arial,sans-serif',
+        fontFamily: '"Inter","Segoe UI","Nirmala UI","Noto Sans Devanagari","Helvetica Neue",Arial,sans-serif',
         color: '#F4F0E6',
         position: 'relative',
         display: 'flex',
@@ -112,7 +112,7 @@ export const buildTemplateAccent = (segmentType = '') => {
 };
 
 export const fontStack = '"Georgia", "Cambria", "Times New Roman", serif';
-export const sansStack = '"Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif';
+export const sansStack = '"Inter", "Segoe UI", "Nirmala UI", "Noto Sans Devanagari", "Helvetica Neue", Arial, sans-serif';
 
 export const panelShadow = '0 30px 90px rgba(15, 23, 42, 0.08)';
 export const cardShadow = '0 12px 28px rgba(15, 23, 42, 0.08)';

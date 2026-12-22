@@ -36,7 +36,7 @@ SCAN_ROOTS = [
     CB_DIR / "zh" / "integrated_chinese" / "artifacts" / "synced_json",
 ]
 
-LANG_SUFFIXES = ["fr", "de", "es", "ko", "ja", "ar", "ru", "vi", "th", "pt", "ms", "id", "it"]
+LANG_SUFFIXES = ["fr", "de", "es", "ko", "ja", "ar", "ru", "vi", "th", "pt", "ms", "id", "it", "hi"]
 
 
 @lru_cache(maxsize=32)

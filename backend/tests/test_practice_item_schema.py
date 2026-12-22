@@ -114,6 +114,8 @@ class PracticeItemSchemaTests(unittest.TestCase):
             "bahasa indonesia": "id",
             "bahasa melayu": "ms",
             "italiano": "it",
+            "हिन्दी": "hi",
+            "हिंदी": "hi",
         }
         for raw, expected in cases.items():
             with self.subTest(raw=raw):
@@ -129,6 +131,14 @@ class PracticeItemSchemaTests(unittest.TestCase):
         )
         self.assertIn("French Speakers", prompt)
         self.assertIn("French", prompt)
+
+    def test_hindi_feedback_language_builds_eval_prompt(self):
+        prompt = get_eval_prompt(
+            "CN_TO_HI",
+            metadata={"feedback_language": "हिन्दी"},
+        )
+        self.assertIn("Hindi Speakers", prompt)
+        self.assertIn("Hindi", prompt)
 
 
 if __name__ == "__main__":

@@ -30,7 +30,9 @@ from dotenv import load_dotenv
 load_dotenv(dotenv_path=Path(__file__).resolve().parents[1] / ".env")
 
 CONTENT_BUILDER_DIR = Path(__file__).resolve().parents[1] / "content_builder"
-ARTIFACT_ROOT = CONTENT_BUILDER_DIR / "artifacts" / "integrated_chinese"
+_NEW_ARTIFACT_ROOT = CONTENT_BUILDER_DIR / "zh" / "integrated_chinese" / "artifacts"
+_OLD_ARTIFACT_ROOT = CONTENT_BUILDER_DIR / "artifacts" / "integrated_chinese"
+ARTIFACT_ROOT = _NEW_ARTIFACT_ROOT if _NEW_ARTIFACT_ROOT.exists() else _OLD_ARTIFACT_ROOT
 
 
 # ── helpers ──────────────────────────────────────────────────────────────────
@@ -47,7 +49,8 @@ def _resolve_course_id(cur, lang: str) -> int:
     )
     rows = cur.fetchall()
     if len(rows) == 1:
-        return int(rows[0][0])
+        row = rows[0]
+        return int(row["course_id"] if isinstance(row, dict) else row[0])
     if not rows:
         raise ValueError(
             f"No course found for lang={lang!r} (category={category!r}). "

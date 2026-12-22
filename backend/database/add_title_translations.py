@@ -33,6 +33,7 @@ LANG_META = {
     "es": {"name": "Spanish",  "dir": ARTIFACTS_DIR / "output_json"  / "es", "update_db": False},
     "ja": {"name": "Japanese", "dir": ARTIFACTS_DIR / "output_json"  / "ja", "update_db": False},
     "ko": {"name": "Korean",   "dir": ARTIFACTS_DIR / "output_json"  / "ko", "update_db": False},
+    "hi": {"name": "Hindi",    "dir": ARTIFACTS_DIR / "output_json"  / "hi", "update_db": False},
 }
 
 

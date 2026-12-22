@@ -1,4 +1,5 @@
 import json
+import re
 from typing import List
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import StreamingResponse
@@ -192,10 +193,10 @@ async def get_lesson_artifact_options():
                 if not lang_dir.is_dir():
                     continue
                 lesson_ids = lessons_by_lang.setdefault(lang_dir.name, set())
-                for artifact_path in lang_dir.glob("lesson*_data.json"):
-                    digits = artifact_path.name[len("lesson"):-len("_data.json")]
-                    if digits.isdigit():
-                        lesson_ids.add(int(digits))
+                for artifact_path in lang_dir.glob("lesson*_data*.json"):
+                    match = re.fullmatch(r"lesson(\d+)_data(?:_[A-Za-z0-9-]+)?\.json", artifact_path.name)
+                    if match:
+                        lesson_ids.add(int(match.group(1)))
 
         languages = [
             {
@@ -234,6 +235,10 @@ async def get_lesson_artifact_preview(
 
     artifact_root = pipeline.artifact_root(backend_dir)
     candidates = [
+        artifact_root / "output_json" / safe_lang / f"{lesson_slug}_data_{safe_lang}.json",
+        artifact_root / "synced_json" / safe_lang / f"{lesson_slug}_data_{safe_lang}.json",
+        artifact_root / "output_json" / safe_lang / f"lesson{safe_lesson_id}_data_{safe_lang}.json",
+        artifact_root / "synced_json" / safe_lang / f"lesson{safe_lesson_id}_data_{safe_lang}.json",
         artifact_root / "output_json" / safe_lang / f"{lesson_slug}_data.json",
         artifact_root / "synced_json" / safe_lang / f"{lesson_slug}_data.json",
         artifact_root / "output_json" / safe_lang / f"lesson{safe_lesson_id}_data.json",

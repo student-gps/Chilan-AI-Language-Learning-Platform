@@ -17,36 +17,39 @@ const LANG_ABBREV = {
     IT: { zh: '意', jp: '伊', default: 'IT' },
     ID: { zh: '印', jp: 'イ', default: 'ID' },
     MS: { zh: '马', jp: 'マ', default: 'MS' },
+    HI: { zh: '印', jp: 'ヒ', default: 'HI' },
 };
 
 // Full language names for prompt label (e.g. "翻译成日文")
 const LANG_NAME = {
-    CN: { zh: '中文', jp: '中国語', fr: 'chinois', de: 'Chinesisch', en: 'Chinese' },
-    EN: { zh: '英文', jp: '英語', fr: 'anglais', de: 'Englisch', en: 'English' },
-    JA: { zh: '日文', jp: '日本語', fr: 'japonais', de: 'Japanisch', en: 'Japanese' },
-    FR: { zh: '法文', jp: 'フランス語', fr: 'français', de: 'Französisch', en: 'French' },
-    DE: { zh: '德文', jp: 'ドイツ語', fr: 'allemand', de: 'Deutsch', en: 'German' },
-    KO: { zh: '韩文', jp: '韓国語', fr: 'coréen', de: 'Koreanisch', en: 'Korean' },
-    RU: { zh: '俄文', jp: 'ロシア語', fr: 'russe', de: 'Russisch', en: 'Russian' },
-    ES: { zh: '西班牙文', jp: 'スペイン語', fr: 'espagnol', de: 'Spanisch', en: 'Spanish' },
-    PT: { zh: '葡萄牙文', jp: 'ポルトガル語', fr: 'portugais', de: 'Portugiesisch', en: 'Portuguese' },
-    VI: { zh: '越南文', jp: 'ベトナム語', fr: 'vietnamien', de: 'Vietnamesisch', en: 'Vietnamese' },
-    TH: { zh: '泰文', jp: 'タイ語', fr: 'thaïlandais', de: 'Thaïlandais', en: 'Thai' },
-    AR: { zh: '阿拉伯文', jp: 'アラビア語', fr: 'arabe', de: 'Arabisch', en: 'Arabic' },
-    IT: { zh: '意大利文', jp: 'イタリア語', fr: 'italien', de: 'Italienisch', en: 'Italian' },
-    ID: { zh: '印尼文', jp: 'インドネシア語', fr: 'indonésien', de: 'Indonesisch', en: 'Indonesian' },
-    MS: { zh: '马来文', jp: 'マレー語', fr: 'malais', de: 'Malaiisch', en: 'Malay' },
+    CN: { zh: '中文', jp: '中国語', fr: 'chinois', de: 'Chinesisch', en: 'Chinese', hi: 'चीनी' },
+    EN: { zh: '英文', jp: '英語', fr: 'anglais', de: 'Englisch', en: 'English', hi: 'अंग्रेज़ी' },
+    JA: { zh: '日文', jp: '日本語', fr: 'japonais', de: 'Japanisch', en: 'Japanese', hi: 'जापानी' },
+    FR: { zh: '法文', jp: 'フランス語', fr: 'français', de: 'Französisch', en: 'French', hi: 'फ़्रेंच' },
+    DE: { zh: '德文', jp: 'ドイツ語', fr: 'allemand', de: 'Deutsch', en: 'German', hi: 'जर्मन' },
+    KO: { zh: '韩文', jp: '韓国語', fr: 'coréen', de: 'Koreanisch', en: 'Korean', hi: 'कोरियाई' },
+    RU: { zh: '俄文', jp: 'ロシア語', fr: 'russe', de: 'Russisch', en: 'Russian', hi: 'रूसी' },
+    ES: { zh: '西班牙文', jp: 'スペイン語', fr: 'espagnol', de: 'Spanisch', en: 'Spanish', hi: 'स्पेनिश' },
+    PT: { zh: '葡萄牙文', jp: 'ポルトガル語', fr: 'portugais', de: 'Portugiesisch', en: 'Portuguese', hi: 'पुर्तगाली' },
+    VI: { zh: '越南文', jp: 'ベトナム語', fr: 'vietnamien', de: 'Vietnamesisch', en: 'Vietnamese', hi: 'वियतनामी' },
+    TH: { zh: '泰文', jp: 'タイ語', fr: 'thaïlandais', de: 'Thaïlandais', en: 'Thai', hi: 'थाई' },
+    AR: { zh: '阿拉伯文', jp: 'アラビア語', fr: 'arabe', de: 'Arabisch', en: 'Arabic', hi: 'अरबी' },
+    IT: { zh: '意大利文', jp: 'イタリア語', fr: 'italien', de: 'Italienisch', en: 'Italian', hi: 'इतालवी' },
+    ID: { zh: '印尼文', jp: 'インドネシア語', fr: 'indonésien', de: 'Indonesisch', en: 'Indonesian', hi: 'इंडोनेशियाई' },
+    MS: { zh: '马来文', jp: 'マレー語', fr: 'malais', de: 'Malaiisch', en: 'Malay', hi: 'मलय' },
+    HI: { zh: '印地文', jp: 'ヒンディー語', fr: 'hindi', de: 'Hindi', en: 'Hindi', hi: 'हिन्दी' },
 };
 
-const TRANSLATE_VERB = { zh: '翻译', en: 'Translate', jp: '翻訳', fr: 'Traduire', de: 'Übersetzen' };
-const SPEAK_VERB = { zh: '口语', en: 'Speak', jp: 'スピーキング', fr: 'Expression orale', de: 'Sprechen' };
-const DICTATION_VERB = { zh: '听写', en: 'Dictation', jp: 'ディクテーション', fr: 'Dictée', de: 'Diktat' };
+const TRANSLATE_VERB = { zh: '翻译', en: 'Translate', jp: '翻訳', fr: 'Traduire', de: 'Übersetzen', hi: 'अनुवाद' };
+const SPEAK_VERB = { zh: '口语', en: 'Speak', jp: 'スピーキング', fr: 'Expression orale', de: 'Sprechen', hi: 'बोलें' };
+const DICTATION_VERB = { zh: '听写', en: 'Dictation', jp: 'ディクテーション', fr: 'Dictée', de: 'Diktat', hi: 'श्रुतलेख' };
 const TRANSLATE_INTO_FN = {
     zh: (tgt) => `翻译成${LANG_NAME[tgt]?.zh || tgt}`,
     en: (tgt) => `Translate into ${LANG_NAME[tgt]?.en || tgt}`,
     jp: (tgt) => `${LANG_NAME[tgt]?.jp || tgt}に翻訳してください`,
     fr: (tgt) => `Traduire en ${LANG_NAME[tgt]?.fr || tgt}`,
     de: (tgt) => `Ins ${LANG_NAME[tgt]?.de || tgt}ische übersetzen`,
+    hi: (tgt) => `${LANG_NAME[tgt]?.hi || tgt} में अनुवाद करें`,
 };
 const SPEAK_INTO_FN = {
     zh: (tgt) => `说出${LANG_NAME[tgt]?.zh || tgt}`,
@@ -54,6 +57,7 @@ const SPEAK_INTO_FN = {
     jp: (tgt) => `${LANG_NAME[tgt]?.jp || tgt}で話してください`,
     fr: (tgt) => `Parler en ${LANG_NAME[tgt]?.fr || tgt}`,
     de: (tgt) => `${LANG_NAME[tgt]?.de || tgt} sprechen`,
+    hi: (tgt) => `${LANG_NAME[tgt]?.hi || tgt} में बोलें`,
 };
 const DICTATION_INTO_FN = {
     zh: (tgt) => `${LANG_NAME[tgt]?.zh || tgt}听写`,
@@ -61,6 +65,7 @@ const DICTATION_INTO_FN = {
     jp: (tgt) => `${LANG_NAME[tgt]?.jp || tgt}ディクテーション`,
     fr: (tgt) => `Dictée en ${LANG_NAME[tgt]?.fr || tgt}`,
     de: (tgt) => `${LANG_NAME[tgt]?.de || tgt}-Diktat`,
+    hi: (tgt) => `${LANG_NAME[tgt]?.hi || tgt} श्रुतलेख`,
 };
 
 const LANG_CODE_ALIASES = {
@@ -81,6 +86,7 @@ const LANG_CODE_ALIASES = {
     it: 'it',
     id: 'id',
     ms: 'ms',
+    hi: 'hi',
 };
 
 const LABEL_CODE_ALIASES = {
@@ -99,6 +105,7 @@ const LABEL_CODE_ALIASES = {
     it: 'IT',
     id: 'ID',
     ms: 'MS',
+    hi: 'HI',
 };
 
 const _uiLang = () => (i18n.language || 'en').split('-')[0].toLowerCase();

@@ -1,0 +1,1494 @@
+{
+  "nav_auth": "लॉगिन/रजिस्टर",
+  "auth_login": "लॉगिन",
+  "auth_register": "रजिस्टर",
+  "auth_email": "ईमेल पता",
+  "auth_password": "पासवर्ड",
+  "auth_confirm_password": "पासवर्ड की पुष्टि करें",
+  "auth_submit_reg": "रजिस्टर",
+  "auth_submit_login": "लॉगिन",
+  "auth_submit_continue": "जारी रखें",
+  "auth_submit_verify": "सत्यापित करें और सक्रिय करें",
+  "auth_welcome": "वापसी पर स्वागत है",
+  "auth_create": "खाता बनाएं",
+  "auth_back_home": "होम पर वापस जाएं",
+  "auth_login_subtitle": "अपने ईमेल पते से लॉगिन करें",
+  "auth_register_subtitle": "अपनी AI सीखने की यात्रा शुरू करें",
+  "auth_register_tip": "सुरक्षा मानकों को पूरा करने वाला पासवर्ड सेट करें",
+  "auth_verify_title": "अपना ईमेल सत्यापित करें",
+  "auth_verify_subtitle": "{{email}} पर एक कोड भेजा गया है",
+  "auth_success_title": "सफलता!",
+  "auth_success_subtitle": "खाता सक्रिय हो गया। लॉगिन पर रीडायरेक्ट किया जा रहा है...",
+  "auth_change_email": "ईमेल बदलें",
+  "auth_or_use": "या उपयोग करें",
+  "auth_login_success_title": "लॉगिन सफल!",
+  "auth_login_success_subtitle": "होम पेज पर वापस जा रहे हैं...",
+  "auth_pw_req_length": "8-32 अक्षर",
+  "auth_pw_req_letter": "अक्षर शामिल हैं",
+  "auth_pw_req_number": "संख्याएं",
+  "auth_pw_req_special": "कोई विशेष अक्षर",
+  "auth_pw_req_no_space": "कोई स्पेस नहीं",
+  "auth_pw_match": "पासवर्ड मेल खाते हैं",
+  "hero_badge": "✨ आपका पहला LLM-संचालित AI ट्यूटर",
+  "hero_title_1": "मूल वक्ता की तरह सोचें और बोलें",
+  "hero_title_2": "AI भाषा सीखना",
+  "hero_desc": "रटने से आगे। Chilan गहन विश्लेषण के लिए LLM और कुशल निपुणता के लिए FSRS एल्गोरिदम का उपयोग करता है।",
+  "hero_btn_classroom": "कक्षा में प्रवेश करें",
+  "hero_btn_more": "सुविधाएं देखें",
+  "feat_1_title": "सार्थक मूल्यांकन",
+  "feat_1_desc": "उन्नत LLM समझ कठोर मिलान के बजाय लचीली अभिव्यक्ति की अनुमति देती है।",
+  "feat_2_title": "FSRS शेड्यूलिंग",
+  "feat_2_desc": "FSRS एल्गोरिदम आपके समीक्षा अंतराल को अनुकूलित करने के लिए स्मृति स्थिरता की गणना करता है।",
+  "feat_3_title": "AI प्रगति रिपोर्ट",
+  "feat_3_desc": "अंतर्निहित AI एजेंट गहन अंतर्दृष्टि और लक्षित सलाह उत्पन्न करने के लिए इतिहास का विश्लेषण करते हैं।",
+  "feat_4_title": "क्लासिक पाठ्यपुस्तकें",
+  "feat_4_desc": "बहुभाषी समर्थन और संरचित शिक्षण के लिए विश्व-स्तरीय पाठ्यपुस्तकें।",
+  "feat_5_title": "बेजोड़ मूल्य",
+  "feat_5_desc": "केवल €3/माह। सर्वर लागत पूरी करने के लिए गैर-लाभकारी मूल्य निर्धारण।",
+  "feat_6_title": "वैश्विक समुदाय",
+  "feat_6_desc": "भाषा-विशिष्ट समूहों से जुड़ें और वैश्विक शिक्षार्थियों तथा AI के साथ अभ्यास करें।",
+  "nav_profile": "प्रोफ़ाइल",
+  "nav_overview": "अवलोकन",
+  "nav_settings": "सेटिंग्स",
+  "nav_account_title": "खाता",
+  "nav_logout": "लॉग आउट",
+  "settings_title": "व्यक्तिगत सेटिंग्स",
+  "overview_title": "शिक्षण अवलोकन",
+  "classroom_title": "कक्षा",
+  "classroom_subtitle": "आज के इमर्शन को शुरू करने के लिए एक कोर्स चुनें।",
+  "classroom_remaining_today": "समीक्षा हेतु",
+  "classroom_reviewed_today": "समीक्षित",
+  "classroom_new_learned_today": "नया सीखा",
+  "classroom_my_courses": "मेरे कोर्स",
+  "classroom_all_courses": "सभी कोर्स",
+  "classroom_mastered": "दक्ष",
+  "classroom_start": "सीखना शुरू करें",
+  "classroom_add_course": "नया कोर्स जोड़ें",
+  "classroom_filter_learning": "सीखने की भाषा",
+  "classroom_filter_native": "मातृभाषा",
+  "classroom_filter_all": "सभी",
+  "classroom_join_course": "कोर्स में शामिल हों",
+  "classroom_in_learning": "प्रगति में",
+  "classroom_added": "जोड़ा गया",
+  "classroom_active_limit": "प्रगति में {{count}}/{{max}}। आप एक साथ अधिकतम {{max}} कोर्स पढ़ सकते हैं।",
+  "classroom_no_courses": "वर्तमान फ़िल्टर से कोई कोर्स मेल नहीं खाता",
+  "classroom_course_lessons": "{{count}} पाठ",
+  "classroom_course_items": "{{count}} शब्दावली आइटम",
+  "btn_add": "जोड़ें",
+  "course_en_zh": "अंग्रेज़ी (CN)",
+  "course_fr_zh": "फ़्रेंच (CN)",
+  "course_jp_zh": "जापानी (CN)",
+  "practice_title_lesson": "कक्षा में गहन अभ्यास",
+  "practice_title_review": "स्मार्ट समीक्षा अभ्यास",
+  "practice_compact_lesson": "अभ्यास",
+  "practice_compact_review": "समीक्षा",
+  "practice_prompt_cn_to_en": "अंग्रेज़ी में अनुवाद करें",
+  "practice_prompt_en_to_cn": "चीनी में अनुवाद करें",
+  "practice_prompt_cn_listen_write": "सुनें और चीनी में लिखें",
+  "practice_input_placeholder": "अपना उत्तर यहाँ लिखें...",
+  "practice_submit": "उत्तर सबमिट करें",
+  "practice_evaluating": "AI शिक्षक मूल्यांकन कर रहा है...",
+  "practice_retry": "फिर से सबमिट करें",
+  "practice_skip": "इस प्रश्न को छोड़ें",
+  "practice_next": "अगला प्रश्न",
+  "practice_finish": "अभ्यास समाप्त करें",
+  "practice_feedback_excellent": "उत्कृष्ट!",
+  "practice_feedback_good": "अच्छा काम, लेकिन सुधार की गुंजाइश है!",
+  "practice_feedback_retry": "प्रयास जारी रखें!",
+  "practice_eval_failed": "मूल्यांकन सेवा उपलब्ध नहीं है। कृपया पुनः प्रयास करें।",
+  "practice_ai_feedback_title": "AI प्रतिक्रिया",
+  "practice_ai_analyzing": "AI शिक्षक आपके उत्तर का विश्लेषण कर रहा है...",
+  "word_pinyin_btn": "पिनयिन",
+  "word_translation_btn": "अनुवाद",
+  "practice_badge_cn_to_en": "अनुवाद · CN→EN",
+  "practice_badge_en_to_cn": "अनुवाद · EN→CN",
+  "practice_badge_speak": "बोलना · चीनी में",
+  "practice_badge_dictation": "श्रुतलेख · 听写",
+  "practice_audio_play": "चलाएँ",
+  "practice_audio_replay": "फिर से चलाएँ",
+  "practice_audio_played_times": "{{count}} बार चलाया गया · कभी भी फिर से चलाएँ",
+  "practice_dictation_instruction": "जो चीनी अक्षर आप सुनते हैं उन्हें लिखें",
+  "practice_replay_hint": "फिर से चलाने के लिए ↑ दबाएँ",
+  "practice_forfeit": "उत्तर दिखाएँ",
+  "practice_retry_show_answer": "उत्तर फिर से दिखाने का प्रयास करें",
+  "practice_std_answer": "उत्तर",
+  "practice_ai_thinking": "AI शिक्षक प्रतिक्रिया तैयार कर रहा है",
+  "practice_asr_recognized": "पहचाना गया पाठ",
+  "practice_retry_text": "फिर से प्रयास करें",
+  "practice_retry_speech": "फिर से रिकॉर्ड करें",
+  "practice_skip_question": "छोड़ें",
+  "practice_next_question": "अगला",
+  "practice_finish_round": "राउंड समाप्त करें",
+  "knowledge_title": "ज्ञान विवरण",
+  "knowledge_current_sense": "वर्तमान अर्थ",
+  "knowledge_other_senses": "अन्य अर्थ",
+  "knowledge_show": "दिखाएँ",
+  "knowledge_hide": "छिपाएँ",
+  "study_error_load": "पाठ्यक्रम डेटा लोड नहीं हो सका। कृपया सुनिश्चित करें कि बैकएंड ने पाठ सिंक कर लिया है।",
+  "study_not_enrolled_title": "यह पाठ्यक्रम आपकी सीखने की सूची में नहीं है",
+  "study_not_enrolled_desc": "आप अभी भी पाठ्यक्रम का पूर्वावलोकन कर सकते हैं। सीखने, अभ्यास और प्रगति ट्रैकिंग के लिए पहले इसे जॉइन करें।",
+  "study_not_enrolled_action": "पाठ्यक्रम देखें",
+  "study_retry": "पुनः प्रयास करें",
+  "teaching_new_unit": "नई इकाई",
+  "teaching_video_label": "विज़ुअल कॉन्टेक्स्ट इंजन",
+  "teaching_diary_original": "डायरी प्रविष्टि",
+  "teaching_reading": "पठन अंश",
+  "teaching_content": "पाठ सामग्री",
+  "teaching_dialogue": "संवाद",
+  "teaching_pinyin_on": "पिनयिन चालू",
+  "teaching_pinyin_off": "पिनयिन बंद",
+  "teaching_translation_on": "अनुवाद चालू",
+  "teaching_translation_off": "अनुवाद बंद",
+  "teaching_vocab_title": "शब्दावली",
+  "teaching_example": "उदाहरण",
+  "teaching_generating_quiz": "क्विज़ बनाया जा रहा है...",
+  "teaching_start_quiz": "पाठ समाप्त करें और क्विज़ शुरू करें",
+  "auth_forgot_password": "पासवर्ड भूल गए?",
+  "auth_forgot_title": "पासवर्ड रीसेट करें",
+  "auth_forgot_subtitle": "सत्यापन कोड प्राप्त करने के लिए अपना ईमेल दर्ज करें",
+  "auth_reset_title": "नया पासवर्ड सेट करें",
+  "auth_reset_subtitle": "कोड दर्ज करें और अपना नया पासवर्ड सेट करें",
+  "auth_submit_send_code": "कोड भेजें",
+  "auth_submit_reset": "पासवर्ड रीसेट करें",
+  "auth_back_to_login": "लॉगिन पर वापस जाएँ",
+  "course_back": "पाठ्यक्रम चयन पर वापस जाएँ",
+  "course_foundations": "बुनियादी बातें",
+  "course_all_lessons": "सभी पाठ",
+  "course_no_lessons": "कोई पाठ उपलब्ध नहीं है",
+  "course_start_learning": "सीखना शुरू करें",
+  "course_progress_label": "पाठ्यक्रम प्रगति",
+  "course_progress_completed_count": "{{completed}} / {{total}} पाठ पूर्ण",
+  "course_progress_next_lesson": "अगला पाठ",
+  "course_progress_start_practice": "शिक्षण देखा गया। अभ्यास शुरू करें",
+  "course_progress_resume_practice": "अभ्यास प्रश्न {{number}} फिर से शुरू करें",
+  "course_progress_completed": "पाठ्यक्रम पूर्ण",
+  "course_progress_all_done": "सभी पाठ पूर्ण",
+  "course_untitled_lesson": "शीर्षकहीन पाठ",
+  "course_lesson_completed": "पूर्ण",
+  "course_lesson_current": "वर्तमान",
+  "course_lesson_not_started": "शुरू नहीं हुआ",
+  "course_adding_learning": "जोड़ा जा रहा है...",
+  "course_remove_learning": "रोकें",
+  "course_remove_failed": "कोर्स को रोकने में विफल। कृपया पुनः प्रयास करें।",
+  "course_pause_confirm_eyebrow": "रोकने की पुष्टि",
+  "course_pause_confirm_title": "क्या इस कोर्स को रोकें?",
+  "course_pause_confirm_desc": "रोकने के बाद, {{course}} को मेरे कोर्स से हटा दिया जाएगा। आपकी प्रगति सुरक्षित रहेगी, और आप इसे बाद में सभी कोर्स से फिर से जोड़ सकते हैं।",
+  "course_pause_confirm_action": "रोकने की पुष्टि करें",
+  "course_remove_confirm_eyebrow": "कोर्स प्रबंधन",
+  "course_remove_confirm_title": "इस कोर्स को रोकें या साफ़ करें?",
+  "course_remove_confirm_desc": "रोकने पर {{course}} की आपकी प्रगति सुरक्षित रहती है। साफ़ करने पर सीखने के रिकॉर्ड, समीक्षा लॉग और पाठ की प्रगति हट जाती है, इसलिए इसे फिर से जोड़ने पर शुरुआत से शुरू होगा।",
+  "course_clear_confirm_action": "रिकॉर्ड साफ़ करें",
+  "course_limit_reached": "आप एक साथ अधिकतम 2 कोर्स पढ़ सकते हैं। कृपया पहले एक को पूरा करें या रोकें।",
+  "course_enroll_failed": "कोर्स जोड़ने में विफल। कृपया पुनः प्रयास करें।",
+  "course_preview_before_join": "आप पहले कोर्स की संरचना और पाठों का पूर्वावलोकन कर सकते हैं। जब आप अभ्यास और प्रगति ट्रैकिंग चाहते हैं, तब इसे अपनी सीखने की सूची में जोड़ें।",
+  "course_intro_card_title": "कोर्स परिचय",
+  "course_intro_card_sub": "अवधारणाएँ · कार्यप्रवाह · मार्ग",
+  "course_hanzi_card_title": "हानज़ी मूल बातें",
+  "course_hanzi_card_sub": "स्ट्रोक · रैडिकल · संरचना",
+  "course_pinyin_card_title": "पिनयिन मूल बातें",
+  "course_pinyin_card_sub": "आरंभिक ध्वनियाँ · अंतिम ध्वनियाँ · स्वर",
+  "course_typing_card_title": "टाइपिंग",
+  "course_typing_card_sub": "IME · पिनयिन टाइपिंग · अभ्यास",
+  "course_japanese_intro_card_title": "जापानी कोर्स गाइड",
+  "course_japanese_intro_card_sub": "लेखन प्रणालियाँ · विधि · मार्ग",
+  "course_japanese_kana_card_title": "काना मूल बातें",
+  "course_japanese_kana_card_sub": "हिरागाना · काताकाना · संयोजन",
+  "course_japanese_pronunciation_card_title": "उच्चारण",
+  "course_japanese_pronunciation_card_sub": "स्वर · मोरा · विशेष ध्वनियाँ",
+  "course_japanese_kanji_card_title": "जापानी कांजी",
+  "course_japanese_kanji_card_sub": "पठन · घटक · संदर्भ",
+  "course_japanese_typing_card_title": "जापानी टाइपिंग",
+  "course_japanese_typing_card_sub": "IME · रोमाजी · काना-से-कांजी",
+  "teaching_back_to_course": "कोर्स पर वापस जाएँ",
+  "ci_back": "वापस",
+  "ci_badge": "Chilan · चीनी",
+  "ci_h1_line1": "चीनी सीखें",
+  "ci_h1_line2": "जैसा वास्तव में इसका उपयोग होता है",
+  "ci_subtitle": "AI-संचालित कोर्स जो वास्तविक संवाद कौशल — सुनना, बोलना और टाइपिंग — मूल सिद्धांतों से शुरू करके विकसित करता है।",
+  "ci_diff_heading": "यह क्यों अलग है",
+  "ci_feat0_title": "AI-संचालित प्रतिक्रिया",
+  "ci_feat0_desc": "तत्काल उत्तर मिलान, फिर अन्य उत्तरों के लिए AI मूल्यांकन और प्रतिक्रिया।",
+  "ci_feat1_title": "पहले सुनना",
+  "ci_feat1_desc": "हर शब्द और वाक्य के लिए ऑडियो। श्रुतलेख अभ्यास आपके कान को स्वर और ध्वनियाँ सुनने के लिए प्रशिक्षित करते हैं।",
+  "ci_feat2_title": "बोलने का अभ्यास",
+  "ci_feat2_desc": "अपने उत्तर ज़ोर से बोलें। वाक् पहचान + AI आपके अर्थ की जाँच करता है — केवल उच्चारण की नहीं।",
+  "ci_feat3_title": "कीबोर्ड इनपुट पर ध्यान",
+  "ci_feat3_desc": "मानक पिनयिन IME के साथ चीनी टाइप करना सीखें — जैसे मूल वक्ता प्रतिदिन लिखते हैं। हस्तलेखन की आवश्यकता नहीं।",
+  "ci_feat4_title": "अंतराल पुनरावृत्ति (FSRS)",
+  "ci_feat4_desc": "हर प्रश्न FSRS द्वारा निर्धारित होता है। जो आइटम आप अच्छी तरह जानते हैं वे कम बार आते हैं; कठिन वाले जल्दी फिर आते हैं।",
+  "ci_feat5_title": "प्रगति जो आप देख सकते हैं",
+  "ci_feat5_desc": "आपकी कक्षा समीक्षित, शेष और महारत प्राप्त आइटम को ट्रैक करती है। हर सत्र प्रगति को आगे बढ़ाता है।",
+  "ci_no_hw_title": "हम हस्तलेखन नहीं सिखाते",
+  "ci_no_hw_body": "स्ट्रोक क्रम और हस्तलेखन वास्तव में महत्वपूर्ण हैं, लेकिन वे एक अलग कौशल हैं जिसमें वर्षों का समर्पित अभ्यास लगता है। यह कोर्स पूरी तरह से <strong>पढ़ने, सुनने, बोलने और पिनयिन IME से टाइप करने</strong> पर केंद्रित है — वे कौशल जिनकी अधिकांश शिक्षार्थियों को सबसे पहले आवश्यकता होती है।",
+  "ci_how_heading": "हर पाठ कैसे काम करता है",
+  "ci_step0_title": "शिक्षण चरण",
+  "ci_step0_desc": "पिनयिन, अनुवाद, ऑडियो और वैकल्पिक वीडियो व्याख्या के साथ नए शब्द। कोई टाइमर नहीं — अपना समय लें।",
+  "ci_step1_title": "अभ्यास चरण",
+  "ci_step1_desc": "चार प्रश्न प्रकार: अंग्रेज़ी में अनुवाद करें, चीनी में अनुवाद करें, ज़ोर से बोलें, या ऑडियो श्रुतलेख से लिखें।",
+  "ci_step2_title": "AI मूल्यांकन",
+  "ci_step2_desc": "तत्काल उत्तर मिलान, फिर अन्य उत्तरों के लिए AI मूल्यांकन और प्रतिक्रिया।",
+  "ci_step3_title": "FSRS शेड्यूलिंग",
+  "ci_step3_desc": "आपके परिणाम के आधार पर, FSRS गणना करता है कि इस आइटम को फिर से कब दिखाना है — घंटों, दिनों या हफ्तों में।",
+  "ci_cta_text": "शुरू करने के लिए तैयार हैं? बुनियादी मॉड्यूल से शुरुआत करें।",
+  "ci_cta_hanzi": "चीनी अक्षर →",
+  "ci_cta_pinyin": "पिनयिन",
+  "hi_back": "वापस",
+  "hi_badge": "बुनियाद · 基础",
+  "hi_h1": "चीनी अक्षर",
+  "hi_subtitle": "शब्दावली में गोता लगाने से पहले, यह समझना मददगार है कि चीनी अक्षर क्या हैं और वे कैसे बनते हैं। यह एक वैचारिक अवलोकन है — कोई रटना आवश्यक नहीं।",
+  "hi_reading_only": "केवल पढ़ना — यहाँ कोई अभ्यास प्रश्न नहीं",
+  "hi_what_h2": "चीनी अक्षर क्या है?",
+  "hi_what_p1": "प्रत्येक चीनी अक्षर एक <strong>लोगोग्राम</strong> है — एक लिखित प्रतीक जो एक रूपिम (अर्थ और ध्वनि की इकाई) का प्रतिनिधित्व करता है, केवल ध्वनि का नहीं। अक्षर 山 का अर्थ <em>पर्वत</em> है और इसका उच्चारण <em>shān</em> है। अर्थ और ध्वनि दोनों उस एक प्रतीक से जुड़े हैं।",
+  "hi_what_p2": "आधुनिक मंदारिन दैनिक साक्षरता के लिए लगभग <strong>3,000–4,000 अक्षर</strong> का उपयोग करता है। HSK 6 (उन्नत) लगभग 5,000 को कवर करता है। अच्छी खबर: अधिकांश अक्षर छोटे बार-बार आने वाले टुकड़ों से बने होते हैं, इसलिए पैटर्न जल्दी उभरते हैं।",
+  "hi_what_p3": "वर्णमाला लिपियों के विपरीत, चीनी में कोई बड़े या छोटे अक्षर नहीं होते, शब्दों के बीच कोई स्थान नहीं होता, और अक्षर सीधे अपना उच्चारण नहीं बताते — इसके लिए <strong>पिनयिन</strong> है।",
+  "hi_strokes_h2": "बुनियादी स्ट्रोक",
+  "hi_strokes_intro": "हर अक्षर बुनियादी ब्रश स्ट्रोक के एक छोटे समूह से बनता है। लगभग 6–8 बुनियादी प्रकार होते हैं; बाकी सब एक प्रकार या संयोजन हैं।",
+  "hi_strokes_note": "हम इस कोर्स में स्ट्रोक क्रम नहीं सिखाते, लेकिन इन नामों को जानना शब्दकोश में अक्षर खोजते समय मदद करता है।",
+  "hi_stroke0_desc": "क्षैतिज — बाएँ से दाएँ",
+  "hi_stroke1_desc": "लंबवत — ऊपर से नीचे",
+  "hi_stroke2_desc": "बाएँ झुकाव वाला स्ट्रोक",
+  "hi_stroke3_desc": "दाएँ झुकाव वाला दबाव",
+  "hi_stroke4_desc": "बिंदु",
+  "hi_stroke5_desc": "मोड़ / वक्र (हुक सहित)",
+  "hi_radicals_h2": "मूलांग (部首 bùshǒu)",
+  "hi_radicals_intro": "मूलांग आवर्ती घटक होते हैं जो अक्सर किसी अक्षर की <strong>अर्थ-श्रेणी</strong> का संकेत देते हैं। शब्दकोश परंपरागत रूप से मूलांग के अनुसार व्यवस्थित होते हैं। इन्हें पहचानने से नए अक्षरों का अनुमान लगाना और उन्हें याद रखना आसान हो जाता है।",
+  "hi_rad0_meaning": "जल",
+  "hi_rad0_hint": "बाईं ओर तीन बिंदु",
+  "hi_rad0_ex": "河 नदी · 海 समुद्र · 洗 धोना",
+  "hi_rad1_meaning": "काष्ठ / वृक्ष",
+  "hi_rad1_hint": "स्वतंत्र रूप में या बाईं ओर 木 के रूप में",
+  "hi_rad1_ex": "树 पेड़ · 林 वन · 桌 मेज़",
+  "hi_rad2_meaning": "मुख",
+  "hi_rad2_hint": "छोटा बक्से जैसा आकार",
+  "hi_rad2_ex": "吃 खाना · 喝 पीना · 说 बोलना",
+  "hi_rad3_meaning": "व्यक्ति",
+  "hi_rad3_hint": "खड़ी आकृति या पार्श्व मूलांग",
+  "hi_rad3_ex": "他 वह · 你 आप · 做 करना",
+  "hi_rad4_meaning": "हृदय / मन",
+  "hi_rad4_hint": "स्वतंत्र रूप में या बाईं ओर तीन बिंदु",
+  "hi_rad4_ex": "想 सोचना · 忘 भूलना · 情 भावना",
+  "hi_rad5_meaning": "वाणी / शब्द",
+  "hi_rad5_hint": "बाईं ओर दो बिंदु + स्ट्रोक में सरलीकृत",
+  "hi_rad5_ex": "说 बोलना · 话 शब्द · 读 पढ़ना",
+  "hi_radicals_tip": "<strong>सुझाव:</strong> मूलांग हमेशा उच्चारण का अनुमान नहीं देते, और एक अक्षर में कई घटक हो सकते हैं। इन्हें कठोर नियमों के बजाय मोटे अर्थ-संकेतों के रूप में समझें।",
+  "hi_struct_h2": "अक्षरों की संरचना कैसे होती है",
+  "hi_struct_intro": "अक्षर घटकों को पूर्वानुमेय स्थानिक व्यवस्थाओं में जोड़ते हैं। एक बार पैटर्न दिख जाने पर, आप नए अक्षरों के आकार को एक नज़र में “पढ़ने” लगते हैं।",
+  "hi_struct0_type": "बाएँ–दाएँ  左右",
+  "hi_struct0_desc": "दो या अधिक घटक साथ-साथ रखे गए। चीनी में सबसे सामान्य संरचना।",
+  "hi_struct0_ex0_m": "अच्छा",
+  "hi_struct0_ex0_b": "女 (स्त्री) + 子 (बच्चा)",
+  "hi_struct0_ex1_m": "उज्ज्वल",
+  "hi_struct0_ex1_b": "日 (सूर्य) + 月 (चंद्रमा)",
+  "hi_struct0_ex2_m": "कृपया / आमंत्रित करना",
+  "hi_struct0_ex2_b": "讠(वाणी) + 青 (नीला/स्पष्ट)",
+  "hi_struct1_type": "ऊपर–नीचे  上下",
+  "hi_struct1_desc": "एक घटक दूसरे के ऊपर रखा गया।",
+  "hi_struct1_ex0_m": "अक्षर / शब्द",
+  "hi_struct1_ex0_b": "宀 (छत) + 子 (बच्चा)",
+  "hi_struct1_ex1_m": "सोचना",
+  "hi_struct1_ex1_b": "田 (खेत) + 心 (हृदय)",
+  "hi_struct1_ex2_m": "पुरुष",
+  "hi_struct1_ex2_b": "田 (खेत) + 力 (शक्ति)",
+  "hi_struct2_type": "आवरण  包围",
+  "hi_struct2_desc": "एक घटक दूसरे को पूरी तरह या तीन ओर से घेरता है।",
+  "hi_struct2_ex0_m": "देश",
+  "hi_struct2_ex0_b": "囗 (सीमा) + 玉 (हीरा)",
+  "hi_struct2_ex1_m": "पूछना",
+  "hi_struct2_ex1_b": "门 (द्वार) + 口 (मुख)",
+  "hi_struct2_ex2_m": "बगीचा",
+  "hi_struct2_ex2_b": "囗 (सीमा) + 元",
+  "hi_struct3_type": "एकल इकाई  独体",
+  "hi_struct3_desc": "एक अविभाज्य अक्षर — प्रायः प्राचीन चीनी का चित्रलेख।",
+  "hi_struct3_ex0_m": "पर्वत",
+  "hi_struct3_ex0_b": "तीन शिखर — पर्वत का आकार",
+  "hi_struct3_ex1_m": "सूर्य / दिन",
+  "hi_struct3_ex1_b": "रेखा वाला वृत्त — सूर्य",
+  "hi_struct3_ex2_m": "काष्ठ / वृक्ष",
+  "hi_struct3_ex2_b": "जड़ों और शाखाओं वाला वृक्ष",
+  "hi_typing_h2": "चीनी अक्षर टाइप करना",
+  "hi_typing_p1": "इस पाठ्यक्रम में, आप <strong>pinyin IME</strong> (इनपुट मेथड एडिटर) से चीनी टाइप करते हैं — यही विधि लगभग सभी मूल वक्ता फ़ोन और कंप्यूटर पर उपयोग करते हैं। आप रोमन उच्चारण टाइप करते हैं, और IME मिलते-जुलते अक्षर चुनने के लिए देता है।",
+  "hi_typing_p2": "उदाहरण के लिए, <code>hao</code> टाइप करके सही अक्षर चुनने पर आपको 好 मिलता है। डिजिटल रूप में लिखने के लिए आपको अक्षर बनाना नहीं आना चाहिए।",
+  "hi_typing_p3": "इसीलिए <strong>pinyin में महारत पहले</strong> आती है: सटीक टाइपिंग इस पर निर्भर करती है कि आप हर अक्षर का उच्चारण जानते हैं।",
+  "hi_cta_text": "अब जब आपके मन में चीनी अक्षरों की समझ बन गई है, तो आप ध्वनि प्रणाली के लिए तैयार हैं।",
+  "hi_cta_btn": "Pinyin पर जारी रखें",
+  "civ_welcome_h1": "चीनी सीखें",
+  "civ_welcome_accent": "जैसा वास्तव में इसका उपयोग होता है",
+  "civ_welcome_sub": "AI-संचालित · संवाद-प्रथम · डिजिटल युग के लिए निर्मित",
+  "civ_sounds_label": "आधार — चरण 1",
+  "civ_sounds_h2_pre": "हम शुरुआत करते हैं ",
+  "civ_sounds_h2_accent": "ध्वनियों",
+  "civ_sounds_sub": "शब्दों से पहले, व्याकरण से पहले — उन 4 स्वरों में महारत हासिल करें जो सब कुछ बदल देते हैं।",
+  "civ_sounds_tone0_label": "पहला स्वर",
+  "civ_sounds_tone0_name": "उच्च स्थिर",
+  "civ_sounds_tone1_label": "दूसरा स्वर",
+  "civ_sounds_tone1_name": "उठता हुआ",
+  "civ_sounds_tone2_label": "तीसरा स्वर",
+  "civ_sounds_tone2_name": "गिरता-उठता",
+  "civ_sounds_tone3_label": "चौथा स्वर",
+  "civ_sounds_tone3_name": "गिरता हुआ",
+  "civ_sounds_example": "妈 (माँ) · 麻 (भांग) · 马 (घोड़ा) · 骂 (डाँटना) — एक ही अक्षरांश, चार अलग अर्थ",
+  "civ_skills_label": "आप क्या अभ्यास करेंगे",
+  "civ_skills_h2_pre": "तीन कौशल, ",
+  "civ_skills_h2_accent": "एक कोर्स",
+  "civ_skills_sk0_label": "सुनें",
+  "civ_skills_sk0_sub": "हर शब्द और वाक्य के लिए ऑडियो। श्रुतलेख अभ्यास आपके कान को प्रशिक्षित करते हैं।",
+  "civ_skills_sk1_label": "बोलें",
+  "civ_skills_sk1_sub": "अपनी आवाज़ रिकॉर्ड करें। AI आपके अर्थ की जाँच करता है, केवल उच्चारण की नहीं।",
+  "civ_skills_sk2_label": "टाइप करें",
+  "civ_skills_sk2_sub": "पिनयिन IME — मूल वक्ता फ़ोन और कंप्यूटर पर रोज़ाना इसी तरह लिखते हैं।",
+  "civ_skills_no_hw": "हस्तलेखन एक अलग कौशल है — यह कोर्स पूरी तरह पढ़ने, सुनने, बोलने और टाइप करने पर केंद्रित है।",
+  "civ_ai_label": "उत्तरों का मूल्यांकन कैसे होता है",
+  "civ_ai_h2_pre": "AI मूल्यांकन करता है",
+  "civ_ai_h2_accent": "हर उत्तर का",
+  "civ_ai_sub": "तत्काल उत्तर मिलान, फिर अन्य उत्तरों के लिए AI मूल्यांकन और प्रतिक्रिया।",
+  "civ_ai_example_label": "उदाहरण",
+  "civ_ai_example_ans1": "“आप आमतौर पर क्या करते हैं?”",
+  "civ_ai_example_ans2": "“आप सामान्यतः क्या करते हैं?”",
+  "civ_ai_example_note": "दोनों स्वीकार्य — एक ही अर्थ, अलग शब्द",
+  "civ_ai_tier0_label": "सटीक मिलान",
+  "civ_ai_tier0_desc": "रेगेक्स / पैटर्न जाँच — तुरंत",
+  "civ_ai_tier1_label": "AI विश्लेषण",
+  "civ_ai_tier1_desc": "LLM निर्णय + व्याख्या",
+  "civ_fsrs_label": "स्मृति विज्ञान",
+  "civ_fsrs_h2_pre": "कुछ भी छूटता नहीं ",
+  "civ_fsrs_h2_accent": "है",
+  "civ_fsrs_sub": "FSRS — फ्री स्पेस्ड रिपिटिशन शेड्यूलर — गणना करता है कि हर शब्द की समीक्षा ठीक कब करनी है।",
+  "civ_fsrs_chart_label": "एक शब्द के लिए उदाहरण समीक्षा अनुसूची",
+  "civ_fsrs_leg0": "शुरुआत में बार-बार समीक्षा",
+  "civ_fsrs_leg1": "अंतराल बढ़ता है",
+  "civ_fsrs_leg2": "दीर्घकालिक स्मरण",
+  "civ_start_label": "आपका मार्ग",
+  "civ_start_h2_pre": "क्या आप ",
+  "civ_start_h2_accent": "शुरू करने के लिए तैयार हैं?",
+  "civ_start_sub": "नींव से शुरुआत करें — बाकी सब उसी पर बनता है।",
+  "civ_start_step0_label": "पिनयिन",
+  "civ_start_step0_sub": "ध्वनियाँ और स्वर",
+  "civ_start_step1_label": "अक्षर",
+  "civ_start_step1_sub": "संरचना और मूलांश",
+  "civ_start_step2_label": "शब्दावली",
+  "civ_start_step2_sub": "संदर्भ में शब्द",
+  "civ_start_step3_label": "वाक्य",
+  "civ_start_step3_sub": "व्याकरण पैटर्न",
+  "civ_start_note": "शुरू करने के लिए कक्षा में नींव मॉड्यूल का उपयोग करें।",
+  "civ_narration_welcome": "Chilan में आपका स्वागत है — एक AI-संचालित चीनी भाषा सीखने का प्लेटफ़ॉर्म। यह कोर्स वास्तविक संवाद कौशल बनाता है: सुनना, बोलना और टाइप करना। हम मूल सिद्धांतों से शुरू करते हैं, ध्वनि प्रणाली से आरंभ करते हुए।",
+  "civ_narration_sounds": "हर चीनी अक्षरांश का एक स्वर होता है, और स्वर बदलने से अर्थ पूरी तरह बदल जाता है। चार स्वर हैं: उच्च और समतल, उठता, गिरता-उठता, और गिरता। स्वरों में महारत हासिल करना चीनी भाषा की सबसे महत्वपूर्ण नींव है।",
+  "civ_narration_skills": "यह कोर्स तीन मुख्य कौशल सिखाता है: सुनना, बोलना और पिनयिन इनपुट विधि से टाइप करना। हम इस पर ध्यान देते हैं कि चीनी भाषा का दैनिक डिजिटल जीवन में वास्तव में कैसे उपयोग होता है — हस्तलेखन पर नहीं। आप जल्द ही पढ़, सुन, बोल और टाइप कर पाएँगे।",
+  "civ_narration_ai": "उत्तरों की जाँच पहले तत्काल पैटर्न मिलान से की जाती है। अन्य उत्तर एक बड़े भाषा मॉडल के पास जाते हैं, जो उनका अर्थ जाँचता है और अपने निर्णय की व्याख्या करता है। समान अर्थ वाले शब्दों को भी स्वीकार किया जा सकता है।",
+  "civ_narration_fsrs": "आपका समीक्षा शेड्यूल FSRS — फ्री स्पेस्ड रिपिटिशन शेड्यूलर — द्वारा संचालित है। जो चीज़ें आप अच्छी तरह जानते हैं, वे कम बार लौटती हैं। कठिन चीज़ें जल्दी फिर आती हैं। इससे आपका अध्ययन समय ठीक वहीं लगता है जहाँ इसकी आवश्यकता है।",
+  "civ_narration_start": "आप शुरू करने के लिए तैयार हैं। बुनियादी मॉड्यूल से शुरुआत करें: ध्वनि प्रणाली के लिए पिनयिन, फिर संरचना के लिए चीनी अक्षर। कोर्स का हर पाठ इन बुनियादों पर आगे बढ़ता है।",
+  "common_back": "वापस",
+  "common_cancel": "रद्द करें",
+  "common_save": "सहेजें",
+  "common_edit": "संपादित करें",
+  "typing_intro_title": "टाइपिंग ट्यूटोरियल",
+  "typing_intro_subtitle": "इनपुट विधियाँ · पिनयिन टाइपिंग · अभ्यास",
+  "typing_intro_coming_soon": "जल्द आ रहा है",
+  "typing_intro_body": "यह अनुभाग चीनी इनपुट विधि सेटअप, पिनयिन टाइपिंग और टाइपिंग अभ्यास को कवर करेगा।",
+  "overview_subtitle": "आज के लिए आपकी FSRS-संचालित अध्ययन योजना",
+  "overview_due_review": "देय समीक्षा",
+  "overview_tasks_unit": "कार्य",
+  "overview_stability": "स्थिरता",
+  "overview_stability_unit": "स्थिरता",
+  "overview_learning_stage": "अध्ययन चरण",
+  "overview_level_unit": "स्तर",
+  "overview_today_list": "आज की सूची",
+  "overview_all_done": "आज के सभी कार्य पूरे हो गए!",
+  "finish_all_title": "सब पूरा!",
+  "finish_lesson_title": "बहुत बढ़िया!",
+  "finish_all_desc": "आपने हर देय समीक्षा पूरी कर ली और सभी कोर्स सामग्री पूर्ण कर ली। थोड़ा आराम करें, यह आपका हक़ है।",
+  "finish_lesson_desc": "आपने वर्तमान अध्ययन कार्य पूरा कर लिया। क्या आप गति बनाए रखने के लिए तैयार हैं?",
+  "finish_back_classroom": "कक्षा में वापस जाएँ",
+  "finish_continue_next": "जारी रखें",
+  "speech_panel_label": "भाषण अभ्यास",
+  "speech_panel_title": "पहले रिकॉर्ड करें, फिर पुष्टि करें और सबमिट करें",
+  "speech_panel_attempts": "{{count}} रिकॉर्डिंग",
+  "speech_panel_max_seconds": "अधिकतम {{count}} सेकंड",
+  "speech_status_recording": "रिकॉर्डिंग",
+  "speech_status_transcribing": "प्रतिलेखन हो रहा है",
+  "speech_status_idle": "तैयार",
+  "speech_submit_answer": "उत्तर सबमिट करें",
+  "speech_preview_recording": "सुन रहे हैं। तैयार होने पर बोलना शुरू करें।",
+  "speech_preview_transcribing": "रिकॉर्डिंग समाप्त। प्रतिलेख तैयार किया जा रहा है।",
+  "speech_preview_idle": "अभी कोई प्रतिलेख नहीं। नीचे रिकॉर्डिंग शुरू करें।",
+  "speech_hint_transcribing": "ऑडियो प्राप्त हुआ। इसे टेक्स्ट में बदला जा रहा है।",
+  "speech_start_recording": "रिकॉर्डिंग शुरू करें",
+  "speech_stop_recording": "रिकॉर्डिंग रोकें",
+  "practice_answer_language_warning": "कृपया {{language}} में उत्तर दें",
+  "speech_error_no_valid_input": "कोई मान्य भाषण नहीं मिला। कृपया फिर से रिकॉर्ड करें।",
+  "speech_error_low_confidence": "वाक् पहचान का विश्वास स्तर कम है ({{confidence}})। फिर से रिकॉर्ड करने की सलाह दी जाती है।",
+  "speech_error_transcribe_failed": "वाक् प्रतिलेखन विफल रहा। कृपया पुनः प्रयास करें।",
+  "speech_error_unsupported_browser": "यह ब्राउज़र रिकॉर्डिंग का समर्थन नहीं करता। कृपया आधुनिक ब्राउज़र आज़माएँ।",
+  "speech_error_no_audio": "कोई उपयोगी ऑडियो रिकॉर्ड नहीं हुआ। कृपया फिर से रिकॉर्ड करें।",
+  "speech_error_max_duration": "अधिकतम रिकॉर्डिंग समय पूरा हुआ। रिकॉर्डिंग रुक गई है और प्रतिलेखन शुरू हो गया है।",
+  "speech_error_mic_unavailable": "माइक्रोफ़ोन की अनुमति उपलब्ध नहीं है, या यह डिवाइस ऑडियो रिकॉर्ड नहीं कर सकता।",
+  "speech_error_unstable_result": "वाक् पहचान का परिणाम पर्याप्त स्थिर नहीं है। सबमिट करने से पहले कृपया फिर से रिकॉर्ड करें।",
+  "practice_prompt_pattern_replace": "पैटर्न प्रतिस्थापन",
+  "practice_prompt_understand_english": "अंग्रेज़ी समझें",
+  "practice_prompt_en_listen_write": "अंग्रेज़ी श्रुतलेख",
+  "practice_prompt_speak_english": "अंग्रेज़ी बोलें",
+  "practice_badge_pattern_drill": "पैटर्न अभ्यास",
+  "practice_badge_english_dictation": "अंग्रेज़ी श्रुतलेख",
+  "practice_badge_speak_english": "अंग्रेज़ी बोलें",
+  "practice_pattern_label": "पैटर्न",
+  "practice_play_prompt_audio": "प्रॉम्प्ट ऑडियो चलाएँ",
+  "teaching_full_lesson_audio": "पूरा पाठ ऑडियो",
+  "teaching_play_lesson_audio": "पाठ ऑडियो चलाएँ",
+  "teaching_pause_lesson_audio": "पाठ ऑडियो रोकें",
+  "teaching_adjust_volume": "वॉल्यूम समायोजित करें",
+  "teaching_set_playback_speed": "प्लेबैक गति सेट करें",
+  "teaching_lesson_audio": "पाठ ऑडियो",
+  "teaching_set_floating_speed": "फ़्लोटिंग ऑडियो गति सेट करें",
+  "teaching_speed_value": "गति {{rate}}x",
+  "teaching_collapse_audio_bar": "ऑडियो बार संक्षिप्त करें",
+  "teaching_expand_audio_bar": "ऑडियो बार विस्तृत करें",
+  "teaching_play_line_audio": "ऑडियो चलाएँ",
+  "settings_loading": "लोड हो रहा है...",
+  "settings_loading_profile": "प्रोफ़ाइल पढ़ी जा रही है...",
+  "settings_no_email": "कोई ईमेल नहीं",
+  "settings_change_avatar": "अवतार बदलें",
+  "settings_nickname_hint": "2-24 अक्षर। अक्षर, संख्याएँ, स्पेस और `_ - .` समर्थित हैं। उपनाम अद्वितीय होने चाहिए।",
+  "settings_password_title": "पासवर्ड बदलें",
+  "settings_password_desc": "अपने वर्तमान पासवर्ड से सत्यापित करें, फिर नया लॉगिन पासवर्ड सेट करें।",
+  "settings_current_password": "वर्तमान पासवर्ड",
+  "settings_new_password": "नया पासवर्ड",
+  "settings_confirm_new_password": "नए पासवर्ड की पुष्टि करें",
+  "settings_pw_req_length": "8 से 32 अक्षर",
+  "settings_pw_req_letter": "कम से कम एक अक्षर",
+  "settings_pw_req_number": "कम से कम एक संख्या",
+  "settings_pw_req_special": "कम से कम एक विशेष वर्ण",
+  "settings_pw_req_no_space": "कोई स्पेस नहीं",
+  "settings_pw_req_match": "पासवर्ड मेल खाते हैं",
+  "settings_pw_req_different": "नया पासवर्ड वर्तमान से भिन्न है",
+  "settings_save_new_password": "नया पासवर्ड सहेजें",
+  "settings_provider_password_desc": "यह खाता {{provider}} से साइन इन करता है। पासवर्ड {{provider}} द्वारा प्रबंधित किए जाते हैं।",
+  "settings_provider_password": "ईमेल पासवर्ड",
+  "settings_unknown_time": "अज्ञात समय",
+  "settings_status_success": "सफल",
+  "settings_device_label": "डिवाइस",
+  "settings_unknown_device": "अज्ञात डिवाइस",
+  "settings_unknown_ip": "अज्ञात IP",
+  "settings_security_log_title": "खाता सुरक्षा लॉग",
+  "settings_view": "देखें",
+  "settings_refresh_logs": "रीफ़्रेश करें",
+  "settings_no_login_logs": "अभी तक कोई लॉगिन रिकॉर्ड नहीं",
+  "settings_delete_account_title": "खाता हटाएँ",
+  "settings_delete": "हटाएँ",
+  "settings_delete_confirm_desc_prefix": "टाइप करें",
+  "settings_delete_confirm_desc_suffix": "हटाने की पुष्टि करने के लिए। आपका सीखने का डेटा और लॉगिन इतिहास पुनर्प्राप्त नहीं किया जा सकता।",
+  "settings_confirm_text": "पुष्टि पाठ",
+  "settings_confirm_delete": "हटाने की पुष्टि करें",
+  "settings_user_missing": "वर्तमान उपयोगकर्ता नहीं मिला",
+  "settings_password_requirements_first": "कृपया पहले सभी पासवर्ड आवश्यकताएँ पूरी करें",
+  "settings_password_updated": "पासवर्ड अपडेट हो गया",
+  "settings_password_update_failed": "पासवर्ड अपडेट विफल रहा",
+  "settings_nickname_length_error": "उपनाम 2 से 24 अक्षरों का होना चाहिए",
+  "settings_nickname_format_error": "उपनाम में केवल अक्षर, संख्याएँ, स्पेस और _-. समर्थित हैं।",
+  "settings_nickname_save_failed": "उपनाम सहेजने में विफल",
+  "settings_login_history_failed": "लॉगिन इतिहास लोड करने में विफल",
+  "settings_delete_success": "खाता हटा दिया गया। होम पर लौट रहे हैं...",
+  "settings_delete_failed": "खाता हटाना विफल रहा",
+  "settings_account_security": "खाता और सुरक्षा",
+  "settings_nickname": "उपनाम",
+  "settings_email": "ईमेल",
+  "settings_language_eyebrow": "भाषा",
+  "settings_language_title": "इंटरफ़ेस भाषा / मातृभाषा",
+  "settings_language_desc": "ऐप की भाषा और आपकी सीखने की मातृभाषा प्रबंधित करें।",
+  "settings_interface_language": "इंटरफ़ेस भाषा",
+  "settings_native_language": "मातृभाषा",
+  "settings_feedback_eyebrow": "फ़ीडबैक",
+  "settings_feedback_title": "उत्तर और फ़ीडबैक सेटिंग्स",
+  "settings_feedback_desc": "ग्रेडिंग की कठोरता, संकेत और ऑडियो व्यवहार नियंत्रित करें।",
+  "settings_strictness_label": "ग्रेडिंग की कठोरता",
+  "settings_strictness_strict": "कठोर",
+  "settings_strictness_balanced": "संतुलित",
+  "settings_strictness_friendly": "मैत्रीपूर्ण",
+  "settings_default_hints": "डिफ़ॉल्ट संकेत",
+  "settings_show_pinyin": "डिफ़ॉल्ट रूप से पिनयिन दिखाएँ",
+  "settings_show_meaning": "डिफ़ॉल्ट रूप से अर्थ दिखाएँ",
+  "settings_show_grammar": "डिफ़ॉल्ट रूप से व्याकरण संकेत दिखाएँ",
+  "settings_ai_explanation": "गलतियों के बाद AI व्याख्या दिखाएँ",
+  "settings_ai_explanation_desc": "जब उत्तर गलत हो, तो तुरंत व्याख्या, त्रुटि विश्लेषण और अधिक स्वाभाविक विकल्प दिखाएँ।",
+  "settings_auto_play_audio": "ऑडियो स्वतः चलाएँ",
+  "settings_auto_play_audio_desc": "प्रश्न या पाठ सामग्री में प्रवेश करते ही ऑडियो स्वतः चलाएँ।",
+  "settings_playback_speed": "उच्चारण गति",
+  "settings_speed_slow": "0.8x धीमी",
+  "settings_speed_normal": "1.0x मानक",
+  "settings_speed_fast": "1.2x तेज़",
+  "settings_notifications_eyebrow": "सूचनाएँ",
+  "settings_notifications_title": "सूचनाएँ और अनुस्मारक",
+  "settings_notifications_desc": "अध्ययन अनुस्मारक, पाठ्यक्रम अपडेट और खाता सूचनाएँ प्रबंधित करें।",
+  "settings_email_notifications": "ईमेल सूचनाएँ",
+  "settings_email_notifications_desc": "सभी ईमेल सूचनाओं को नियंत्रित करें।",
+  "settings_daily_reminder": "दैनिक अध्ययन अनुस्मारक",
+  "settings_daily_reminder_desc": "हर दिन निश्चित समय पर अध्ययन करने की याद दिलाएँ।",
+  "settings_review_time": "समीक्षा अनुस्मारक समय",
+  "settings_course_updates": "पाठ्यक्रम अपडेट अनुस्मारक",
+  "settings_course_updates_desc": "नए पाठ या पाठ्यक्रम परिवर्तन उपलब्ध होने पर अनुस्मारक भेजें।",
+  "settings_security_alerts": "खाता सुरक्षा अलर्ट",
+  "settings_security_alerts_desc": "पासवर्ड परिवर्तन, असामान्य लॉगिन और सुरक्षा घटनाओं के बारे में सूचित करें।",
+  "settings_support_eyebrow": "सहायता",
+  "settings_support_title": "मदद और सहायता",
+  "settings_support_desc": "सहायता, प्रतिक्रिया चैनल और संस्करण जानकारी प्राप्त करें।",
+  "settings_faq": "सामान्य प्रश्न",
+  "settings_faq_desc": "खाते, सीखने की प्रक्रिया, AI मूल्यांकन और अनुस्मारक के लिए सहायता।",
+  "settings_feedback_link": "फ़ीडबैक",
+  "settings_feedback_link_desc": "बग, अनुभव सुझाव और पाठ्यक्रम सामग्री सुधार भेजें।",
+  "settings_contact": "संपर्क",
+  "settings_contact_desc": "सहायता ईमेल, सहयोग और पाठ्यक्रम संचार।",
+  "settings_version": "संस्करण और रिलीज़ नोट्स",
+  "settings_version_desc": "वर्तमान संस्करण और हाल के अपडेट देखें।",
+  "typing_intro": {
+    "back": "वापस",
+    "finish": "समाप्त करें",
+    "badge": "आधार · टाइपिंग",
+    "title": "पिनयिन से चीनी टाइप करना",
+    "subtitle": "इनपुट विधि सेट करें, उच्चारण टाइप करें, सही अक्षर चुनें और शुरुआती लोगों की पहली छोटी कठिनाइयों को संभालें।",
+    "expandLabel": "पूरे चरण दिखाएँ",
+    "collapseLabel": "कम दिखाएँ",
+    "moreTipsLabel": "और सुझाव",
+    "hideMoreTipsLabel": "अतिरिक्त सुझाव छिपाएँ",
+    "enterHint": "Enter नाम, URL और अंग्रेज़ी शब्दों के मूल अक्षर बनाए रखता है।",
+    "typingFlowNotes": [
+      "कोई टोन चिह्न नहीं",
+      "Space से उम्मीदवार की पुष्टि होती है",
+      "पूरे वाक्यांश बेहतर काम करते हैं"
+    ],
+    "typingFlowSummary": "Pinyin → उम्मीदवार → चीनी अक्षर",
+    "noToneLabel": "कोई टोन चिह्न नहीं",
+    "setupTitle": "चीनी कीबोर्ड एक बार सेट करें",
+    "setupLead": "आपको किसी विशेष भौतिक कीबोर्ड की आवश्यकता नहीं है। अपने ऑपरेटिंग सिस्टम में सरलीकृत चीनी Pinyin इनपुट विधि जोड़ें, फिर चीनी टाइप करते समय उस पर स्विच करें।",
+    "platforms": [
+      [
+        "Windows",
+        [
+          "Settings खोलें।",
+          "Time & language पर जाएँ।",
+          "Language & region खोलें।",
+          "Chinese (Simplified) जोड़ें।",
+          "कीबोर्ड विकल्पों में Microsoft Pinyin चुनें।",
+          "टास्कबार के भाषा बटन से चीनी कीबोर्ड पर स्विच करें।",
+          "Microsoft Pinyin में चीनी/अंग्रेज़ी मोड बदलने के लिए Shift दबाएँ।"
+        ]
+      ],
+      [
+        "macOS",
+        [
+          "System Settings खोलें।",
+          "Keyboard पर जाएँ।",
+          "Input Sources खोलें।",
+          "+ पर क्लिक करें और Chinese, Simplified Pinyin जोड़ें।",
+          "इनपुट स्रोत बदलने के लिए मेनू-बार इनपुट आइकन या Control + Space का उपयोग करें।",
+          "किसी भी टेक्स्ट फ़ील्ड में pinyin टाइप करें; उम्मीदवार विंडो अपने आप दिखाई देगी।"
+        ]
+      ],
+      [
+        "फ़ोन",
+        [
+          "अपनी सिस्टम कीबोर्ड सेटिंग्स खोलें।",
+          "चीनी कीबोर्ड जोड़ें।",
+          "Pinyin या Simplified Chinese Pinyin चुनें।",
+          "टेक्स्ट बॉक्स वाला कोई भी ऐप खोलें।",
+          "ग्लोब कुंजी या कीबोर्ड स्विच कुंजी को देर तक दबाएँ।",
+          "चीनी Pinyin कीबोर्ड चुनें और टाइप करना शुरू करें।"
+        ]
+      ]
+    ],
+    "flowTitle": "रोज़मर्रा की टाइपिंग प्रक्रिया",
+    "flow": [
+      [
+        "pinyin टाइप करें",
+        "बिना टोन चिह्नों के ध्वनि टाइप करें: nihao, xiexie, zhongwen। आधुनिक IME पूरे अक्षर और पूरे वाक्यांश समझते हैं।"
+      ],
+      [
+        "उम्मीदवार पढ़ें",
+        "उम्मीदवार विंडो दिखाई देती है। पहला विकल्प अक्सर सही होता है, लेकिन मिलते-जुलते शब्द हमेशा जाँचें।"
+      ],
+      [
+        "चुनें",
+        "हाइलाइट किए गए उम्मीदवार के लिए Space दबाएँ, किसी विशेष उम्मीदवार के लिए संख्या दबाएँ, या आगे बढ़ने के लिए तीर कुंजियों का उपयोग करें।"
+      ],
+      [
+        "पुष्टि करें या अंग्रेज़ी रखें",
+        "Enter आमतौर पर मूल अक्षरों को बदलने के बजाय वैसे ही रखता है, जो नाम, URL और अंग्रेज़ी शब्दों के लिए उपयोगी है।"
+      ]
+    ],
+    "demoTitle": "ये कीस्ट्रोक आज़माएँ",
+    "demos": [
+      [
+        "nihao",
+        "你好",
+        "पूरा अभिवादन टाइप करें, फिर Space दबाएँ।"
+      ],
+      [
+        "wo xiang xue zhongwen",
+        "我想学中文",
+        "एक-एक अक्षर के बजाय पूरा वाक्य टाइप करना आमतौर पर आसान होता है।"
+      ],
+      [
+        "nv",
+        "女",
+        "जब पिनयिन में ü चाहिए, तब v का उपयोग करें।"
+      ],
+      [
+        "lü / lv",
+        "绿",
+        "अधिकांश IME में lv से lü मिलता है। j/q/x के बाद u टाइप करें: ju, qu, xu।"
+      ]
+    ],
+    "specialTitle": "v = ü का नियम",
+    "specialBody": "मानक कीबोर्ड में ü के लिए सुविधाजनक कुंजी नहीं होती, और मंदारिन पिनयिन में v अक्षर का उपयोग नहीं होता। इसीलिए अधिकांश पिनयिन इनपुट विधियाँ ü के लिए टाइपिंग कोड के रूप में v का उपयोग करती हैं।",
+    "specialExamples": [
+      "nǚ → nv → 女",
+      "lǜ → lv → 绿",
+      "lüè → lve → 略"
+    ],
+    "skillsTitle": "महत्वपूर्ण आदतें",
+    "skills": [
+      [
+        "अलग-अलग अक्षर नहीं, वाक्यांश टाइप करें",
+        "“wo yao he shui” IME को “wo / yao / he / shui” की तुलना में अधिक संदर्भ देता है।"
+      ],
+      [
+        "टाइप करते समय टोन नज़रअंदाज़ करें",
+        "सामान्य चीनी IME इनपुट के लिए टोन चिह्नों के बिना पिनयिन अक्षर टाइप करें। शब्द चुनने के लिए उम्मीदवारों और संदर्भ का उपयोग करें।"
+      ],
+      [
+        "अस्पष्टता के लिए एपॉस्ट्रॉफ़ी का उपयोग करें",
+        "यदि अक्षरांश गलत तरीके से विभाजित हो सकते हैं, तो एपॉस्ट्रॉफ़ी जोड़ें: 西安 के लिए xi'an।"
+      ],
+      [
+        "विराम चिह्न बदलना सीखें",
+        "चीनी मोड आमतौर पर चीनी विराम चिह्न देता है। Windows में चीनी/अंग्रेज़ी विराम चिह्न के लिए Ctrl + . भी समर्थित है।"
+      ],
+      [
+        "फ़ुल-विड्थ मोड पर ध्यान दें",
+        "यदि अक्षर या विराम चिह्न अचानक बहुत चौड़े दिखें, तो हाफ़-विड्थ मोड पर वापस जाएँ।"
+      ],
+      [
+        "IME को सीखने दें",
+        "बार-बार उपयोग किए जाने वाले शब्द समय के साथ ऊपर आते जाते हैं, इसलिए आपकी उम्मीदवार सूची अधिक व्यक्तिगत होती जाती है।"
+      ]
+    ],
+    "pitfallsTitle": "जब कुछ गलत लगे",
+    "pitfalls": [
+      [
+        "आप केवल अक्षर टाइप कर रहे हैं",
+        "आप अंग्रेज़ी मोड में हो सकते हैं। चीनी मोड पर स्विच करें या सक्रिय कीबोर्ड बदलें।"
+      ],
+      [
+        "गलत अक्षर दिखाई देता है",
+        "दूसरा उम्मीदवार चुनने के लिए संख्या कुंजियाँ या तीरों का उपयोग करें। अधिक संदर्भ के लिए लंबा वाक्यांश टाइप करें।"
+      ],
+      [
+        "ü वाले शब्द विफल होते हैं",
+        "v का उपयोग करें: nv, lv, lve। j/q/x के लिए u टाइप करें: ju, qu, xu।"
+      ],
+      [
+        "विराम चिह्न अजीब लग रहे हैं",
+        "आप चीनी विराम चिह्न या पूर्ण-चौड़ाई मोड का उपयोग कर रहे होंगे। विराम चिह्न या चौड़ाई सेटिंग्स बदलें।"
+      ]
+    ]
+  },
+  "pinyin_intro": {
+    "overview": "अवलोकन",
+    "nativeHint": "मातृभाषा में संकेत",
+    "articulation": "ध्वनि कैसे बनाएँ",
+    "introTitle": "परिचय",
+    "introDesc": "चीनी अक्षरों के तीन भाग होते हैं: प्रारंभिक व्यंजन, अंतिम स्वर और स्वराघात।",
+    "initial": "प्रारंभिक व्यंजन",
+    "final": "अंतिम स्वर",
+    "tone": "स्वराघात",
+    "syllable": "अक्षर",
+    "initials": "प्रारंभिक व्यंजन",
+    "finals": "अंतिम स्वर",
+    "exploreHint": "सुनने के लिए टैप करें · समूह देखने के लिए क्लिक करें",
+    "detail": "विवरण",
+    "tonesTitle": "स्वराघात",
+    "tonesDesc": "चीनी एक स्वराघाती भाषा है: एक ही अक्षर अलग-अलग स्वराघात में बिल्कुल अलग अर्थ देता है।",
+    "toneNames": [
+      "उच्च और समतल",
+      "उठता हुआ",
+      "गिरता-उठता",
+      "गिरता हुआ",
+      "तटस्थ"
+    ],
+    "toneMeanings": [
+      "माँ",
+      "भांग",
+      "घोड़ा",
+      "डाँटना",
+      "प्रश्नवाचक कण"
+    ],
+    "neutralNote": "तटस्थ स्वराघात (5) छोटा और बिना बल का होता है; लिखने में स्वराघात चिह्न आमतौर पर छोड़ दिया जाता है।"
+  },
+  "hanzi_intro": {
+    "badge": "आधार · अक्षर",
+    "title": "चीनी अक्षर कैसे बनते हैं",
+    "subtitle": "यह पृष्ठ पाठ्यपुस्तक के बेसिक पृष्ठ 13-17 को शिक्षार्थी-अनुकूल मानचित्र में बदलता है: पहले संरचना, फिर मूल घटक, स्ट्रोक और स्ट्रोक क्रम।",
+    "readingOnly": "पहले पहचान मॉडल बनाएँ - सब कुछ याद करने की आवश्यकता नहीं",
+    "studyModel": {
+      "eyebrow": "कैसे देखें",
+      "title": "जब आप किसी अक्षर से मिलें, तो तीन प्रश्न पूछें",
+      "body": "नए शिक्षार्थी अक्सर केवल स्ट्रोक के घने ढेर को देखते हैं। हर बार एक ही देखने का क्रम अपनाएँ: पूरा आकार, घटक, फिर उच्चारण।",
+      "steps": [
+        {
+          "title": "आकार पढ़ें",
+          "body": "क्या यह बाएँ-दाएँ, ऊपर-नीचे, घेरने वाला या एकल है? पहले बड़े खंडों को अलग करें।"
+        },
+        {
+          "title": "मूल घटक खोजें",
+          "body": "कौन सा भाग अर्थ का संकेत दे सकता है? जल, मुख, हाथ और वाणी विशेष रूप से सामान्य हैं।"
+        },
+        {
+          "title": "ध्वनि जाँचें",
+          "body": "कई अक्षरों में ध्वनि संकेत होता है, लेकिन आधुनिक उच्चारण बदल सकता है। पिनयिन से पुष्टि करें।"
+        }
+      ]
+    },
+    "formation": {
+      "eyebrow": "लेखन प्रणाली",
+      "title": "यहाँ से शुरू करें: अक्षर केवल छोटे चित्र नहीं हैं",
+      "body": "चीनी वर्गाकार अक्षरों में लिखी जाती है। एक अक्षर आमतौर पर एक शब्दांश से मेल खाता है और अर्थ की एक इकाई रखता है। कुछ अक्षर चित्रों के रूप में शुरू हुए; कई और अर्थ घटकों को ध्वनि संकेतों के साथ जोड़ते हैं।",
+      "note": "कार्यशील मॉडल: जब आप किसी नए अक्षर से मिलते हैं, तो पहले उसके घटकों, मूलांग और स्थानिक संरचना को देखें। उच्चारण और टाइपिंग का काम pinyin और IME पर छोड़ दें।",
+      "priority": {
+        "title": "सबसे उपयोगी पहले: अर्थ-ध्वनि अक्षर",
+        "body": "पाठ्यपुस्तक एक आम भ्रांति की ओर संकेत करती है: केवल थोड़े से अक्षर चित्राक्षर होते हैं। अधिकांश उपयोगी शुरुआती अक्षरों को अर्थ भाग + ध्वनि संकेत के रूप में समझना बेहतर है, इसलिए छह ऐतिहासिक श्रेणियों को समान अध्ययन समय न दें।",
+        "examples": [
+          {
+            "char": "河",
+            "parts": [
+              "氵 = पानी/तरल",
+              "可 = ऐतिहासिक ध्वनि संकेत"
+            ],
+            "note": "अर्थ पानी से संबंधित है; pinyin hé की पुष्टि करता है।"
+          },
+          {
+            "char": "饭",
+            "parts": [
+              "饣 = भोजन",
+              "反 = ऐतिहासिक ध्वनि संकेत"
+            ],
+            "note": "अर्थ खाने से संबंधित है; उच्चारण fàn है।"
+          },
+          {
+            "char": "妈",
+            "parts": [
+              "女 = व्यक्ति/पहचान",
+              "马 = ऐतिहासिक ध्वनि संकेत"
+            ],
+            "note": "ध्वनि संकेत करीब है, लेकिन स्वर बदल जाता है।"
+          }
+        ]
+      },
+      "types": [
+        {
+          "title": "चित्राक्षर",
+          "pinyin": "xiàngxíng",
+          "glyph": "山",
+          "glyphMeaning": "पर्वत",
+          "description": "वे अक्षर जो ठोस वस्तुओं की रूपरेखा से विकसित हुए।",
+          "examples": [
+            {
+              "char": "人",
+              "pinyin": "rén",
+              "meaning": "व्यक्ति"
+            },
+            {
+              "char": "山",
+              "pinyin": "shān",
+              "meaning": "पर्वत"
+            },
+            {
+              "char": "日",
+              "pinyin": "rì",
+              "meaning": "सूर्य"
+            },
+            {
+              "char": "月",
+              "pinyin": "yuè",
+              "meaning": "चंद्रमा"
+            },
+            {
+              "char": "木",
+              "pinyin": "mù",
+              "meaning": "पेड़"
+            }
+          ]
+        },
+        {
+          "title": "सरल भावचित्र",
+          "pinyin": "zhǐshì",
+          "glyph": "上",
+          "glyphMeaning": "ऊपर",
+          "description": "सरल चिह्न जो किसी अमूर्त संबंध या स्थिति की ओर संकेत करते हैं।",
+          "examples": [
+            {
+              "char": "上",
+              "pinyin": "shàng",
+              "meaning": "ऊपर"
+            },
+            {
+              "char": "下",
+              "pinyin": "xià",
+              "meaning": "नीचे"
+            }
+          ]
+        },
+        {
+          "title": "संयुक्त चित्रलिपि",
+          "pinyin": "huìyì",
+          "glyph": "明",
+          "glyphMeaning": "उज्ज्वल",
+          "description": "अर्थ वाले घटकों को साथ रखा जाता है ताकि संयुक्त अर्थ दिखाई दे।",
+          "examples": [
+            {
+              "char": "明",
+              "pinyin": "míng",
+              "meaning": "उज्ज्वल"
+            },
+            {
+              "char": "休",
+              "pinyin": "xiū",
+              "meaning": "आराम"
+            }
+          ],
+          "breakdowns": [
+            {
+              "parts": [
+                {
+                  "char": "日",
+                  "pinyin": "rì",
+                  "meaning": "सूर्य"
+                },
+                {
+                  "char": "月",
+                  "pinyin": "yuè",
+                  "meaning": "चंद्रमा"
+                }
+              ],
+              "result": {
+                "char": "明",
+                "pinyin": "míng",
+                "meaning": "उज्ज्वल"
+              }
+            },
+            {
+              "parts": [
+                {
+                  "char": "人",
+                  "pinyin": "rén",
+                  "meaning": "व्यक्ति"
+                },
+                {
+                  "char": "木",
+                  "pinyin": "mù",
+                  "meaning": "पेड़"
+                }
+              ],
+              "result": {
+                "char": "休",
+                "pinyin": "xiū",
+                "meaning": "आराम"
+              }
+            }
+          ]
+        },
+        {
+          "title": "अर्थ-ध्वनि",
+          "pinyin": "xíngshēng",
+          "glyph": "河",
+          "glyphMeaning": "नदी",
+          "description": "एक भाग अर्थ का संकेत देता है, दूसरा ऐतिहासिक ध्वनि का। यह शुरुआती लोगों के लिए सबसे उपयोगी पैटर्न है।",
+          "examples": [
+            {
+              "char": "江",
+              "pinyin": "jiāng",
+              "meaning": "नदी"
+            },
+            {
+              "char": "河",
+              "pinyin": "hé",
+              "meaning": "नदी"
+            },
+            {
+              "char": "饭",
+              "pinyin": "fàn",
+              "meaning": "भोजन"
+            },
+            {
+              "char": "姑",
+              "pinyin": "gū",
+              "meaning": "बुआ"
+            }
+          ]
+        },
+        {
+          "title": "परस्पर व्याख्या",
+          "pinyin": "zhuǎnzhù",
+          "glyph": "老",
+          "glyphMeaning": "बूढ़ा",
+          "description": "एक ऐतिहासिक श्रेणी जिसमें संबंधित अक्षर एक-दूसरे की व्याख्या या विस्तार करते हैं।",
+          "examples": [
+            {
+              "char": "老",
+              "pinyin": "lǎo",
+              "meaning": "बूढ़ा"
+            },
+            {
+              "char": "考",
+              "pinyin": "kǎo",
+              "meaning": "परीक्षा"
+            }
+          ]
+        },
+        {
+          "title": "ध्वनि उधार",
+          "pinyin": "jiǎjiè",
+          "glyph": "来",
+          "glyphMeaning": "आना",
+          "description": "समान या मिलती-जुलती ध्वनि लिखने के लिए मौजूदा अक्षरों को उधार लिया जाता है।",
+          "examples": [
+            {
+              "char": "来",
+              "pinyin": "lái",
+              "meaning": "आना"
+            },
+            {
+              "char": "我",
+              "pinyin": "wǒ",
+              "meaning": "मैं"
+            }
+          ]
+        }
+      ]
+    },
+    "radicals": {
+      "eyebrow": "मूल घटक",
+      "title": "मूल घटक खोज और स्मरण के लिए सहारा हैं",
+      "body": "पारंपरिक शब्दकोश अक्षरों को मूलांकों के अनुसार व्यवस्थित करते हैं। पाठ्यपुस्तक चालीस प्रारंभिक मूलांक देती है; यह संस्करण सभी चालीस को एक संक्षिप्त, स्कैन-अनुकूल ग्रिड में रखता है।",
+      "tip": "पहले अर्थ-सीमा सीखें। मूलांक आमतौर पर एक संकेत होता है, सटीक परिभाषा नहीं।",
+      "items": [
+        {
+          "no": 1,
+          "radical": "人/亻",
+          "pinyin": "rén",
+          "examples": "今 · 他",
+          "meaning": "व्यक्ति",
+          "hint": "लोग, भूमिकाएँ, क्रियाएँ"
+        },
+        {
+          "no": 2,
+          "radical": "刀/刂",
+          "pinyin": "dāo",
+          "examples": "分 · 到",
+          "meaning": "चाकू",
+          "hint": "काटना या औज़ार"
+        },
+        {
+          "no": 3,
+          "radical": "力",
+          "pinyin": "lì",
+          "examples": "加 · 助",
+          "meaning": "शक्ति",
+          "hint": "क्रिया या बल"
+        },
+        {
+          "no": 4,
+          "radical": "又",
+          "pinyin": "yòu",
+          "examples": "友 · 取",
+          "meaning": "दाहिना हाथ / फिर से",
+          "hint": "हाथ की क्रिया या पुनरावृत्ति"
+        },
+        {
+          "no": 5,
+          "radical": "口",
+          "pinyin": "kǒu",
+          "examples": "叫 · 可",
+          "meaning": "मुख",
+          "hint": "वाणी, खुलाव, मुँह का आकार"
+        },
+        {
+          "no": 6,
+          "radical": "囗",
+          "pinyin": "wéi",
+          "examples": "回 · 因",
+          "meaning": "घेरा",
+          "hint": "अक्षर के चारों ओर बाहरी बॉक्स"
+        },
+        {
+          "no": 7,
+          "radical": "土",
+          "pinyin": "tǔ",
+          "examples": "在 · 坐",
+          "meaning": "पृथ्वी",
+          "hint": "स्थान या ज़मीन"
+        },
+        {
+          "no": 8,
+          "radical": "夕",
+          "pinyin": "xī",
+          "examples": "外 · 多",
+          "meaning": "सूर्यास्त",
+          "hint": "शाम या समय"
+        },
+        {
+          "no": 9,
+          "radical": "大",
+          "pinyin": "dà",
+          "examples": "天 · 太",
+          "meaning": "बड़ा",
+          "hint": "आकार या शारीरिक मुद्रा"
+        },
+        {
+          "no": 10,
+          "radical": "女",
+          "pinyin": "nǚ",
+          "examples": "婆 · 好",
+          "meaning": "स्त्री",
+          "hint": "लोग या पहचान"
+        },
+        {
+          "no": 11,
+          "radical": "子",
+          "pinyin": "zǐ",
+          "examples": "字 · 孩",
+          "meaning": "बच्चा",
+          "hint": "बच्चा या निचला घटक"
+        },
+        {
+          "no": 12,
+          "radical": "寸",
+          "pinyin": "cùn",
+          "examples": "寺 · 封",
+          "meaning": "इंच",
+          "hint": "माप या हाथ की अवधि"
+        },
+        {
+          "no": 13,
+          "radical": "小",
+          "pinyin": "xiǎo",
+          "examples": "少 · 尖",
+          "meaning": "छोटा",
+          "hint": "छोटे या सूक्ष्म रूप"
+        },
+        {
+          "no": 14,
+          "radical": "工",
+          "pinyin": "gōng",
+          "examples": "左 · 差",
+          "meaning": "काम",
+          "hint": "काम, औज़ार, आकार"
+        },
+        {
+          "no": 15,
+          "radical": "幺",
+          "pinyin": "yāo",
+          "examples": "幻 · 幼",
+          "meaning": "नन्हा",
+          "hint": "लघुता या रेशम जैसे रूप"
+        },
+        {
+          "no": 16,
+          "radical": "弓",
+          "pinyin": "gōng",
+          "examples": "引 · 弟",
+          "meaning": "धनुष",
+          "hint": "धनुष का आकार या खींचना"
+        },
+        {
+          "no": 17,
+          "radical": "心/忄",
+          "pinyin": "xīn",
+          "examples": "想 · 忙",
+          "meaning": "हृदय",
+          "hint": "मन, भावना"
+        },
+        {
+          "no": 18,
+          "radical": "戈",
+          "pinyin": "gē",
+          "examples": "我 · 或",
+          "meaning": "कटार-कुल्हाड़ी",
+          "hint": "पुराना हथियार या क्रिया"
+        },
+        {
+          "no": 19,
+          "radical": "手/扌",
+          "pinyin": "shǒu",
+          "examples": "拿 · 打",
+          "meaning": "हाथ",
+          "hint": "हाथ की क्रियाएँ"
+        },
+        {
+          "no": 20,
+          "radical": "日",
+          "pinyin": "rì",
+          "examples": "早 · 明",
+          "meaning": "सूर्य",
+          "hint": "समय या चमक"
+        },
+        {
+          "no": 21,
+          "radical": "月",
+          "pinyin": "yuè",
+          "examples": "期 · 朗",
+          "meaning": "चंद्रमा / मांस",
+          "hint": "चंद्रमा, समय या शरीर"
+        },
+        {
+          "no": 22,
+          "radical": "木",
+          "pinyin": "mù",
+          "examples": "李 · 杯",
+          "meaning": "लकड़ी",
+          "hint": "पेड़ या लकड़ी की वस्तुएँ"
+        },
+        {
+          "no": 23,
+          "radical": "水/氵",
+          "pinyin": "shuǐ",
+          "examples": "河 · 洗",
+          "meaning": "जल",
+          "hint": "पानी या तरल"
+        },
+        {
+          "no": 24,
+          "radical": "火/灬",
+          "pinyin": "huǒ",
+          "examples": "烧 · 热",
+          "meaning": "आग",
+          "hint": "आग या गर्मी"
+        },
+        {
+          "no": 25,
+          "radical": "田",
+          "pinyin": "tián",
+          "examples": "男 · 留",
+          "meaning": "खेत",
+          "hint": "खेत या क्षेत्र"
+        },
+        {
+          "no": 26,
+          "radical": "目",
+          "pinyin": "mù",
+          "examples": "看 · 睡",
+          "meaning": "आँख",
+          "hint": "आँखें या देखना"
+        },
+        {
+          "no": 27,
+          "radical": "示/礻",
+          "pinyin": "shì",
+          "examples": "票 · 社",
+          "meaning": "दिखाना",
+          "hint": "अनुष्ठान, संकेत, प्रदर्शन"
+        },
+        {
+          "no": 28,
+          "radical": "糸/纟",
+          "pinyin": "mì",
+          "examples": "素 · 红",
+          "meaning": "महीन रेशम",
+          "hint": "धागा या रेशा"
+        },
+        {
+          "no": 29,
+          "radical": "耳",
+          "pinyin": "ěr",
+          "examples": "聋 · 聊",
+          "meaning": "कान",
+          "hint": "कान या श्रवण"
+        },
+        {
+          "no": 30,
+          "radical": "衣/衤",
+          "pinyin": "yī",
+          "examples": "袋 · 衫",
+          "meaning": "वस्त्र",
+          "hint": "कपड़े या वस्त्र"
+        },
+        {
+          "no": 31,
+          "radical": "言/讠",
+          "pinyin": "yán",
+          "examples": "誓 · 话",
+          "meaning": "वाणी",
+          "hint": "वाणी और भाषा"
+        },
+        {
+          "no": 32,
+          "radical": "贝",
+          "pinyin": "bèi",
+          "examples": "贵 · 财",
+          "meaning": "कौड़ी का खोल",
+          "hint": "धन या मूल्य"
+        },
+        {
+          "no": 33,
+          "radical": "走",
+          "pinyin": "zǒu",
+          "examples": "趣 · 起",
+          "meaning": "चलना",
+          "hint": "चलना या गति"
+        },
+        {
+          "no": 34,
+          "radical": "足",
+          "pinyin": "zú",
+          "examples": "跳 · 跑",
+          "meaning": "पैर",
+          "hint": "पैर और गति"
+        },
+        {
+          "no": 35,
+          "radical": "金/钅",
+          "pinyin": "jīn",
+          "examples": "鉴 · 银",
+          "meaning": "सोना",
+          "hint": "धातु या पैसा"
+        },
+        {
+          "no": 36,
+          "radical": "门",
+          "pinyin": "mén",
+          "examples": "间 · 闷",
+          "meaning": "दरवाज़ा",
+          "hint": "दरवाज़ा या प्रवेश"
+        },
+        {
+          "no": 37,
+          "radical": "隹",
+          "pinyin": "zhuī",
+          "examples": "难 · 集",
+          "meaning": "छोटी पूँछ वाला पक्षी",
+          "hint": "पक्षी से जुड़े रूप"
+        },
+        {
+          "no": 38,
+          "radical": "雨",
+          "pinyin": "yǔ",
+          "examples": "雪 · 雷",
+          "meaning": "बारिश",
+          "hint": "बारिश या मौसम"
+        },
+        {
+          "no": 39,
+          "radical": "食/饣",
+          "pinyin": "shí",
+          "examples": "餐 · 饭",
+          "meaning": "भोजन",
+          "hint": "खाना या भोजन"
+        },
+        {
+          "no": 40,
+          "radical": "马",
+          "pinyin": "mǎ",
+          "examples": "骑 · 驾",
+          "meaning": "घोड़ा",
+          "hint": "घोड़ा या सवारी"
+        }
+      ]
+    },
+    "structures": {
+      "eyebrow": "अक्षर संरचनाएँ",
+      "title": "अक्षर ब्लॉक होते हैं: पहले लेआउट पढ़ें",
+      "body": "पाठ्यपुस्तक नौ सामान्य लेआउट प्रस्तुत करती है। उद्देश्य शब्दावली नहीं है; बल्कि यह सीखना है कि अक्षर कैसे जोड़ा जाता है।",
+      "items": [
+        {
+          "type": "एकल",
+          "label": "独体",
+          "sketch": "एकल",
+          "examples": "上 · 水 · 人 · 女 · 山"
+        },
+        {
+          "type": "बाएँ-दाएँ",
+          "label": "左右",
+          "sketch": "leftRight",
+          "examples": "忙 · 唱 · 便 · 汉 · 都"
+        },
+        {
+          "type": "ऊपर-नीचे",
+          "label": "上下",
+          "sketch": "ऊपर-नीचे",
+          "examples": "李 · 字 · 念 · 想 · 笔"
+        },
+        {
+          "type": "अर्ध-आवृत",
+          "label": "अर्ध-आवृत",
+          "sketch": "अर्ध-आवृत",
+          "examples": "同 · 周 · 问 · 间 · 风"
+        },
+        {
+          "type": "पूर्ण-आवृत",
+          "label": "पूर्ण-आवृत",
+          "sketch": "पूर्ण-आवृत",
+          "examples": "回 · 因 · 国 · 图 · 圆"
+        },
+        {
+          "type": "क्षैतिज त्रिभाजन",
+          "label": "बाएँ-मध्य-दाएँ",
+          "sketch": "क्षैतिज त्रिभाजन",
+          "examples": "班 · 街 · 辩 · 粥"
+        },
+        {
+          "type": "ऊर्ध्वाधर त्रिभाजन",
+          "label": "ऊपर-मध्य-नीचे",
+          "sketch": "ऊर्ध्वाधर त्रिभाजन",
+          "examples": "鼻 · 幕 · 曼"
+        },
+        {
+          "type": "बाएँ-नीचे आवृत",
+          "label": "बाएँ-नीचे आवृत",
+          "sketch": "बाएँ-नीचे आवृत",
+          "examples": "这 · 起 · 过 · 道 · 造"
+        },
+        {
+          "type": "बाएँ-ऊपर आवृत",
+          "label": "बाएँ-ऊपर आवृत",
+          "sketch": "बाएँ-ऊपर आवृत",
+          "examples": "床 · 麻 · 病 · 历 · 屋"
+        }
+      ]
+    },
+    "strokes": {
+      "eyebrow": "बुनियादी स्ट्रोक",
+      "title": "मूल स्ट्रोक: लिखने की सबसे छोटी गतियाँ",
+      "body": "अधिकांश स्ट्रोक ऊपर से नीचे या बाएँ से दाएँ चलते हैं। यह चार्ट अक्षरों को पहचानने और खोजने में प्रयुक्त मुख्य नाम बताता है।",
+      "note": "दो अपवाद ध्यान देने योग्य हैं: tí ऊपर दाईं ओर जाता है, और piě नीचे बाईं ओर गिरता है।",
+      "items": [
+        {
+          "mark": "丶",
+          "name": "点 diǎn",
+          "description": "बिंदु",
+          "examples": "小 · 六"
+        },
+        {
+          "mark": "一",
+          "name": "横 héng",
+          "description": "क्षैतिज",
+          "examples": "一 · 六"
+        },
+        {
+          "mark": "丨",
+          "name": "竖 shù",
+          "description": "ऊर्ध्वाधर",
+          "examples": "十 · 中"
+        },
+        {
+          "mark": "丿",
+          "name": "撇 piě",
+          "description": "नीचे बाईं ओर",
+          "examples": "人 · 大"
+        },
+        {
+          "mark": "㇏",
+          "name": "捺 nà",
+          "description": "नीचे दाईं ओर",
+          "examples": "八 · 人"
+        },
+        {
+          "mark": "㇀",
+          "name": "提 tí",
+          "description": "ऊपर की ओर",
+          "examples": "我 · 江"
+        },
+        {
+          "mark": "乛",
+          "name": "横钩 hénggōu",
+          "description": "क्षैतिज हुक",
+          "examples": "你 · 字"
+        },
+        {
+          "mark": "亅",
+          "name": "竖钩 shùgōu",
+          "description": "ऊर्ध्वाधर हुक",
+          "examples": "小 · 你"
+        },
+        {
+          "mark": "㇂",
+          "name": "斜钩 xiégōu",
+          "description": "तिरछा हुक",
+          "examples": "我 · 戈"
+        },
+        {
+          "mark": "𠃍",
+          "name": "横折 héngzhé",
+          "description": "क्षैतिज मोड़",
+          "examples": "五 · 口"
+        },
+        {
+          "mark": "㇄",
+          "name": "竖折 shùzhé",
+          "description": "ऊर्ध्वाधर मोड़",
+          "examples": "七 · 亡"
+        }
+      ]
+    },
+    "strokeOrder": {
+      "eyebrow": "स्ट्रोक क्रम",
+      "title": "स्ट्रोक क्रम से आकार स्थिर रहता है",
+      "body": "यह लेखन पाठ्यक्रम नहीं है, लेकिन स्ट्रोक क्रम से आप स्ट्रोक गिन सकते हैं, रैडिकल शब्दकोशों का उपयोग कर सकते हैं और समझ सकते हैं कि अक्षर संतुलित क्यों दिखते हैं।",
+      "note": "पाठ्यक्रम में अभी भी पढ़ना, सुनना, बोलना और पिनयिन टाइपिंग को प्राथमिकता दी जाती है। स्ट्रोक क्रम यहाँ अक्षरों की पहचान के लिए पृष्ठभूमि ज्ञान के रूप में दिखाया गया है।",
+      "rules": [
+        {
+          "title": "बाएँ से दाएँ",
+          "example": "उदाहरण: 川, 人",
+          "steps": [
+            "बाएँ",
+            "मध्य",
+            "दाएँ"
+          ]
+        },
+        {
+          "title": "ऊपर से नीचे",
+          "example": "उदाहरण: 三",
+          "steps": [
+            "一",
+            "二",
+            "三"
+          ]
+        },
+        {
+          "title": "क्षैतिज पहले, फिर लंबवत",
+          "example": "उदाहरण: 十",
+          "steps": [
+            "一",
+            "十"
+          ]
+        },
+        {
+          "title": "बाहर पहले, फिर अंदर",
+          "example": "उदाहरण: 月",
+          "steps": [
+            "बाहर",
+            "अंदर"
+          ]
+        },
+        {
+          "title": "मध्य पहले, फिर दोनों पक्ष",
+          "example": "उदाहरण: 小",
+          "steps": [
+            "亅",
+            "丿",
+            "丶"
+          ]
+        },
+        {
+          "title": "अंदर पहले, फिर बंद करना",
+          "example": "उदाहरण: 日, 回",
+          "steps": [
+            "ढाँचा",
+            "अंदर",
+            "बंद करें"
+          ]
+        }
+      ]
+    },
+    "typing": {
+      "title": "पाठ्यक्रम का लक्ष्य: पहचानना, पढ़ना और टाइप करना",
+      "p1": "हस्तलेखन और स्ट्रोक क्रम महत्वपूर्ण हैं, लेकिन यह पाठ्यक्रम <strong>पढ़ने, सुनने, बोलने और पिनयिन IME से टाइप करने</strong> पर केंद्रित है।",
+      "p2": "इस पृष्ठ का उपयोग दृश्य मॉडल बनाने के लिए करें, उच्चारण के लिए पिनयिन पृष्ठ का उपयोग करें, फिर अपने इनपुट विधि को ध्वनियों को अक्षरों में बदलने दें।"
+    }
+  }
+}
