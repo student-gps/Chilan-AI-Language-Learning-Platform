@@ -64,7 +64,7 @@ export default function Home() {
                 <motion.p variants={fadeInUp} className="text-xl text-slate-500 mb-12 max-w-2xl mx-auto leading-relaxed font-medium">
                     {t('hero_desc')}
                 </motion.p>
-                <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
                     <Link
                         to={isLoggedIn ? "/classroom" : "/auth"}
                         onMouseEnter={handleClassroomPrefetch}
@@ -75,16 +75,17 @@ export default function Home() {
                     <a href="#features" className="px-10 py-5 bg-white text-slate-600 border border-slate-200 rounded-2xl font-bold text-lg hover:bg-slate-50 transition-all">
                         {t('hero_btn_more')}
                     </a>
+                    <Link
+                        to="/pricing"
+                        className="px-8 py-5 bg-white text-slate-600 border border-slate-200 rounded-2xl font-bold text-lg hover:bg-slate-50 hover:text-slate-900 transition-all text-center"
+                    >
+                        {t('billing_page_title_prefix')} {priceDisplay}
+                    </Link>
                 </motion.div>
 
-                <motion.div variants={fadeInUp} className="mt-7 space-y-1 text-sm text-slate-500">
-                    <p>
-                        <Link to="/pricing" className="hover:text-slate-700 transition-colors">
-                            {t('billing_page_title_prefix')} {priceDisplay}
-                        </Link>
-                    </p>
-                    {isLoggedIn && billingStatus && (
-                        <p className="text-slate-400">
+                {isLoggedIn && billingStatus && (
+                    <motion.div variants={fadeInUp} className="mt-7 text-sm text-slate-400">
+                        <p>
                             {billingStatus.is_subscribed
                                 ? (billingCountdownText
                                     ? `${t('billing_balance_label')} ${billingCountdownText}`
@@ -100,8 +101,8 @@ export default function Home() {
                                     : t('billing_renews_on', { date: new Date(billingStatus.current_period_end).toLocaleDateString(i18n.resolvedLanguage || undefined) })}</>
                             )}
                         </p>
-                    )}
-                </motion.div>
+                    </motion.div>
+                )}
             </motion.section>
 
             {/* 特性展示区 */}
