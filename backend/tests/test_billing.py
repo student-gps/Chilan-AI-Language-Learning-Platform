@@ -87,6 +87,58 @@ class BillingTests(SmokeTestCaseMixin, unittest.TestCase):
         }
         self.assertEqual(_extract_invoice_subscription_id(nested_invoice), "sub_nested_1")
 
+    def test_extract_subscription_cancels_at_period_end_supports_cancel_at(self):
+        from routers.billing import _extract_subscription_cancels_at_period_end
+
+        self.assertTrue(
+            _extract_subscription_cancels_at_period_end({"cancel_at_period_end": True, "cancel_at": None})
+        )
+        self.assertTrue(
+            _extract_subscription_cancels_at_period_end({"cancel_at_period_end": False, "cancel_at": 1829512862})
+        )
+        self.assertFalse(
+            _extract_subscription_cancels_at_period_end({"cancel_at_period_end": False, "cancel_at": None})
+        )
+
+    def test_webhook_subscription_updated_persists_cancel_at_as_canceling(self):
+        secret = "whsec_test_123"
+        event = {
+            "id": "evt_cancel_at_1",
+            "type": "customer.subscription.updated",
+            "data": {
+                "object": {
+                    "id": "sub_flex_1",
+                    "customer": "cus_flex_1",
+                    "status": "active",
+                    "cancel_at_period_end": False,
+                    "cancel_at": 1829512862,
+                    "items": {"data": [{"current_period_end": 1829512862}]},
+                    "metadata": {"user_id": USER_ID, "plan_code": "annual_eur"},
+                }
+            },
+        }
+        payload = json.dumps(event).encode("utf-8")
+
+        def handler(query, params):
+            if "INSERT INTO billing_events" in query:
+                return {"fetchone": ("evt_cancel_at_1",)}
+            return {}
+
+        fake_db = FakeConnection(handler)
+        main.app.dependency_overrides[main.get_db] = lambda: fake_db
+        with patch.dict(os.environ, {"STRIPE_WEBHOOK_SECRET": secret}, clear=False):
+            sig = sign_stripe_payload(payload, secret)
+            resp = self.client.post(
+                "/billing/webhook",
+                content=payload,
+                headers={"stripe-signature": sig, "content-type": "application/json"},
+            )
+        self.assertEqual(resp.status_code, 200)
+        upsert_params = next(
+            params for query, params in fake_db.executed_queries if "INSERT INTO user_subscriptions" in query
+        )
+        self.assertTrue(upsert_params[-1])
+
     def test_billing_status_self_heals_missing_period_end(self):
         future_ts = int(time.time()) + 365 * 86400
         calls = {"count": 0}

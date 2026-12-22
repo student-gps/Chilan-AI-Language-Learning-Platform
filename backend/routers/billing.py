@@ -57,6 +57,15 @@ def _extract_subscription_period_end(sub_obj: dict | None) -> datetime | None:
     return None
 
 
+def _extract_subscription_cancels_at_period_end(sub_obj: dict | None) -> bool:
+    """Support both cancel_at_period_end=True and Stripe flexible billing's scheduled cancel_at timestamp."""
+    if not isinstance(sub_obj, dict):
+        return False
+    if bool(sub_obj.get("cancel_at_period_end", False)):
+        return True
+    return _unix_to_dt(sub_obj.get("cancel_at")) is not None
+
+
 def _extract_invoice_subscription_id(invoice_obj: dict | None) -> str | None:
     if not isinstance(invoice_obj, dict):
         return None
@@ -167,7 +176,7 @@ async def get_billing_status(
                         subscription_id=sub_id,
                         status=str(sub.get("status") or "active").lower(),
                         current_period_end=period_end,
-                        cancel_at_period_end=bool(sub.get("cancel_at_period_end", False)),
+                        cancel_at_period_end=_extract_subscription_cancels_at_period_end(sub),
                         plan_code=sub_meta.get("plan_code"),
                     )
                     db.commit()
@@ -309,7 +318,7 @@ async def stripe_webhook(request: Request, db=Depends(get_db)):
                 sub = await fetch_subscription(subscription_id)
                 sub_status = str(sub.get("status") or "active").lower()
                 period_end = _extract_subscription_period_end(sub)
-                cancel_at_period_end = bool(sub.get("cancel_at_period_end", False))
+                cancel_at_period_end = _extract_subscription_cancels_at_period_end(sub)
                 sub_meta = sub.get("metadata") if isinstance(sub.get("metadata"), dict) else {}
                 plan_code = plan_code or sub_meta.get("plan_code")
             except Exception as exc:
@@ -339,7 +348,7 @@ async def stripe_webhook(request: Request, db=Depends(get_db)):
             subscription_id=obj.get("id"),
             status=sub_status,
             current_period_end=_extract_subscription_period_end(obj),
-            cancel_at_period_end=bool(obj.get("cancel_at_period_end", False)),
+            cancel_at_period_end=_extract_subscription_cancels_at_period_end(obj),
             plan_code=metadata.get("plan_code"),
         )
 

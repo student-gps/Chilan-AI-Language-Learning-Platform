@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { CreditCard, Loader2, Sparkles } from 'lucide-react';
+import { CreditCard, Loader2 } from 'lucide-react';
 import { openBillingPortal, startBillingCheckout } from '../api/apiClient';
 import { billingPlansQuery, billingStatusQuery, queryKeys } from '../api/queries';
 import { getAuthState } from '../utils/authStorage';
@@ -31,7 +31,10 @@ export default function Pricing() {
     const [actionError, setActionError] = useState('');
 
     const { data: plansData } = useQuery(billingPlansQuery());
-    const { data: status, isLoading } = useQuery(billingStatusQuery(Boolean(isLoggedIn && userId), userId));
+    const { data: status, isLoading } = useQuery({
+        ...billingStatusQuery(Boolean(isLoggedIn && userId), userId),
+        refetchOnMount: 'always',
+    });
 
     const plans = useMemo(() => plansData?.plans || [], [plansData]);
     const activePlan = useMemo(() => {
@@ -117,9 +120,6 @@ export default function Pricing() {
                 className="mx-auto max-w-3xl"
             >
                 <div className="text-center">
-                    <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-1.5 text-xs font-black uppercase tracking-widest text-blue-700 ring-1 ring-inset ring-blue-700/10">
-                        <Sparkles size={14} /> {t('billing_badge')}
-                    </div>
                     <h1 className="text-balance text-4xl font-black tracking-tight md:text-5xl">
                         {t('billing_page_title_prefix')}{' '}
                         <span className="whitespace-nowrap">{priceDisplay}</span>
