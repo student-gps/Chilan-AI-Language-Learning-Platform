@@ -677,15 +677,12 @@ export default function Classroom() {
                 <div className="absolute bottom-0 left-1/3 w-96 h-72 rounded-full bg-gradient-to-tr from-rose-100 via-orange-50 to-transparent blur-3xl opacity-60" />
             </div>
             
-            <AnimatePresence mode="wait">
-                <motion.div 
-                    key={i18n.language}
-                    variants={staggerContainer} 
-                    initial="hidden" 
-                    animate="show" 
-                    exit={{ opacity: 0, y: -20, transition: { duration: 0.2 } }}
-                    className="max-w-6xl mx-auto px-8 py-12 relative z-10"
-                >
+            <motion.div
+                variants={staggerContainer}
+                initial="hidden"
+                animate="show"
+                className="max-w-6xl mx-auto px-8 py-12 relative z-10"
+            >
                     
                     {/* 1. 顶部统计 */}
                     <header className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
@@ -812,7 +809,6 @@ export default function Classroom() {
                         )}
                     </section>
                 </motion.div>
-            </AnimatePresence>
 
             <AnimatePresence>
                 {coursePendingPause && (

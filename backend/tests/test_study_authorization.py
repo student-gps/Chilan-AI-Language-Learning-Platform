@@ -1,5 +1,5 @@
 import unittest
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
 from .test_helpers import FakeConnection, SmokeTestCaseMixin, init_flow_service, study
@@ -93,6 +93,8 @@ class StudyAuthorizationTests(SmokeTestCaseMixin, unittest.TestCase):
 
     def test_practice_items_rejects_inactive_enrollment_before_item_query(self):
         def handler(query, params):
+            if "SELECT course_id, category, target_language, source_language" in query:
+                return {"fetchone": {"course_id": 1, "category": "EN_TO_CN", "target_language": "chinese", "source_language": "english"}}
             if "SELECT 1" in query and "FROM lessons" in query:
                 return {"fetchone": (1,)}
             if "FROM user_courses" in query:
@@ -116,6 +118,15 @@ class StudyAuthorizationTests(SmokeTestCaseMixin, unittest.TestCase):
                 return f"https://media.example/{object_key}"
 
         def handler(query, params):
+            if "SELECT course_id, category, target_language, source_language" in query:
+                return {"fetchone": {"course_id": 1, "category": "EN_TO_CN", "target_language": "chinese", "source_language": "english"}}
+            if "FROM user_subscriptions" in query:
+                return {"fetchone": {
+                    "user_id": USER_A,
+                    "status": "trialing",
+                    "plan_code": "annual_12_usd",
+                    "trial_ends_at": datetime.now(timezone.utc) + timedelta(days=10),
+                }}
             if "FROM user_courses" in query:
                 return {"fetchone": (1,)}
             if "SELECT lesson_audio_assets" in query:
@@ -144,6 +155,35 @@ class StudyAuthorizationTests(SmokeTestCaseMixin, unittest.TestCase):
         self.assertEqual(accepted.status_code, 200)
         self.assertEqual(accepted.json()["audio_url"], "https://media.example/zh/audio/line-1.mp3")
         self.assertEqual(rejected.status_code, 404)
+
+    def test_study_init_blocks_offline_japanese_and_english_courses(self):
+        for course_id, category, target, source in (
+            (101, "CN_TO_EN", "english", "chinese"),
+            (303, "CN_TO_JA", "japanese", "chinese"),
+        ):
+            def handler(query, params, cid=course_id, cat=category, tgt=target, src=source):
+                if "EXISTS (" in query and "is_course_enrolled" in query:
+                    return {"fetchone": {
+                        "course_id": cid,
+                        "name": f"Course {cid}",
+                        "category": cat,
+                        "target_language": tgt,
+                        "source_language": src,
+                        "is_course_enrolled": True,
+                        "last_completed_lesson_id": 0,
+                        "viewed_lesson_id": 0,
+                        "practice_question_index": 0,
+                    }}
+                return {}
+
+            fake_db = FakeConnection(handler)
+            with patch.object(init_flow_service, "get_connection", return_value=fake_db):
+                response = self.client.get(
+                    "/study/init",
+                    params={"course_id": course_id},
+                    headers=auth_headers(),
+                )
+            self.assertEqual(response.status_code, 404)
 
 
 if __name__ == "__main__":

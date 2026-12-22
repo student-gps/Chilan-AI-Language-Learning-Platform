@@ -103,6 +103,9 @@ def ensure_review_logs_item_columns(cur):
     """)
 
 
+from services.billing.billing_service import ensure_billing_schema
+
+
 def run_startup_migrations(connection_factory) -> bool:
     """Apply idempotent startup schema migrations once at boot."""
     try:
@@ -112,6 +115,7 @@ def run_startup_migrations(connection_factory) -> bool:
         ensure_vocabulary_knowledge_table(cur)
         ensure_language_item_progress_item_key(cur)
         ensure_review_logs_item_columns(cur)
+        ensure_billing_schema(cur)
         conn.commit()
         cur.close()
         conn.close()

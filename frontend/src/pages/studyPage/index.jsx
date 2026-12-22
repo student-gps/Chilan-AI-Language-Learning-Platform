@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { AnimatePresence, motion } from 'framer-motion';
 import apiClient from '../../api/apiClient';
@@ -141,7 +141,7 @@ export default function StudyPage({ resolvedCourseId = null, resolvedCourse = nu
             }
         } catch (e) {
             console.error("加载学习流失败:", e);
-            setMode('error');
+            setMode(e?.response?.status === 404 ? 'unavailable' : 'error');
         }
     }, [courseId, isBrowseEntry, lessonId, resolvedCourse]);
 
@@ -268,7 +268,7 @@ export default function StudyPage({ resolvedCourseId = null, resolvedCourse = nu
 
             <AnimatePresence mode="wait">
                 <motion.div
-                    key={`${mode}-${i18n.language}`}
+                    key={mode}
                     variants={pageTransition}
                     initial="hidden"
                     animate="show"
@@ -294,7 +294,21 @@ export default function StudyPage({ resolvedCourseId = null, resolvedCourse = nu
 
                     {/* 模式 1：教学讲解模式 */}
                     {mode === 'teaching' && (
-                        <TeachingComponent
+                        <>
+                            {studyData?.billing_status?.access_state === 'expired' && (
+                                <div className="mx-auto max-w-4xl px-6 pt-20">
+                                    <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-rose-800">
+                                        <p className="text-sm font-bold">{t('billing_study_soft_lock')}</p>
+                                        <Link
+                                            to="/pricing"
+                                            className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-black text-white transition hover:bg-rose-700"
+                                        >
+                                            {t('billing_subscribe_cta')}
+                                        </Link>
+                                    </div>
+                                </div>
+                            )}
+                            <TeachingComponent
                             data={lessonContent}
                             courseInfo={courseInfo || resolvedCourse}
                             courseId={courseId}
@@ -305,6 +319,7 @@ export default function StudyPage({ resolvedCourseId = null, resolvedCourse = nu
                             canRenewLessonMedia={studyCapabilities.can_renew_lesson_media}
                             hasPracticeItems={!!studyData?.practice_deferred || (studyData?.pending_items || []).length > 0}
                         />
+                        </>
                     )}
 
                     {/* 模式 2：练习或复习模式 */}
@@ -318,6 +333,24 @@ export default function StudyPage({ resolvedCourseId = null, resolvedCourse = nu
                             initialIndex={isBrowseEntry ? 0 : (studyData?.practice_resume_index || 0)}
                             onAllDone={handleLessonComplete}
                         />
+                    )}
+
+                    {/* 课程已下线/不存在 */}
+                    {mode === 'unavailable' && (
+                        <div className="flex min-h-[70vh] flex-col items-center justify-center gap-5 px-6 text-center">
+                            <div className="rounded-3xl border border-slate-200 bg-white px-8 py-7 shadow-sm">
+                                <h1 className="text-2xl font-black text-slate-900">Course not found</h1>
+                                <p className="mt-2 max-w-md text-sm font-medium text-slate-500">
+                                    This course is unavailable or no longer exists.
+                                </p>
+                                <button
+                                    onClick={() => navigate('/classroom')}
+                                    className="mt-6 rounded-2xl bg-slate-900 px-5 py-3 text-sm font-black text-white transition hover:bg-blue-600"
+                                >
+                                    {t('course_back')}
+                                </button>
+                            </div>
+                        </div>
                     )}
 
                     {/* 错误处理 */}

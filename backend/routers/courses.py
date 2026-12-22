@@ -9,7 +9,8 @@ from services.course_enrollment_service import (
     MAX_ACTIVE_COURSES,
     PAUSED_COURSE_STATUS,
 )
-from services.course_registry import public_course_definition
+from services.course_registry import is_course_family_enabled, public_course_definition
+from services.study.access_service import assert_course_enabled
 
 router = APIRouter(tags=["Courses"])
 
@@ -102,7 +103,8 @@ _COURSE_DETAIL_QUERY = """
 async def list_all_courses(db=Depends(get_db)):
     cur = db.cursor()
     cur.execute(_COURSE_CATALOG_QUERY + " ORDER BY c.course_id")
-    return [_serialize_course(r) for r in cur.fetchall()]
+    courses = [_serialize_course(r) for r in cur.fetchall()]
+    return [course for course in courses if is_course_family_enabled(course["course_family"])]
 
 
 @router.get("/courses/by-slug/{course_slug}")
@@ -111,7 +113,7 @@ async def get_course_by_slug(course_slug: str, db=Depends(get_db)):
     cur.execute(_COURSE_CATALOG_QUERY + " ORDER BY c.course_id")
     for row in cur.fetchall():
         course = _serialize_course(row)
-        if course["slug"] == course_slug:
+        if course["slug"] == course_slug and is_course_family_enabled(course["course_family"]):
             return course
     raise HTTPException(status_code=404, detail="Course not found")
 
@@ -138,7 +140,10 @@ async def get_course(course_id: int, db=Depends(get_db)):
     row = cur.fetchone()
     if row is None:
         raise HTTPException(status_code=404, detail="Course not found")
-    return _serialize_course(row)
+    course = _serialize_course(row)
+    if not is_course_family_enabled(course["course_family"]):
+        raise HTTPException(status_code=404, detail="Course not found")
+    return course
 
 
 @router.get("/my-courses/{user_id}")
@@ -235,6 +240,8 @@ async def get_my_courses(
             target_language=r[3],
             source_language=r[4],
         )
+        if not is_course_family_enabled(definition["course_family"]):
+            continue
         courses.append({
             "id": r[0],
             "name": r[1],
@@ -267,6 +274,7 @@ async def enroll_course(
     user_id = current_user_id
     cur = db.cursor()
     try:
+        assert_course_enabled(cur, course_id=req.course_id)
         cur.execute(
             "SELECT status FROM user_courses WHERE user_id::text = %s AND course_id = %s",
             (user_id, req.course_id),
@@ -392,6 +400,7 @@ async def unenroll_course(
 @router.get("/courses/{course_id}/lessons")
 async def get_course_lessons(course_id: int, db=Depends(get_db)):
     cur = db.cursor()
+    assert_course_enabled(cur, course_id=course_id)
     cur.execute(
         """
         SELECT

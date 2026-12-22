@@ -1,5 +1,7 @@
+import os
 import unittest
 from datetime import timedelta
+from unittest.mock import patch
 
 from .test_helpers import FakeConnection, SmokeTestCaseMixin, main
 from database.utils import create_access_token
@@ -71,7 +73,7 @@ class CourseNavigationAuthTests(SmokeTestCaseMixin, unittest.TestCase):
         self.assertEqual(module.status_code, 200)
         self.assertEqual(module.json()["implementation_key"], "chinese-ime-v1")
 
-    def test_slug_foundation_endpoints_resolve_the_japanese_registry(self):
+    def test_slug_foundation_endpoints_hide_japanese_by_default_and_allow_when_enabled(self):
         def handler(query, params):
             if "WITH lesson_counts AS" in query:
                 return {"fetchall": [(303, "Japanese", "CN_TO_JA", "japanese", "chinese", 74, 1000)]}
@@ -80,8 +82,12 @@ class CourseNavigationAuthTests(SmokeTestCaseMixin, unittest.TestCase):
         fake_db = FakeConnection(handler)
         main.app.dependency_overrides[main.get_db] = lambda: fake_db
 
-        modules = self.client.get("/courses/by-slug/minna-no-nihongo-zh/foundations")
-        module = self.client.get("/courses/by-slug/minna-no-nihongo-zh/foundations/kana")
+        hidden = self.client.get("/courses/by-slug/minna-no-nihongo-zh/foundations")
+        self.assertEqual(hidden.status_code, 404)
+
+        with patch.dict(os.environ, {"APP_ENABLED_COURSE_FAMILIES": "integrated_chinese,minna_no_nihongo"}):
+            modules = self.client.get("/courses/by-slug/minna-no-nihongo-zh/foundations")
+            module = self.client.get("/courses/by-slug/minna-no-nihongo-zh/foundations/kana")
 
         self.assertEqual(modules.status_code, 200)
         self.assertEqual(
@@ -90,6 +96,52 @@ class CourseNavigationAuthTests(SmokeTestCaseMixin, unittest.TestCase):
         )
         self.assertEqual(module.status_code, 200)
         self.assertEqual(module.json()["implementation_key"], "japanese-foundations-v1")
+
+    def test_offline_japanese_and_english_courses_are_hidden_and_blocked(self):
+        rows = [
+            (1, "Chinese EN", "EN_TO_CN", "chinese", "english", 10, 100),
+            (101, "New Concept English", "CN_TO_EN", "english", "chinese", 20, 200),
+            (303, "Minna no Nihongo", "CN_TO_JA", "japanese", "chinese", 30, 300),
+        ]
+
+        def handler(query, params):
+            if "WITH lesson_counts AS" in query:
+                return {"fetchall": rows}
+            if "LEFT JOIN LATERAL" in query and "WHERE c.course_id = %s" in query:
+                match = next((r for r in rows if r[0] == params[0]), None)
+                return {"fetchone": match}
+            if "SELECT course_id, category, target_language, source_language" in query:
+                match = next((r for r in rows if r[0] == params[0]), None)
+                return {"fetchone": (match[0], match[2], match[3], match[4]) if match else None}
+            if "WITH active_courses AS" in query:
+                return {
+                    "fetchall": [
+                        (1, "Chinese EN", "EN_TO_CN", "chinese", "english", 1, 10, 3, 1, 101, 102, 0, 102, "L102", "L102"),
+                        (101, "New Concept English", "CN_TO_EN", "english", "chinese", 1, 10, 3, 1, 1, 2, 0, 2, "L2", "L2"),
+                        (303, "Minna no Nihongo", "CN_TO_JA", "japanese", "chinese", 1, 10, 3, 1, 1, 2, 0, 2, "L2", "L2"),
+                    ]
+                }
+            return {}
+
+        fake_db = FakeConnection(handler)
+        main.app.dependency_overrides[main.get_db] = lambda: fake_db
+
+        catalog = self.client.get("/courses")
+        my_courses = self.client.get(f"/my-courses/{USER_A}", headers=auth_headers())
+
+        self.assertEqual(catalog.status_code, 200)
+        self.assertEqual([c["id"] for c in catalog.json()], [1])
+        self.assertEqual(my_courses.status_code, 200)
+        self.assertEqual([c["id"] for c in my_courses.json()], [1])
+
+        for course_id, slug in ((101, "new-concept-english-zh"), (303, "minna-no-nihongo-zh")):
+            self.assertEqual(self.client.get(f"/courses/{course_id}").status_code, 404)
+            self.assertEqual(self.client.get(f"/courses/by-slug/{slug}").status_code, 404)
+            self.assertEqual(self.client.get(f"/courses/{course_id}/lessons").status_code, 404)
+            self.assertEqual(
+                self.client.post("/courses/enroll", json={"course_id": course_id}, headers=auth_headers()).status_code,
+                404,
+            )
 
     def test_unknown_course_slug_returns_not_found(self):
         fake_db = FakeConnection(lambda query, params: {"fetchall": []})
@@ -143,6 +195,8 @@ class CourseNavigationAuthTests(SmokeTestCaseMixin, unittest.TestCase):
 
     def test_enrollment_uses_the_authenticated_subject_when_user_id_is_omitted(self):
         def handler(query, params):
+            if "SELECT course_id, category, target_language, source_language" in query:
+                return {"fetchone": (1, "EN_TO_CN", "chinese", "english")}
             if "SELECT status FROM user_courses" in query:
                 return {"fetchone": ("active",)}
             return {}
@@ -166,6 +220,8 @@ class CourseNavigationAuthTests(SmokeTestCaseMixin, unittest.TestCase):
                 return {"fetchall": [(1, "Course", "general", "zh", "en", 1, 2)]}
             if "LEFT JOIN LATERAL" in query and "WHERE c.course_id = %s" in query:
                 return {"fetchone": (1, "Course", "general", "zh", "en", 1, 2)}
+            if "SELECT course_id, category, target_language, source_language" in query:
+                return {"fetchone": (1, "general", "zh", "en")}
             if "FROM lessons" in query and "WHERE course_id = %s" in query:
                 return {"fetchall": [(101, "Lesson 101", "第一课", "你好", "Hello")]}
             return {}

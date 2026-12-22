@@ -1,12 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import apiClient from '../../../api/apiClient';
 import { clearAuthStorage } from '../../../utils/authStorage';
 
 export default function useDeleteSection(userId, loginProvider) {
     const { t } = useTranslation();
     const navigate = useNavigate();
+    const queryClient = useQueryClient();
+    const redirectTimerRef = useRef(null);
 
     const [isDeleteOpen, setIsDeleteOpen] = useState(false);
     const [deleteConfirmText, setDeleteConfirmText] = useState('');
@@ -15,6 +18,10 @@ export default function useDeleteSection(userId, loginProvider) {
     const [deleteError, setDeleteError] = useState('');
     const [deleteSuccess, setDeleteSuccess] = useState('');
     const [isDeletingAccount, setIsDeletingAccount] = useState(false);
+
+    useEffect(() => () => {
+        if (redirectTimerRef.current) clearTimeout(redirectTimerRef.current);
+    }, []);
 
     const handleToggleDelete = () => {
         const nextOpen = !isDeleteOpen;
@@ -42,7 +49,8 @@ export default function useDeleteSection(userId, loginProvider) {
             });
             setDeleteSuccess(t('settings_delete_success'));
             clearAuthStorage();
-            setTimeout(() => navigate('/'), 1000);
+            queryClient.clear();
+            redirectTimerRef.current = setTimeout(() => navigate('/'), 1000);
         } catch (error) {
             setDeleteError(error.response?.data?.detail || t('settings_delete_failed'));
         } finally {

@@ -10,6 +10,10 @@ from config.env import get_env
 from database.connection import get_connection
 from database.utils import create_access_token, get_password_hash, verify_password
 from dependencies.auth import require_current_user_id, require_matching_user_id
+from services.billing.billing_service import (
+    grant_initial_trial,
+    record_trial_redemption_before_delete,
+)
 from services.auth.login_audit import (
     PASSWORD_PATTERN,
     _delete_expired_verification_code,
@@ -295,6 +299,7 @@ async def delete_account(
         if not verify_password(req.current_password, password_hash):
             raise HTTPException(status_code=400, detail="Current password is incorrect")
 
+    record_trial_redemption_before_delete(cur, user_id=user_id, email=email)
     cur.execute("DELETE FROM verification_codes WHERE email = %s", (email,))
     cur.execute("DELETE FROM users WHERE user_id::text = %s", (user_id,))
     db.commit()
@@ -340,7 +345,10 @@ async def verify(req: VerifyReq, request: Request, db=Depends(get_db)):
     cur.execute("SELECT code, created_at FROM verification_codes WHERE email = %s", (req.email,))
     row = cur.fetchone()
     _raise_if_verification_code_invalid(db, req.email, row, req.code, resolve_auth_email_lang(request=request))
-    cur.execute("UPDATE users SET is_active = TRUE WHERE email = %s", (req.email,))
+    cur.execute("UPDATE users SET is_active = TRUE WHERE email = %s RETURNING user_id", (req.email,))
+    activated = cur.fetchone()
+    if activated:
+        grant_initial_trial(cur, user_id=str(activated[0]), email=req.email)
     _delete_verification_code(db, req.email)
     db.commit()
     return {"status": "success"}
@@ -363,6 +371,7 @@ async def login(req: LoginReq, request: Request, db=Depends(get_db)):
     should_alert = is_unusual_login(recent_logs, login_context)
 
     record_login_event(db, user_id, provider, login_context)
+    grant_initial_trial(cur, user_id=user_id, email=user[2])
     db.commit()
 
     if should_alert:
@@ -445,9 +454,11 @@ async def google_auth(req: GoogleAuthReq, request: Request, db=Depends(get_db)):
         )
         user_id = str(cur.fetchone()[0])
         username = data.get("name", data["email"])
+        grant_initial_trial(cur, user_id=user_id, email=data["email"])
     else:
         user_id = str(user[0])
         username = data.get("name", data["email"])
+        grant_initial_trial(cur, user_id=user_id, email=data["email"])
 
     login_context = build_login_context(request)
     recent_logs = get_recent_successful_login_logs(db, user_id)
@@ -496,9 +507,11 @@ async def apple_auth(req: AppleAuthReq, request: Request, db=Depends(get_db)):
                 (username, email),
             )
             user_id = str(cur.fetchone()[0])
+            grant_initial_trial(cur, user_id=user_id, email=email)
         else:
             user_id = str(user[0])
             username = f"{req.firstName or ''} {req.lastName or ''}".strip() or email.split("@")[0]
+            grant_initial_trial(cur, user_id=user_id, email=email)
 
         login_context = build_login_context(request)
         recent_logs = get_recent_successful_login_logs(db, user_id)

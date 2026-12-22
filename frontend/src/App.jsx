@@ -5,6 +5,7 @@ import { preloadCoursePage } from './coursePageLoader';
 
 // 导入组件
 import Navbar from './components/Navbar';
+import PaywallModal from './components/PaywallModal';
 import AppErrorBoundary from './components/AppErrorBoundary';
 import { getValidToken } from './utils/authStorage';
 
@@ -24,6 +25,7 @@ const CourseFoundationPage = lazy(() => import('./pages/CourseFoundationPage'));
 const CourseSlugPage = lazy(() => import('./pages/CourseSlugPage'));
 const CourseStudySlugPage = lazy(() => import('./pages/CourseStudySlugPage'));
 const LegacyFoundationRedirect = lazy(() => import('./pages/LegacyFoundationRedirect'));
+const Pricing = lazy(() => import('./pages/Pricing'));
 
 const CoursePage = lazy(preloadCoursePage);
 
@@ -47,12 +49,14 @@ function App() {
   return (
     <Router>
       {/* 核心改动：Navbar 放在这里，它将出现在每一个页面顶部 */}
-      <Navbar /> 
+      <Navbar />
+      <PaywallModal />
 
       <AppErrorBoundary>
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/pricing" element={<Pricing />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/register" element={<Auth />} />
             <Route path="/login" element={<Auth />} />

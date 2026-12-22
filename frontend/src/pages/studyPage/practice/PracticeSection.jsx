@@ -383,15 +383,12 @@ export default function PracticeSection({ questions, isReview, onAllDone, course
         : secondaryButtonClass;
 
     return (
-        <AnimatePresence mode="wait">
-            <motion.div
-                key={`practice-${i18n.language}`}
-                variants={staggerContainer}
-                initial="hidden"
-                animate="show"
-                exit={{ opacity: 0, y: -10, transition: { duration: 0.18 } }}
-                className="max-w-5xl mx-auto px-6 pt-14 pb-0"
-            >
+        <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="show"
+            className="max-w-5xl mx-auto px-6 pt-14 pb-0"
+        >
                 <motion.div variants={fadeInUp} initial="hidden" animate="show" className="mb-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
                     <div className="flex items-center gap-2.5">
                         <Sparkles className={`${qTheme.sparkle} shrink-0`} size={24} />
@@ -532,7 +529,6 @@ export default function PracticeSection({ questions, isReview, onAllDone, course
                         )}
                     </AnimatePresence>
                 </motion.div>
-            </motion.div>
-        </AnimatePresence>
+        </motion.div>
     );
 }

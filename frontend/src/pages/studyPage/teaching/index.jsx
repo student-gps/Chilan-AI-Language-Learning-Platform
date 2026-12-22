@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -189,15 +189,12 @@ export default function TeachingSection({
     };
 
     return (
-        <AnimatePresence mode="wait">
-            <motion.div
-                key={`teaching-${i18n.language}`}
-                variants={staggerContainer}
-                initial="hidden"
-                animate="show"
-                exit={{ opacity: 0, y: -10, transition: { duration: 0.18 } }}
+        <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            animate="show"
             className="mx-auto max-w-5xl px-5 pt-16 md:px-6"
-            >
+        >
                 <motion.div variants={fadeInUp} initial="hidden" animate="show" className="mb-4 flex items-center gap-3">
                     <span className={`rounded-full px-3 py-1 text-[10px] font-black uppercase tracking-widest ${languageMeta.badgeClass}`}>
                         {t('teaching_new_unit')}
@@ -436,7 +433,6 @@ export default function TeachingSection({
                         <ArrowLeft size={16} /> {t('teaching_back_to_course')}
                     </button>
                 )}
-            </motion.div>
-        </AnimatePresence>
+        </motion.div>
     );
 }

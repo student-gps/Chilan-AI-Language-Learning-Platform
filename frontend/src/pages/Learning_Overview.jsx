@@ -32,7 +32,7 @@ export default function Learning_Overview() {
     });
 
     return (
-        <div className="min-h-screen bg-slate-50 p-8 font-sans">
+        <div className="min-h-screen bg-slate-50 px-8 pb-12 pt-24 font-sans">
             <div className="max-w-5xl mx-auto">
                 {/* 返回教室，而不是首页 */}
                 <Link

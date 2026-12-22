@@ -25,12 +25,12 @@ export default function usePasswordSettings(userId) {
         different: currentPassword !== '' && newPassword !== '' && currentPassword !== newPassword,
     };
 
-    const resetPasswordForm = () => {
+    const resetPasswordForm = (preserveSuccess = false) => {
         setCurrentPassword('');
         setNewPassword('');
         setConfirmPassword('');
         setPasswordError('');
-        setPasswordSuccess('');
+        if (!preserveSuccess) setPasswordSuccess('');
         setShowCurrentPassword(false);
         setShowNewPassword(false);
         setShowConfirmPassword(false);
@@ -67,8 +67,8 @@ export default function usePasswordSettings(userId) {
                 current_password: currentPassword,
                 new_password: newPassword,
             });
+            resetPasswordForm(true);
             setPasswordSuccess(t('settings_password_updated'));
-            resetPasswordForm();
             setIsEditingPassword(false);
         } catch (error) {
             setPasswordError(error.response?.data?.detail || t('settings_password_update_failed'));

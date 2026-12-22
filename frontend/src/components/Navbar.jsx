@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     User, Globe, ChevronDown, CheckCircle2, Search,
-    LogOut, Settings, LayoutDashboard, GraduationCap
+    LogOut, Settings, LayoutDashboard, GraduationCap, CreditCard
 } from 'lucide-react';
 import { clearAuthStorage, getAuthState } from '../utils/authStorage';
 import {
@@ -40,7 +40,7 @@ export default function Navbar() {
     const languageButtonRef = useRef(null);
     const languageSearchRef = useRef(null);
     const userRef = useRef(null);
-    const timerRef = useRef(null);
+    const userButtonRef = useRef(null);
 
     useEffect(() => {
         const authState = getAuthState();
@@ -70,18 +70,6 @@ export default function Navbar() {
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
 
-    const resetTimer = () => {
-        if (timerRef.current) clearTimeout(timerRef.current);
-        if (isUserMenuOpen || isLangOpen) {
-            timerRef.current = setTimeout(() => {
-                setIsUserMenuOpen(false);
-                setIsLangOpen(false);
-                setLanguageQuery('');
-            }, 3000);
-        }
-    };
-    const clearTimer = () => { if (timerRef.current) clearTimeout(timerRef.current); };
-
     // 悬停教室入口时预加载数据，让用户点进去时感觉近乎瞬间
     const handleClassroomPrefetch = () => {
         if (!userId) return;
@@ -92,7 +80,11 @@ export default function Navbar() {
 
     const handleLogout = () => {
         clearAuthStorage();
+        queryClient.clear();
+        setIsUserMenuOpen(false);
         setIsLoggedIn(false);
+        setUserEmail('');
+        setUserId(null);
         navigate('/');
     };
 
@@ -120,17 +112,25 @@ export default function Navbar() {
     };
 
     useEffect(() => {
-        const handleLanguageMenuKeyDown = (event) => {
-            if (!isLangOpen || event.key !== 'Escape') return;
-            event.preventDefault();
-            setIsLangOpen(false);
-            setLanguageQuery('');
-            languageButtonRef.current?.focus();
+        const handleMenuKeyDown = (event) => {
+            if (event.key !== 'Escape') return;
+            if (isLangOpen) {
+                event.preventDefault();
+                setIsLangOpen(false);
+                setLanguageQuery('');
+                languageButtonRef.current?.focus();
+                return;
+            }
+            if (isUserMenuOpen) {
+                event.preventDefault();
+                setIsUserMenuOpen(false);
+                userButtonRef.current?.focus();
+            }
         };
 
-        document.addEventListener('keydown', handleLanguageMenuKeyDown);
-        return () => document.removeEventListener('keydown', handleLanguageMenuKeyDown);
-    }, [isLangOpen]);
+        document.addEventListener('keydown', handleMenuKeyDown);
+        return () => document.removeEventListener('keydown', handleMenuKeyDown);
+    }, [isLangOpen, isUserMenuOpen]);
 
     // 🌟 核心：引入统一的动画变体配置
     const staggerContainer = {
@@ -151,9 +151,7 @@ export default function Navbar() {
                 CHILAN <span className="text-slate-400 font-light text-xl italic font-serif">LRS</span>
             </Link>
 
-            {/* 🌟 核心魔法：使用 motion.div 包裹右侧功能区，并绑定 key={i18n.language} */}
             <motion.div 
-                key={i18n.language} 
                 variants={staggerContainer}
                 initial="hidden"
                 animate="show"
@@ -239,54 +237,82 @@ export default function Navbar() {
 
                 {/* --- 账户/登录模块 --- */}
                 {isLoggedIn ? (
-                    // 🌟 给子元素加上 variants={fadeInUp}
-                    <motion.div variants={fadeInUp} className="relative" ref={userRef} onMouseMove={resetTimer} onMouseLeave={clearTimer}>
-                        <button 
-                            onClick={() => setIsUserMenuOpen(!isUserMenuOpen)} 
-                            className="flex items-center gap-3 pl-3 pr-2 py-1.5 bg-slate-50 hover:bg-white rounded-2xl transition-all border border-slate-200 shadow-sm group"
+                    <motion.div variants={fadeInUp} className="relative" ref={userRef}>
+                        <button
+                            ref={userButtonRef}
+                            type="button"
+                            onClick={() => setIsUserMenuOpen((isOpen) => !isOpen)}
+                            aria-haspopup="menu"
+                            aria-expanded={isUserMenuOpen}
+                            aria-controls="profile-menu"
+                            className="flex items-center gap-2.5 pl-3 pr-2 py-1.5 bg-slate-50 hover:bg-white rounded-xl transition-all border border-slate-200 shadow-sm group"
                         >
-                            <span className="text-sm font-bold text-slate-700 px-1 hidden sm:inline">{t('nav_profile')}</span>
-                            <div className="w-8 h-8 bg-gradient-to-tr from-blue-600 to-indigo-500 rounded-xl flex items-center justify-center text-white shadow-lg shadow-blue-100 group-hover:scale-105 transition-transform">
-                                <User size={18} />
+                            <span className="text-sm font-bold text-slate-700 px-0.5 hidden sm:inline">{t('nav_profile')}</span>
+                            <div className="w-8 h-8 bg-slate-900 group-hover:bg-blue-600 rounded-lg flex items-center justify-center text-white transition-colors">
+                                <User size={16} />
                             </div>
                         </button>
 
                         <AnimatePresence>
                             {isUserMenuOpen && (
-                                <motion.div 
-                                    initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                                <motion.div
+                                    id="profile-menu"
+                                    role="menu"
+                                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
                                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                                    exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                                    className="absolute right-0 mt-3 w-60 bg-white border border-slate-100 rounded-[2rem] shadow-2xl py-3 z-50 overflow-hidden"
+                                    exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                                    transition={{ duration: 0.15 }}
+                                    className="absolute right-0 mt-2 w-60 bg-white border border-slate-200 rounded-2xl shadow-xl py-1.5 z-50 overflow-hidden origin-top-right"
                                 >
-                                    <div className="px-6 py-4 mb-2 bg-slate-50/50 border-b border-slate-50">
-                                        <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">{t('nav_account_title')}</p>
-                                        <p className="text-sm font-bold text-slate-800 truncate">{userEmail}</p>
+                                    <div className="px-4 py-3 mb-1 border-b border-slate-100">
+                                        <p className="text-[11px] font-bold text-slate-400">{t('nav_account_title')}</p>
+                                        {userEmail ? (
+                                            <p className="mt-0.5 text-sm font-bold text-slate-800 truncate">{userEmail}</p>
+                                        ) : null}
                                     </div>
-                                    
-                                    <Link to="/overview" className="flex items-center gap-3 px-6 py-3.5 text-sm font-bold text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">
-                                        <LayoutDashboard size={18} className="text-blue-500" /> {t('nav_overview')}
-                                    </Link>
 
                                     <Link
                                         to="/classroom"
+                                        role="menuitem"
                                         onMouseEnter={handleClassroomPrefetch}
-                                        className="flex items-center gap-3 px-6 py-3.5 text-sm font-bold text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                                        className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors"
                                     >
-                                        <GraduationCap size={18} className="text-blue-500" /> {t('classroom_title')}
-                                    </Link>
-                                    
-                                    <Link to="/settings" className="flex items-center gap-3 px-6 py-3.5 text-sm font-bold text-slate-600 hover:bg-blue-50 hover:text-blue-600 transition-colors">
-                                        <Settings size={18} /> {t('nav_settings')}
+                                        <GraduationCap size={17} className="text-slate-400" /> {t('classroom_title')}
                                     </Link>
 
-                                    <div className="h-px bg-slate-50 my-1 mx-4"></div>
+                                    <Link
+                                        to="/overview"
+                                        role="menuitem"
+                                        className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors"
+                                    >
+                                        <LayoutDashboard size={17} className="text-slate-400" /> {t('nav_overview')}
+                                    </Link>
 
-                                    <button 
+                                    <Link
+                                        to="/settings"
+                                        role="menuitem"
+                                        className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors"
+                                    >
+                                        <Settings size={17} className="text-slate-400" /> {t('nav_settings')}
+                                    </Link>
+
+                                    <Link
+                                        to="/pricing"
+                                        role="menuitem"
+                                        className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-blue-600 transition-colors"
+                                    >
+                                        <CreditCard size={17} className="text-slate-400" /> {t('nav_billing')}
+                                    </Link>
+
+                                    <div className="h-px bg-slate-100 my-1.5 mx-3"></div>
+
+                                    <button
+                                        type="button"
+                                        role="menuitem"
                                         onClick={handleLogout}
-                                        className="w-full flex items-center gap-3 px-6 py-4 text-sm font-bold text-red-500 hover:bg-red-50 transition-colors text-left"
+                                        className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-red-600 hover:bg-red-50 transition-colors text-left"
                                     >
-                                        <LogOut size={18} /> {t('nav_logout')}
+                                        <LogOut size={17} /> {t('nav_logout')}
                                     </button>
                                 </motion.div>
                             )}

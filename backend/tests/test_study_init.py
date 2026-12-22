@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
 from .test_helpers import FakeConnection, SmokeTestCaseMixin, init_flow_service
@@ -27,6 +28,15 @@ class StudyInitSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
                         "last_completed_lesson_id": 100,
                         "viewed_lesson_id": 0,
                         "practice_question_index": 1,
+                    }
+                }
+            if "FROM user_subscriptions" in query:
+                return {
+                    "fetchone": {
+                        "user_id": USER_ID,
+                        "status": "trialing",
+                        "plan_code": "annual_12_usd",
+                        "trial_ends_at": datetime.now(timezone.utc) + timedelta(days=10),
                     }
                 }
             if "JOIN user_progress_of_language_items p" in query:
@@ -98,6 +108,17 @@ class StudyInitSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
 
     def test_practice_items_use_one_query_and_keep_resume_index(self):
         def handler(query, params):
+            if "SELECT course_id, category, target_language, source_language" in query:
+                return {"fetchone": {"course_id": 1, "category": "EN_TO_CN", "target_language": "chinese", "source_language": "english"}}
+            if "FROM user_subscriptions" in query:
+                return {
+                    "fetchone": {
+                        "user_id": "u-1",
+                        "status": "trialing",
+                        "plan_code": "annual_12_usd",
+                        "trial_ends_at": datetime.now(timezone.utc) + timedelta(days=10),
+                    }
+                }
             if "FROM user_courses" in query:
                 return {"fetchone": (1,)}
             if "SELECT 1" in query and "FROM lessons" in query:
@@ -138,7 +159,7 @@ class StudyInitSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
         with patch.object(init_flow_service, "get_connection", return_value=fake_db):
             result = init_flow_service.load_lesson_practice_items("u-1", 1, 101)
 
-        self.assertEqual(len(fake_db.executed_queries), 3)
+        self.assertEqual(len(fake_db.executed_queries), 5)
         query, params = fake_db.executed_queries[-1]
         self.assertIn("WITH progress AS", query)
         self.assertIn("ORDER BY item.question_id ASC, item.item_id ASC", query)

@@ -118,7 +118,7 @@ export default function CoursePage({ resolvedCourseId = null, resolvedCourse = n
         : coursesCacheState?.dataUpdatedAt;
 
     // ── 服务端数据：课程信息优先复用教室页缓存，课时与报名状态独立刷新 ─────────
-    const { data: course = initialCourse, isLoading: isCourseLoading } = useQuery({
+    const { data: course = initialCourse, isLoading: isCourseLoading, isError: isCourseError } = useQuery({
         ...courseQuery(courseId),
         initialData: initialCourse,
         initialDataUpdatedAt: initialCourseUpdatedAt,
@@ -166,6 +166,23 @@ export default function CoursePage({ resolvedCourseId = null, resolvedCourse = n
             <div className="min-h-screen flex items-center justify-center bg-slate-50">
                 <Loader2 className="animate-spin w-10 h-10 text-blue-500" />
             </div>
+        );
+    }
+
+    if (isCourseError || !course) {
+        return (
+            <main className="flex min-h-screen items-center justify-center bg-slate-50 px-6 pt-16">
+                <section className="rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+                    <h1 className="text-2xl font-black text-slate-900">Course not found</h1>
+                    <p className="mt-3 text-sm font-medium text-slate-500">This course is unavailable or no longer exists.</p>
+                    <button
+                        onClick={() => navigate('/classroom')}
+                        className="mt-6 rounded-2xl bg-slate-900 px-5 py-3 text-sm font-black text-white transition hover:bg-blue-600"
+                    >
+                        {t('course_back')}
+                    </button>
+                </section>
+            </main>
         );
     }
 

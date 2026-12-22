@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from config.env import get_env
 from database.connection import get_connection
 from dependencies.db import get_db
-from routers import auth, courses, dashboard, dev_tools, media, study
+from routers import auth, billing, courses, dashboard, dev_tools, media, study
 from services.media_pipeline_registry import get_media_pipeline, list_media_pipelines
 from services.storage.media_storage import get_media_storage as _get_media_storage
 
@@ -76,6 +76,7 @@ app.add_middleware(
 
 # Mount domain routers
 app.include_router(auth.router)
+app.include_router(billing.router)
 app.include_router(study.router)
 app.include_router(media.router)
 app.include_router(dev_tools.router)

@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 
 from .test_helpers import FakeConnection, FakeEvaluatorService, FakeScheduler, SmokeTestCaseMixin, study
@@ -17,6 +18,15 @@ class StudyEvaluateSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
         def handler(query, params):
             if "FROM user_courses" in query:
                 return {"fetchone": (1,)}
+            if "FROM user_subscriptions" in query:
+                return {
+                    "fetchone": {
+                        "user_id": USER_ID,
+                        "status": "trialing",
+                        "plan_code": "annual_12_usd",
+                        "trial_ends_at": datetime.now(timezone.utc) + timedelta(days=10),
+                    }
+                }
             if "SELECT q.item_id as item_pk" in query:
                 return {
                     "fetchone": {
@@ -28,6 +38,8 @@ class StudyEvaluateSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
                         "original_text": "你好",
                         "standard_answers": ["bonjour"],
                         "item_metadata": {},
+                        "course_category": "FR_TO_CN",
+                        "course_target_language": "chinese",
                         "course_support_language": "french",
                         "stability": 0.6,
                         "difficulty": 4.0,
@@ -75,6 +87,15 @@ class StudyEvaluateSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
         def handler(query, params):
             if "FROM user_courses" in query:
                 return {"fetchone": (1,)}
+            if "FROM user_subscriptions" in query:
+                return {
+                    "fetchone": {
+                        "user_id": USER_ID,
+                        "status": "trialing",
+                        "plan_code": "annual_12_usd",
+                        "trial_ends_at": datetime.now(timezone.utc) + timedelta(days=10),
+                    }
+                }
             if "SELECT q.item_id as item_pk" in query:
                 return {
                     "fetchone": {
@@ -86,6 +107,8 @@ class StudyEvaluateSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
                         "original_text": "王朋",
                         "standard_answers": ["Wang Peng"],
                         "item_metadata": {},
+                        "course_category": "EN_TO_CN",
+                        "course_target_language": "chinese",
                         "course_support_language": "english",
                         "stability": 0.6,
                         "difficulty": 4.0,
@@ -136,6 +159,15 @@ class StudyEvaluateSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
         def handler(query, params):
             if "FROM user_courses" in query:
                 return {"fetchone": (1,)}
+            if "FROM user_subscriptions" in query:
+                return {
+                    "fetchone": {
+                        "user_id": USER_ID,
+                        "status": "trialing",
+                        "plan_code": "annual_12_usd",
+                        "trial_ends_at": datetime.now(timezone.utc) + timedelta(days=10),
+                    }
+                }
             if "SELECT q.item_id as item_pk" in query:
                 return {
                     "fetchone": {
@@ -151,6 +183,8 @@ class StudyEvaluateSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
                             "answer_language": "en",
                             "feedback_language": "zh",
                         },
+                        "course_category": "EN_TO_CN",
+                        "course_target_language": "chinese",
                         "course_support_language": "english",
                         "stability": 0.6,
                         "difficulty": 4.0,
@@ -185,6 +219,15 @@ class StudyEvaluateSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
         def handler(query, params):
             if "FROM user_courses" in query:
                 return {"fetchone": (1,)}
+            if "FROM user_subscriptions" in query:
+                return {
+                    "fetchone": {
+                        "user_id": USER_ID,
+                        "status": "trialing",
+                        "plan_code": "annual_12_usd",
+                        "trial_ends_at": datetime.now(timezone.utc) + timedelta(days=10),
+                    }
+                }
             if "SELECT q.item_id as item_pk" in query:
                 return {
                     "fetchone": {
@@ -196,6 +239,8 @@ class StudyEvaluateSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
                         "original_text": "好",
                         "standard_answers": ["bien, bon, agréable, d'accord, c'est convenu"],
                         "item_metadata": {},
+                        "course_category": "FR_TO_CN",
+                        "course_target_language": "chinese",
                         "course_support_language": "français",
                         "stability": 0.6,
                         "difficulty": 4.0,

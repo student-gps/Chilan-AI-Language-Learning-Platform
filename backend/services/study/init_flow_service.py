@@ -5,12 +5,18 @@ from collections import OrderedDict
 from pathlib import Path
 from typing import Any, Dict
 
+from fastapi import HTTPException
 from psycopg2.extras import RealDictCursor
 
 from database.connection import get_connection
+from services.billing.billing_service import assert_active_study_access, get_user_access_snapshot
 from services.course_enrollment_service import ACTIVE_COURSE_STATUS
-from services.course_registry import public_course_definition
-from services.study.access_service import assert_active_course_enrollment, assert_lesson_belongs_to_course
+from services.course_registry import is_course_family_enabled, public_course_definition
+from services.study.access_service import (
+    assert_active_course_enrollment,
+    assert_course_enabled,
+    assert_lesson_belongs_to_course,
+)
 
 
 PRACTICE_METADATA_FIELDS = {
@@ -327,6 +333,7 @@ def _build_teaching_response(
     new_questions: list | None = None,
     practice_deferred: bool = False,
     cos_media_storage=None,
+    billing_status: Dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
     next_lesson_id = lesson_row["lesson_id"]
     lesson_metadata = lesson_row.get("lesson_metadata") or {}
@@ -360,6 +367,7 @@ def _build_teaching_response(
             "course_info": course_info,
             "is_course_enrolled": is_course_enrolled,
             "capabilities": _study_capabilities(can_practice),
+            "billing_status": billing_status,
             "lesson_content": {
                 "pipeline_id": lesson_metadata.get("pipeline_id") or lesson_metadata.get("course_slug"),
                 "target_language": lesson_metadata.get("target_language") or (course_info or {}).get("target_language"),
@@ -386,8 +394,10 @@ def load_lesson_practice_items(user_id: str, course_id: int, lesson_id: int) -> 
     try:
         conn = get_connection()
         cur = conn.cursor(cursor_factory=RealDictCursor)
+        assert_course_enabled(cur, course_id=course_id)
         assert_lesson_belongs_to_course(cur, course_id=course_id, lesson_id=lesson_id)
         assert_active_course_enrollment(cur, user_id=user_id, course_id=course_id)
+        assert_active_study_access(cur, user_id=user_id)
         cur.execute(
             """
             WITH progress AS (
@@ -562,7 +572,13 @@ def init_study_flow(
             user_id=user_id,
             course_id=course_id,
         )
-        can_practice = is_course_enrolled
+        if course_info and not is_course_family_enabled(course_info["course_family"]):
+            raise HTTPException(status_code=404, detail="Course not found")
+        billing_status = get_user_access_snapshot(cur, user_id=user_id)
+        has_billing_access = bool(billing_status.get("has_access", True)) or not bool(
+            billing_status.get("billing_enforced", True)
+        )
+        can_practice = is_course_enrolled and has_billing_access
         if lesson_id is not None:
             assert_lesson_belongs_to_course(cur, course_id=course_id, lesson_id=lesson_id)
         if not is_course_enrolled and (lesson_id is None or not prefer_local_content):
@@ -571,8 +587,8 @@ def init_study_flow(
                 "message": "请先将课程添加到学习列表。",
             }
 
-        # 指定 lesson_id 时跳过 FSRS 复习队列，直接加载该课
-        if lesson_id is None:
+        # 指定 lesson_id 或试用期已过时跳过 FSRS 复习队列，直接加载课文浏览（软付费墙）
+        if lesson_id is None and can_practice:
             cur.execute(
                 """
                 SELECT
@@ -602,6 +618,7 @@ def init_study_flow(
                     "data": {
                         "pending_items": [serialize_practice_item(question) for question in due_questions],
                         "capabilities": _study_capabilities(True),
+                        "billing_status": billing_status,
                     },
                 }
 
@@ -663,4 +680,5 @@ def init_study_flow(
         new_questions=new_questions,
         practice_deferred=practice_deferred,
         cos_media_storage=cos_media_storage,
+        billing_status=billing_status,
     )

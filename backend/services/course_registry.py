@@ -9,6 +9,40 @@ from __future__ import annotations
 
 from typing import Any
 
+from config.env import get_env
+
+
+DEFAULT_ENABLED_COURSE_FAMILIES = ("integrated_chinese",)
+
+
+def get_enabled_course_families() -> frozenset[str]:
+    """Return enabled public course families controlled via APP_ENABLED_COURSE_FAMILIES."""
+    raw = get_env("APP_ENABLED_COURSE_FAMILIES", default="")
+    if not raw:
+        return frozenset(DEFAULT_ENABLED_COURSE_FAMILIES)
+    families = {item.strip().lower() for item in raw.split(",") if item.strip()}
+    return frozenset(families or DEFAULT_ENABLED_COURSE_FAMILIES)
+
+
+def is_course_family_enabled(course_family: str | None) -> bool:
+    return str(course_family or "").strip().lower() in get_enabled_course_families()
+
+
+def is_course_enabled(
+    *,
+    course_id: Any,
+    category: Any = "",
+    target_language: Any = "",
+    source_language: Any = "",
+) -> bool:
+    definition = public_course_definition(
+        course_id=course_id,
+        category=category,
+        target_language=target_language,
+        source_language=source_language,
+    )
+    return is_course_family_enabled(definition["course_family"])
+
 
 _LANGUAGE_CODE_BY_CATEGORY = {
     "AR": "ar",

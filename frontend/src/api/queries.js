@@ -15,6 +15,8 @@ export const queryKeys = {
   lessons:        (courseId)   => ['lessons', String(courseId)],
   myCourses:      (userId)     => ['my-courses', String(userId)],
   classroomStats: (userId)     => ['classroom-stats', String(userId)],
+  billingStatus:  (userId)     => ['billing-status', String(userId || 'anon')],
+  billingPlans:   ()           => ['billing-plans'],
 };
 
 // ─── 查询定义对象（直接传给 useQuery）────────────────────────────────────────
@@ -77,4 +79,17 @@ export const classroomStatsQuery = (userId) => ({
   queryFn:  () => apiClient.get(`/classroom/stats/${userId}`).then(r => r.data),
   staleTime: 30 * 1000,         // 30 秒：今日数据实时性强
   enabled:  Boolean(userId),
+});
+
+export const billingStatusQuery = (enabled = true, userId = 'me') => ({
+  queryKey: queryKeys.billingStatus(userId),
+  queryFn:  () => apiClient.get('/billing/status').then(r => r.data),
+  staleTime: 60 * 1000,
+  enabled:  Boolean(enabled),
+});
+
+export const billingPlansQuery = () => ({
+  queryKey: queryKeys.billingPlans(),
+  queryFn:  () => apiClient.get('/billing/plans').then(r => r.data),
+  staleTime: 10 * 60 * 1000,
 });

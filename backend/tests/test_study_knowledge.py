@@ -85,6 +85,8 @@ class StudyKnowledgeSmokeTests(SmokeTestCaseMixin, unittest.TestCase):
                         },
                     }
                 }
+            if "SELECT course_id, category, target_language, source_language" in query:
+                return {"fetchone": {"course_id": 99, "category": "EN_TO_CN", "target_language": "chinese", "source_language": "english"}}
             if "FROM user_courses" in query:
                 return {"fetchone": (1,)}
             if "FROM vocabulary_knowledge" in query:

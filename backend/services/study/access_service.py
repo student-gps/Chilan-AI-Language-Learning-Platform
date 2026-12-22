@@ -3,6 +3,37 @@ from typing import Any
 from fastapi import HTTPException
 
 from services.course_enrollment_service import ACTIVE_COURSE_STATUS
+from services.course_registry import is_course_enabled
+
+
+def assert_course_enabled(cur, *, course_id: int) -> None:
+    cur.execute(
+        """
+        SELECT course_id, category, target_language, source_language
+        FROM courses
+        WHERE course_id = %s
+        """,
+        (course_id,),
+    )
+    row = cur.fetchone()
+    if not row:
+        raise HTTPException(status_code=404, detail="Course not found")
+    if isinstance(row, dict):
+        enabled = is_course_enabled(
+            course_id=row["course_id"],
+            category=row.get("category") or "",
+            target_language=row.get("target_language") or "",
+            source_language=row.get("source_language") or "",
+        )
+    else:
+        enabled = is_course_enabled(
+            course_id=row[0],
+            category=row[1] or "",
+            target_language=row[2] or "",
+            source_language=row[3] or "",
+        )
+    if not enabled:
+        raise HTTPException(status_code=404, detail="Course not found")
 
 
 def assert_lesson_belongs_to_course(cur, *, course_id: int, lesson_id: int) -> None:

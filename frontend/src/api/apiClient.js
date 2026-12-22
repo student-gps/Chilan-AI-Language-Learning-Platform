@@ -55,11 +55,22 @@ apiClient.interceptors.response.use(
       clearAuthStorage();
       window.location.href = '/auth';
     }
+    if (error.response?.status === 402 && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('chilan:paywall', {
+        detail: error.response?.data?.detail || null,
+      }));
+    }
     return Promise.reject(error);
   }
 );
 
 export const evaluateStudyAnswer = (payload) => apiClient.post('/study/evaluate', payload);
+
+export const startBillingCheckout = (currency = null) => apiClient
+  .post('/billing/checkout', currency ? { currency } : {})
+  .then((res) => res.data);
+
+export const openBillingPortal = () => apiClient.post('/billing/portal').then((res) => res.data);
 
 export const renewLessonAudioUrl = ({ courseId, lessonId, assetRef }) => apiClient.post(
   '/study/media/audio-url',

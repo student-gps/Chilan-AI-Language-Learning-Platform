@@ -6,20 +6,27 @@ import {
     Brain, Zap, BarChart3, ChevronRight, BookOpen, Coins, Users
 } from 'lucide-react';
 import { getAuthState } from '../utils/authStorage';
-import { useQueryClient } from '@tanstack/react-query';
-import { coursesQuery, myCoursesQuery, classroomStatsQuery } from '../api/queries';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { billingStatusQuery, coursesQuery, myCoursesQuery, classroomStatsQuery } from '../api/queries';
+import { formatCountdownText, useRemainingCountdown } from '../components/SubscriptionStatusBar';
 
 export default function Home() {
     const { t, i18n } = useTranslation();
     const location = useLocation();
     const queryClient = useQueryClient();
-    const [isLoggedIn, setIsLoggedIn] = useState(false);
-    const [userId, setUserId] = useState(null);
+    const [authState, setAuthState] = useState(() => getAuthState());
+    const { isLoggedIn, userId } = authState;
+
+    const { data: billingStatus } = useQuery(billingStatusQuery(Boolean(isLoggedIn && userId), userId));
+    const billingTargetIso = billingStatus?.access_expires_at
+        || (billingStatus?.is_subscribed ? billingStatus?.current_period_end : billingStatus?.trial_ends_at)
+        || null;
+    const billingCountdown = useRemainingCountdown(billingTargetIso);
+    const billingCountdownText = formatCountdownText(billingCountdown, t('billing_day_short'));
+    const priceDisplay = `${billingStatus?.amount_label || '€12'} / ${t('billing_year')}`;
 
     useEffect(() => {
-        const authState = getAuthState();
-        setIsLoggedIn(authState.isLoggedIn);
-        setUserId(authState.userId || null);
+        setAuthState(getAuthState());
     }, [location]);
 
     const handleClassroomPrefetch = () => {
@@ -44,7 +51,7 @@ export default function Home() {
             {/* 导航栏已通过 App.jsx 全局加载，此处不再重复 */}
 
             {/* Hero Section */}
-            <motion.section key={`hero-${i18n.language}`} variants={staggerContainer} initial="hidden" animate="show" className="max-w-6xl mx-auto pt-20 md:pt-32 pb-32 px-6 text-center">
+            <motion.section variants={staggerContainer} initial="hidden" animate="show" className="max-w-6xl mx-auto pt-20 md:pt-32 pb-32 px-6 text-center">
                 <motion.div variants={fadeInUp} className="inline-flex items-center px-4 py-1.5 mb-8 text-sm font-semibold text-blue-700 bg-blue-50 rounded-full ring-1 ring-inset ring-blue-700/10 uppercase tracking-widest font-mono">
                     {t('hero_badge')}
                 </motion.div>
@@ -69,11 +76,37 @@ export default function Home() {
                         {t('hero_btn_more')}
                     </a>
                 </motion.div>
+
+                <motion.div variants={fadeInUp} className="mt-7 space-y-1 text-sm text-slate-500">
+                    <p>
+                        <Link to="/pricing" className="hover:text-slate-700 transition-colors">
+                            {t('billing_page_title_prefix')} {priceDisplay}
+                        </Link>
+                    </p>
+                    {isLoggedIn && billingStatus && (
+                        <p className="text-slate-400">
+                            {billingStatus.is_subscribed
+                                ? (billingCountdownText
+                                    ? `${t('billing_balance_label')} ${billingCountdownText}`
+                                    : t('billing_status_subscribed'))
+                                : billingStatus.is_trial_active
+                                    ? (billingCountdownText
+                                        ? `${t('billing_trial_countdown_label')} ${billingCountdownText}`
+                                        : t('billing_status_trialing', { days: billingStatus.trial_days_remaining }))
+                                    : t('billing_status_expired')}
+                            {billingStatus.is_subscribed && billingStatus.current_period_end && (
+                                <> · {billingStatus.cancel_at_period_end
+                                    ? t('billing_ends_on', { date: new Date(billingStatus.current_period_end).toLocaleDateString(i18n.resolvedLanguage || undefined) })
+                                    : t('billing_renews_on', { date: new Date(billingStatus.current_period_end).toLocaleDateString(i18n.resolvedLanguage || undefined) })}</>
+                            )}
+                        </p>
+                    )}
+                </motion.div>
             </motion.section>
 
             {/* 特性展示区 */}
             <section id="features" className="py-24 bg-white border-t border-slate-100">
-                <motion.div key={`features-${i18n.language}`} variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }} className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+                <motion.div variants={staggerContainer} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }} className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
                     <FeatureCard icon={<Brain size={30} />} title={t('feat_1_title')} desc={t('feat_1_desc')} color="blue" />
                     <FeatureCard icon={<Zap size={30} />} title={t('feat_2_title')} desc={t('feat_2_desc')} color="indigo" />
                     <FeatureCard icon={<BarChart3 size={30} />} title={t('feat_3_title')} desc={t('feat_3_desc')} color="emerald" />

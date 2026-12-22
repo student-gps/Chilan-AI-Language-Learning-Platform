@@ -16,10 +16,13 @@ from dependencies.auth import (
     require_dev_endpoints_enabled,
     require_matching_user_id,
 )
+from services.billing.billing_service import assert_active_study_access
+from services.course_registry import is_course_enabled
 from services.speech import ASRService
 from services.storage.media_storage import get_media_storage
 from services.study.access_service import (
     assert_active_course_enrollment,
+    assert_course_enabled,
     assert_lesson_belongs_to_course,
     get_item_course_context,
     get_lesson_audio_asset,
@@ -264,7 +267,9 @@ async def transcribe_speech(
         conn = get_connection()
         cur = conn.cursor(cursor_factory=RealDictCursor)
         item = get_item_course_context(cur, item_id=item_id)
+        assert_course_enabled(cur, course_id=item["course_id"])
         assert_active_course_enrollment(cur, user_id=current_user_id, course_id=item["course_id"])
+        assert_active_study_access(cur, user_id=current_user_id)
     finally:
         if conn:
             conn.close()
@@ -340,7 +345,10 @@ async def evaluate_answer(
         cur.execute("""
             SELECT q.item_id as item_pk, q.question_id, q.course_id, q.lesson_id,
                    q.question_type, q.original_text, q.standard_answers,
-                   q.metadata as item_metadata, c.source_language as course_support_language,
+                   q.metadata as item_metadata,
+                   c.category as course_category,
+                   c.target_language as course_target_language,
+                   c.source_language as course_support_language,
                    p.stability, p.difficulty, p.recent_history, p.state
             FROM language_items q
             JOIN courses c ON c.course_id = q.course_id
@@ -351,7 +359,15 @@ async def evaluate_answer(
         base_info = cur.fetchone()
         if not base_info:
             raise HTTPException(status_code=404, detail="题目不存在")
+        if not is_course_enabled(
+            course_id=base_info["course_id"],
+            category=base_info.get("course_category") or "",
+            target_language=base_info.get("course_target_language") or "",
+            source_language=base_info.get("course_support_language") or "",
+        ):
+            raise HTTPException(status_code=404, detail="Course not found")
         assert_active_course_enrollment(cur, user_id=current_user_id, course_id=base_info["course_id"])
+        assert_active_study_access(cur, user_id=current_user_id)
 
         item_pk = base_info["item_pk"]
         resolved_question_id = base_info["question_id"]
@@ -524,7 +540,9 @@ async def renew_lesson_audio_url(
     try:
         conn = get_connection()
         cur = conn.cursor(cursor_factory=RealDictCursor)
+        assert_course_enabled(cur, course_id=req.course_id)
         assert_active_course_enrollment(cur, user_id=current_user_id, course_id=req.course_id)
+        assert_active_study_access(cur, user_id=current_user_id)
         asset = get_lesson_audio_asset(
             cur,
             course_id=req.course_id,
@@ -555,8 +573,10 @@ async def mark_lesson_content_viewed(
     try:
         conn = get_connection()
         cur = conn.cursor()
+        assert_course_enabled(cur, course_id=req.course_id)
         assert_lesson_belongs_to_course(cur, course_id=req.course_id, lesson_id=req.lesson_id)
         assert_active_course_enrollment(cur, user_id=current_user_id, course_id=req.course_id)
+        assert_active_study_access(cur, user_id=current_user_id)
         return mark_lesson_content_viewed_service(
             user_id=current_user_id,
             course_id=req.course_id,
@@ -581,8 +601,10 @@ async def save_practice_progress(
     try:
         conn = get_connection()
         cur = conn.cursor()
+        assert_course_enabled(cur, course_id=req.course_id)
         assert_lesson_belongs_to_course(cur, course_id=req.course_id, lesson_id=req.lesson_id)
         assert_active_course_enrollment(cur, user_id=current_user_id, course_id=req.course_id)
+        assert_active_study_access(cur, user_id=current_user_id)
         return save_practice_progress_service(
             user_id=current_user_id,
             course_id=req.course_id,
@@ -622,6 +644,7 @@ async def get_knowledge_details(
         item = cur.fetchone()
         if not item:
             raise HTTPException(status_code=404, detail="题目不存在")
+        assert_course_enabled(cur, course_id=item["course_id"])
         assert_active_course_enrollment(cur, user_id=current_user_id, course_id=item["course_id"])
 
         metadata = item.get("metadata") or {}
@@ -702,8 +725,10 @@ async def complete_lesson(
     try:
         conn = get_connection()
         cur = conn.cursor()
+        assert_course_enabled(cur, course_id=req.course_id)
         assert_lesson_belongs_to_course(cur, course_id=req.course_id, lesson_id=req.lesson_id)
         assert_active_course_enrollment(cur, user_id=current_user_id, course_id=req.course_id)
+        assert_active_study_access(cur, user_id=current_user_id)
         return complete_lesson_service(
             user_id=current_user_id,
             course_id=req.course_id,
